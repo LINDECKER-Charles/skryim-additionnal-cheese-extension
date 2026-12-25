@@ -28,7 +28,7 @@ internal static class PluginBuilder
         // ESM : chargé tôt, donc les mods d'intérieur gardent la main sur les cellules partagées. ESL : aucun emplacement consommé.
         context.Mod.IsMaster = true;
         context.Mod.IsSmallMaster = true;
-        context.Mod.ModHeader.Author = "LINDECKER Charles";
+        context.Mod.ModHeader.Author = "HexAnti";
         Directory.CreateDirectory(Path.GetDirectoryName(output)!);
         context.Mod.WriteToBinary(output, new BinaryWriteParameters
         {

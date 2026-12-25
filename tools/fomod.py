@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from xml.etree import ElementTree as ET
 
 MODULE = "Additional Cheese"
-AUTHOR = "LINDECKER Charles"
+AUTHOR = "HexAnti"
 WEBSITE = "https://github.com/LINDECKER-Charles/skryim-additionnal-cheese-extension"
 XSI = "http://www.w3.org/2001/XMLSchema-instance"
 IMAGE = "fomod/images/banner.jpg"
