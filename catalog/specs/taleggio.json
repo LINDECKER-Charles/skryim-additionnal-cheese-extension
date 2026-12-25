@@ -1,0 +1,138 @@
+{
+ "id": "taleggio",
+ "shape": {
+  "type": "box",
+  "l": 20,
+  "w": 20,
+  "h": 5.2,
+  "corner": 1.6,
+  "edge": 1.0,
+  "bulge": 0.02,
+  "pillow": -0.25,
+  "irregular": 0.02
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 72,
+  "facing": -55
+ },
+ "cavity": 0.1,
+ "gloss": {
+  "power": 40,
+  "strength": 0.9
+ },
+ "materials": {
+  "rind": {
+   "base": "#bb8f5c",
+   "rough": 0.62,
+   "tone": 0.03,
+   "detail": 0.4,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 9,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2,
+     "color": "#b0784a",
+     "mix": 0.35
+    },
+    {
+     "type": "noise",
+     "size": 5,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2,
+     "color": "#cba673",
+     "mix": 0.3
+    },
+    {
+     "type": "noise",
+     "size": 8,
+     "cover": 0.5,
+     "soft": 1.8,
+     "octaves": 3,
+     "color": "#a89f85",
+     "mix": 0.6,
+     "face": "top",
+     "rough": 0.85
+    },
+    {
+     "type": "noise",
+     "size": 4,
+     "cover": 0.3,
+     "soft": 1.6,
+     "octaves": 3,
+     "color": "#878875",
+     "mix": 0.35,
+     "face": "top",
+     "rough": 0.85
+    },
+    {
+     "type": "stripes",
+     "face": "top",
+     "period": 1.0,
+     "width": 0.4,
+     "angle": 4,
+     "color": "#c99a66",
+     "mix": 0.16,
+     "height": 0.02,
+     "wobble": 0.15
+    },
+    {
+     "type": "noise",
+     "size": 2.5,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2,
+     "height": 0.09
+    },
+    {
+     "type": "grain",
+     "size": 0.16,
+     "color": "#dcc8a2",
+     "mix": 0.12,
+     "height": 0.008
+    }
+   ]
+  },
+  "paste": {
+   "base": "#eee4bf",
+   "rough": 0.34,
+   "tone": 0.03,
+   "detail": 0.4,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 6,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2,
+     "color": "#e8daa6",
+     "mix": 0.45
+    },
+    {
+     "type": "holes",
+     "size": 0.28,
+     "density": 0.04,
+     "color": "#d3c08a",
+     "mix": 0.5,
+     "height": -0.07,
+     "squash": 0.6
+    },
+    {
+     "type": "rim",
+     "depth": 1.0,
+     "color": "#e3c987",
+     "mix": 0.6
+    },
+    {
+     "type": "rim",
+     "depth": 0.22,
+     "color": "#a8713f",
+     "mix": 0.9
+    }
+   ]
+  }
+ }
+}

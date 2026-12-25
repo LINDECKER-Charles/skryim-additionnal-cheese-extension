@@ -1,0 +1,120 @@
+{
+ "id": "brunost",
+ "shape": {
+  "type": "group",
+  "parts": [
+   {
+    "shape": {
+     "type": "box",
+     "l": 11,
+     "w": 8,
+     "h": 8,
+     "corner": 0.55,
+     "edge": 0.5,
+     "irregular": 0.008
+    },
+    "rot": [
+     0,
+     0,
+     24
+    ]
+   },
+   {
+    "shape": {
+     "type": "spiral",
+     "thick": 0.22,
+     "h": 4.6,
+     "turns": 0.85,
+     "gap": 2.6,
+     "double": false,
+     "irregular": 0.02
+    },
+    "at": [
+     -0.6,
+     1.6,
+     8.7
+    ],
+    "rot": [
+     90,
+     0,
+     28
+    ],
+    "scale": 1,
+    "mat": "shaving",
+    "cut": "whole"
+   }
+  ]
+ },
+ "cut": {
+  "type": "half",
+  "facing": -68,
+  "offset": 0.18
+ },
+ "gloss": {
+  "power": 50,
+  "strength": 0.9
+ },
+ "materials": {
+  "rind": {
+   "base": "#a8672f",
+   "rough": 0.42,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 6,
+     "soft": 2.5,
+     "color": "#935626",
+     "mix": 0.3,
+     "octaves": 2
+    }
+   ],
+   "detail": 0.15,
+   "tone": 0.02
+  },
+  "paste": {
+   "base": "#cc9250",
+   "rough": 0.38,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 6,
+     "soft": 2.5,
+     "color": "#b57231",
+     "mix": 0.3,
+     "octaves": 2
+    },
+    {
+     "type": "grain",
+     "size": 0.1,
+     "color": "#d59a55",
+     "mix": 0.2
+    },
+    {
+     "type": "rim",
+     "depth": 0.35,
+     "color": "#a0612c",
+     "mix": 0.85
+    }
+   ],
+   "detail": 0.15,
+   "tone": 0.02
+  },
+  "shaving": {
+   "base": "#d29752",
+   "rough": 0.42,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 3,
+     "soft": 2.5,
+     "color": "#c4853f",
+     "mix": 0.3,
+     "octaves": 2
+    }
+   ],
+   "detail": 0.15,
+   "tone": 0.02
+  }
+ },
+ "cavity": 0.01
+}

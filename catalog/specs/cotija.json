@@ -1,0 +1,138 @@
+{
+ "id": "cotija",
+ "shape": {
+  "type": "lathe",
+  "d": 28,
+  "h": 11,
+  "edge": 1.6,
+  "bulge": 0.035,
+  "segments": 40,
+  "irregular": 0.014
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 70,
+  "facing": -62
+ },
+ "gloss": {
+  "power": 25,
+  "strength": 0.5
+ },
+ "materials": {
+  "rind": {
+   "base": "#96331f",
+   "rough": 0.85,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 8,
+     "cover": 0.5,
+     "soft": 1.6,
+     "color": "#73210f",
+     "mix": 0.7,
+     "height": 0.05
+    },
+    {
+     "type": "noise",
+     "size": 3,
+     "cover": 0.35,
+     "color": "#b54a24",
+     "mix": 0.65,
+     "height": 0.05
+    },
+    {
+     "type": "spots",
+     "size": 0.8,
+     "density": 0.45,
+     "ragged": 0.5,
+     "colors": [
+      "#561608",
+      "#c4612a",
+      "#d98e3e"
+     ],
+     "mix": 0.75,
+     "height": 0.07
+    },
+    {
+     "type": "noise",
+     "size": 4,
+     "cover": 0.1,
+     "soft": 1.0,
+     "color": "#d8b79a",
+     "mix": 0.55,
+     "face": "exposed"
+    },
+    {
+     "type": "cracks",
+     "size": 5,
+     "width": 0.07,
+     "cover": 0.25,
+     "color": "#d9c3a0",
+     "mix": 0.55,
+     "height": -0.08
+    },
+    {
+     "type": "grain",
+     "size": 0.3,
+     "color": "#5e1a0c",
+     "mix": 0.45,
+     "height": 0.05
+    }
+   ]
+  },
+  "paste": {
+   "base": "#eee7d2",
+   "rough": 0.8,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 5,
+     "cover": 0.5,
+     "soft": 2,
+     "color": "#e3d8b8",
+     "mix": 0.6
+    },
+    {
+     "type": "noise",
+     "size": 1.1,
+     "cover": 0.4,
+     "color": "#f4efde",
+     "mix": 0.6,
+     "height": 0.08
+    },
+    {
+     "type": "cracks",
+     "size": 3,
+     "width": 0.06,
+     "cover": 0.3,
+     "color": "#c4b48c",
+     "mix": 0.6,
+     "height": -0.12
+    },
+    {
+     "type": "holes",
+     "size": 0.5,
+     "density": 0.14,
+     "squash": 0.6,
+     "color": "#c9b98e",
+     "mix": 0.6,
+     "height": -0.1
+    },
+    {
+     "type": "grain",
+     "size": 0.25,
+     "color": "#d5c8a3",
+     "mix": 0.4,
+     "height": 0.04
+    },
+    {
+     "type": "rim",
+     "depth": 0.45,
+     "color": "#a23a22",
+     "mix": 0.97,
+     "wobble": 0.3
+    }
+   ]
+  }
+ }
+}

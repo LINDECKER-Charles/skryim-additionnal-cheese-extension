@@ -1,0 +1,107 @@
+{
+ "id": "danablu",
+ "shape": {
+  "type": "lathe",
+  "d": 20,
+  "h": 10,
+  "edge": 0.6,
+  "irregular": 0.008
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 90
+ },
+ "materials": {
+  "rind": {
+   "base": "#e9e3cc",
+   "rough": 0.55,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 6,
+     "soft": 2,
+     "color": "#ddd3ae",
+     "mix": 0.55,
+     "octaves": 3
+    },
+    {
+     "type": "noise",
+     "size": 2.5,
+     "cover": 0.14,
+     "color": "#8b9a92",
+     "mix": 0.45
+    },
+    {
+     "type": "spots",
+     "size": 0.3,
+     "density": 0.3,
+     "color": "#9a9478",
+     "mix": 0.65,
+     "height": -0.09
+    },
+    {
+     "type": "grain",
+     "size": 0.14,
+     "color": "#f3eedb",
+     "mix": 0.3,
+     "height": 0.015
+    }
+   ]
+  },
+  "paste": {
+   "base": "#efe9cf",
+   "rough": 0.5,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 4,
+     "soft": 2,
+     "color": "#e6dcb6",
+     "mix": 0.5,
+     "octaves": 2
+    },
+    {
+     "type": "needles",
+     "gap": 2.6,
+     "width": 0.16,
+     "cover": 0.5,
+     "color": "#5d7568",
+     "mix": 0.75,
+     "height": -0.08
+    },
+    {
+     "type": "veins",
+     "size": 3.2,
+     "width": 0.22,
+     "cover": 0.45,
+     "color": "#41596a",
+     "mix": 0.9,
+     "height": -0.06
+    },
+    {
+     "type": "mold",
+     "size": 1.1,
+     "cover": 0.2,
+     "width": 0.3,
+     "color": "#2b3e58",
+     "mix": 0.95,
+     "height": -0.12
+    },
+    {
+     "type": "holes",
+     "size": 0.35,
+     "density": 0.2,
+     "color": "#5f766f",
+     "mix": 0.7,
+     "height": -0.12
+    },
+    {
+     "type": "rim",
+     "depth": 0.45,
+     "color": "#dccf9f",
+     "mix": 0.85
+    }
+   ]
+  }
+ }
+}

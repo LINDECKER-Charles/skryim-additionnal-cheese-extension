@@ -1,0 +1,117 @@
+{
+ "id": "pecorino_romano",
+ "shape": {
+  "type": "lathe",
+  "d": 26,
+  "h": 26,
+  "edge": 1.6,
+  "bulge": 0.015,
+  "irregular": 0.008
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 68
+ },
+ "gloss": {
+  "power": 45,
+  "strength": 1.1
+ },
+ "materials": {
+  "rind": {
+   "base": "#272421",
+   "rough": 0.45,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 10,
+     "cover": 0.5,
+     "soft": 1.4,
+     "color": "#363029",
+     "mix": 0.6
+    },
+    {
+     "type": "noise",
+     "size": 3,
+     "cover": 0.4,
+     "soft": 1.4,
+     "color": "#1c1a18",
+     "mix": 0.6
+    },
+    {
+     "type": "noise",
+     "size": 1.2,
+     "cover": 0.18,
+     "soft": 1.4,
+     "color": "#4a433a",
+     "mix": 0.35
+    },
+    {
+     "type": "weave",
+     "style": "basket",
+     "size": 1.6,
+     "face": "side",
+     "color": "#1c1a18",
+     "mix": 0.2,
+     "height": 0.03
+    },
+    {
+     "type": "grain",
+     "size": 0.2,
+     "color": "#3d3832",
+     "mix": 0.3,
+     "height": 0.02
+    }
+   ]
+  },
+  "paste": {
+   "base": "#e9e2cd",
+   "rough": 0.6,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 8,
+     "cover": 0.5,
+     "soft": 1.4,
+     "color": "#e0d6b8",
+     "mix": 0.5
+    },
+    {
+     "type": "noise",
+     "size": 2.5,
+     "cover": 0.4,
+     "soft": 1.4,
+     "color": "#f1ebda",
+     "mix": 0.6
+    },
+    {
+     "type": "holes",
+     "size": 0.45,
+     "density": 0.16,
+     "squash": 0.7,
+     "color": "#b9ad8c",
+     "mix": 0.7,
+     "height": -0.14
+    },
+    {
+     "type": "grain",
+     "size": 0.25,
+     "color": "#cfc4a4",
+     "mix": 0.45,
+     "height": 0.03
+    },
+    {
+     "type": "rim",
+     "depth": 1.0,
+     "color": "#c8b27c",
+     "mix": 0.85
+    },
+    {
+     "type": "rim",
+     "depth": 0.3,
+     "color": "#2b2724",
+     "mix": 1.0
+    }
+   ]
+  }
+ }
+}

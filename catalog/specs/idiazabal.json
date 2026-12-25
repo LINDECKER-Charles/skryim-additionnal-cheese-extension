@@ -1,0 +1,150 @@
+{
+ "id": "idiazabal",
+ "shape": {
+  "type": "lathe",
+  "d": 20,
+  "h": 11,
+  "edge": 1.7,
+  "bulge": 0.035,
+  "dome": 0.35,
+  "segments": 36,
+  "irregular": 0.011
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 70,
+  "facing": -62
+ },
+ "cavity": 0.1,
+ "gloss": {
+  "power": 50,
+  "strength": 1.1
+ },
+ "materials": {
+  "rind": {
+   "base": "#ad7530",
+   "rough": 0.34,
+   "tone": 0.05,
+   "detail": 0.4,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 7,
+     "color": "#935a20",
+     "mix": 0.5,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 3
+    },
+    {
+     "type": "noise",
+     "size": 2.6,
+     "color": "#c28e45",
+     "mix": 0.35,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 3
+    },
+    {
+     "type": "noise",
+     "size": 5,
+     "color": "#6b390d",
+     "mix": 0.6,
+     "cover": 0.6,
+     "soft": 2,
+     "octaves": 3,
+     "z": [
+      0.76,
+      1.2
+     ],
+     "fade": 0.16
+    },
+    {
+     "type": "fill",
+     "face": "top",
+     "color": "#8a4f1c",
+     "mix": 0.3
+    },
+    {
+     "type": "stripes",
+     "face": "top",
+     "period": 2.6,
+     "width": 0.2,
+     "angle": 24,
+     "wobble": 0.16,
+     "color": "#c08d4a",
+     "mix": 0.28,
+     "height": -0.04
+    },
+    {
+     "type": "weave",
+     "style": "cloth",
+     "size": 0.3,
+     "height": 0.012,
+     "mix": 0.1,
+     "color": "#7c4a18",
+     "wobble": 0.03
+    },
+    {
+     "type": "spots",
+     "size": 0.16,
+     "density": 0.05,
+     "snap": true,
+     "color": "#dcb877",
+     "mix": 0.35
+    },
+    {
+     "type": "grain",
+     "size": 0.12,
+     "color": "#cd9f55",
+     "mix": 0.15
+    }
+   ]
+  },
+  "paste": {
+   "base": "#ecd9a2",
+   "rough": 0.42,
+   "detail": 0.4,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 4,
+     "color": "#e2c988",
+     "mix": 0.45,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 3
+    },
+    {
+     "type": "noise",
+     "size": 1.5,
+     "color": "#f2e6bf",
+     "mix": 0.3,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 3
+    },
+    {
+     "type": "holes",
+     "size": 0.32,
+     "density": 0.22,
+     "color": "#bf9a56",
+     "mix": 0.65,
+     "height": -0.08
+    },
+    {
+     "type": "rim",
+     "depth": 1.3,
+     "color": "#d3a051",
+     "mix": 0.65
+    },
+    {
+     "type": "rim",
+     "depth": 0.3,
+     "color": "#7a4119",
+     "mix": 0.95
+    }
+   ]
+  }
+ }
+}

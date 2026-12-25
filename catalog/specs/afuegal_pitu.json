@@ -1,0 +1,143 @@
+{
+ "id": "afuegal_pitu",
+ "shape": {
+  "type": "lathe",
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    3.4,
+    0.05
+   ],
+   [
+    4.9,
+    0.9
+   ],
+   [
+    5.55,
+    2.8
+   ],
+   [
+    5.4,
+    4.8
+   ],
+   [
+    4.4,
+    6.7
+   ],
+   [
+    2.9,
+    8.1
+   ],
+   [
+    1.4,
+    8.7
+   ],
+   [
+    0.7,
+    9.1
+   ],
+   [
+    0.55,
+    9.5
+   ],
+   [
+    0,
+    9.5
+   ]
+  ],
+  "rows": 20,
+  "segments": 48,
+  "folds": {
+   "count": 9,
+   "depth": 0.34,
+   "from": 0.22,
+   "power": 0.9,
+   "twist": 1.2
+  },
+  "irregular": 0.015
+ },
+ "cut": {
+  "type": "half",
+  "facing": -80
+ },
+ "materials": {
+  "rind": {
+   "base": "#b2471c",
+   "rough": 0.62,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 4,
+     "color": "#9c3810",
+     "mix": 0.45,
+     "cover": 0.5,
+     "soft": 2.5
+    },
+    {
+     "type": "noise",
+     "size": 1.8,
+     "color": "#c25e1e",
+     "mix": 0.3,
+     "cover": 0.5,
+     "soft": 2.4
+    },
+    {
+     "type": "noise",
+     "size": 1.2,
+     "color": "#de9a5a",
+     "mix": 0.15,
+     "cover": 0.2,
+     "soft": 2
+    },
+    {
+     "type": "grain",
+     "size": 0.2,
+     "color": "#8c2c10",
+     "mix": 0.08
+    }
+   ],
+   "detail": 0.25
+  },
+  "paste": {
+   "base": "#e6a26c",
+   "rough": 0.55,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 3,
+     "color": "#da8a50",
+     "mix": 0.5,
+     "cover": 0.5,
+     "soft": 2.2
+    },
+    {
+     "type": "noise",
+     "size": 1,
+     "color": "#efbc86",
+     "mix": 0.4,
+     "cover": 0.5,
+     "soft": 2
+    },
+    {
+     "type": "holes",
+     "size": 0.35,
+     "density": 0.2,
+     "color": "#b8693a",
+     "mix": 0.6,
+     "height": -0.1
+    },
+    {
+     "type": "rim",
+     "depth": 0.45,
+     "color": "#a83c18",
+     "mix": 0.95
+    }
+   ],
+   "detail": 0.4
+  }
+ },
+ "cavity": 0.14
+}

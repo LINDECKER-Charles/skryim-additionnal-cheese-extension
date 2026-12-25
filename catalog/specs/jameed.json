@@ -1,0 +1,232 @@
+{
+ "id": "jameed",
+ "shape": {
+  "type": "group",
+  "irregular": 0.045,
+  "parts": [
+   {
+    "shape": {
+     "type": "lathe",
+     "profile": [
+      [
+       0,
+       0
+      ],
+      [
+       2.16,
+       0
+      ],
+      [
+       3.52,
+       0.7560000000000001
+      ],
+      [
+       4.0,
+       2.16
+      ],
+      [
+       3.72,
+       3.6180000000000003
+      ],
+      [
+       2.72,
+       4.752000000000001
+      ],
+      [
+       1.36,
+       5.292
+      ],
+      [
+       0,
+       5.4
+      ]
+     ],
+     "rows": 14,
+     "segments": 28
+    },
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "rot": [
+     9,
+     -7,
+     0
+    ]
+   },
+   {
+    "shape": {
+     "type": "lathe",
+     "profile": [
+      [
+       0,
+       0
+      ],
+      [
+       1.9440000000000002,
+       0
+      ],
+      [
+       3.168,
+       0.6860000000000002
+      ],
+      [
+       3.6,
+       1.9600000000000002
+      ],
+      [
+       3.3480000000000003,
+       3.2830000000000004
+      ],
+      [
+       2.4480000000000004,
+       4.312
+      ],
+      [
+       1.2240000000000002,
+       4.8020000000000005
+      ],
+      [
+       0,
+       4.9
+      ]
+     ],
+     "rows": 14,
+     "segments": 28
+    },
+    "at": [
+     6.9,
+     2.4,
+     0
+    ],
+    "rot": [
+     -3,
+     6,
+     50
+    ],
+    "cut": false
+   }
+  ]
+ },
+ "cut": {
+  "type": "half",
+  "facing": -72,
+  "offset": 0.4
+ },
+ "cavity": 0.04,
+ "gloss": {
+  "power": 20,
+  "strength": 0.35
+ },
+ "materials": {
+  "rind": {
+   "base": "#ede4d0",
+   "rough": 0.95,
+   "tone": 0.02,
+   "detail": 0.6,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 4,
+     "color": "#e0d4ba",
+     "mix": 0.4,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 3
+    },
+    {
+     "type": "noise",
+     "size": 1.8,
+     "color": "#f3ede0",
+     "mix": 0.4,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2,
+     "height": 0.07
+    },
+    {
+     "type": "noise",
+     "size": 1.6,
+     "color": "#dcc9a2",
+     "mix": 0.22,
+     "cover": 0.2,
+     "soft": 2,
+     "octaves": 3
+    },
+    {
+     "type": "spots",
+     "size": 0.3,
+     "density": 0.25,
+     "ragged": 0.5,
+     "snap": true,
+     "color": "#c8bb9d",
+     "mix": 0.2,
+     "height": -0.03
+    },
+    {
+     "type": "cracks",
+     "size": 2.6,
+     "width": 0.05,
+     "cover": 0.15,
+     "color": "#c9bb9a",
+     "mix": 0.3,
+     "height": -0.05
+    },
+    {
+     "type": "grain",
+     "size": 0.12,
+     "color": "#ddd2ba",
+     "mix": 0.25,
+     "height": 0.014
+    }
+   ]
+  },
+  "paste": {
+   "base": "#ece5d3",
+   "rough": 0.9,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 2,
+     "color": "#ddd2b6",
+     "mix": 0.4,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 3
+    },
+    {
+     "type": "noise",
+     "size": 0.7,
+     "color": "#f2edde",
+     "mix": 0.3,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 3,
+     "height": 0.05
+    },
+    {
+     "type": "holes",
+     "size": 0.3,
+     "density": 0.25,
+     "color": "#c5b893",
+     "mix": 0.5,
+     "height": -0.06
+    },
+    {
+     "type": "grain",
+     "size": 0.14,
+     "color": "#d6cab0",
+     "mix": 0.35,
+     "height": 0.02
+    },
+    {
+     "type": "rim",
+     "depth": 0.5,
+     "color": "#d8caa8",
+     "mix": 0.5
+    }
+   ]
+  }
+ }
+}

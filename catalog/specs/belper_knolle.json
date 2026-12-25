@@ -1,0 +1,185 @@
+{
+ "id": "belper_knolle",
+ "shape": {
+  "type": "lathe",
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    1.4,
+    0.02
+   ],
+   [
+    2.2,
+    0.6
+   ],
+   [
+    2.5,
+    1.7
+   ],
+   [
+    2.4,
+    2.6
+   ],
+   [
+    1.9,
+    3.45
+   ],
+   [
+    1.15,
+    4.05
+   ],
+   [
+    0.75,
+    4.5
+   ],
+   [
+    0.4,
+    4.62
+   ],
+   [
+    0,
+    4.5
+   ]
+  ],
+  "rows": 20,
+  "segments": 32,
+  "irregular": 0.06
+ },
+ "cut": {
+  "type": "half",
+  "facing": -70,
+  "piece": true
+ },
+ "materials": {
+  "rind": {
+   "base": "#8f7e58",
+   "rough": 0.92,
+   "detail": 0.3,
+   "tone": 0.03,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 2,
+     "color": "#77663f",
+     "mix": 0.4,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 3,
+     "height": 0.04
+    },
+    {
+     "type": "noise",
+     "size": 1.2,
+     "color": "#b09c70",
+     "mix": 0.35,
+     "cover": 0.3,
+     "soft": 2,
+     "octaves": 3
+    },
+    {
+     "type": "spots",
+     "size": 0.05,
+     "density": 0.85,
+     "ragged": 0.15,
+     "jitter": 0.6,
+     "snap": true,
+     "colors": [
+      "#4b3d2a",
+      "#c2ae82",
+      "#6b5a3c",
+      "#a89468",
+      "#d0bf96"
+     ],
+     "mix": 0.7,
+     "height": 0.02
+    },
+    {
+     "type": "spots",
+     "size": 0.065,
+     "density": 0.42,
+     "ragged": 0.15,
+     "jitter": 0.7,
+     "snap": true,
+     "seed": 7,
+     "colors": [
+      "#241e18",
+      "#3a2f22",
+      "#1f1b18",
+      "#544531"
+     ],
+     "mix": 0.85,
+     "height": 0.03
+    },
+    {
+     "type": "spots",
+     "size": 0.12,
+     "density": 0.05,
+     "ragged": 0.2,
+     "jitter": 0.6,
+     "snap": true,
+     "seed": 21,
+     "colors": [
+      "#1f1b18",
+      "#d8c9a2"
+     ],
+     "mix": 0.85,
+     "height": 0.05
+    }
+   ]
+  },
+  "paste": {
+   "base": "#f0e9d2",
+   "rough": 0.5,
+   "detail": 0.15,
+   "tone": 0.03,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 1.5,
+     "color": "#e8dcb8",
+     "mix": 0.4,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2
+    },
+    {
+     "type": "cracks",
+     "size": 1.6,
+     "width": 0.04,
+     "cover": 0.2,
+     "color": "#d2c49a",
+     "height": -0.02
+    },
+    {
+     "type": "grain",
+     "size": 0.05,
+     "color": "#faf5e6",
+     "mix": 0.25,
+     "height": 0.002
+    },
+    {
+     "type": "rim",
+     "depth": 0.55,
+     "color": "#d8bd7a",
+     "mix": 0.75
+    },
+    {
+     "type": "rim",
+     "depth": 0.085,
+     "soft": 0.5,
+     "wobble": 0.35,
+     "color": "#4a3d2a",
+     "mix": 0.95
+    }
+   ]
+  }
+ },
+ "gloss": {
+  "power": 25,
+  "strength": 0.5
+ },
+ "cavity": 0.08
+}

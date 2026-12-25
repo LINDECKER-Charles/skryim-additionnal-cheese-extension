@@ -1,0 +1,157 @@
+{
+ "id": "maroilles",
+ "shape": {
+  "type": "box",
+  "l": 13,
+  "w": 13,
+  "h": 6,
+  "corner": 1.1,
+  "edge": 0.7,
+  "pillow": 0.1,
+  "irregular": 0.012
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 90,
+  "facing": -45
+ },
+ "cavity": 0.08,
+ "gloss": {
+  "power": 50,
+  "strength": 1.1
+ },
+ "materials": {
+  "rind": {
+   "base": "#dd9450",
+   "rough": 0.42,
+   "tone": 0.03,
+   "detail": 0.4,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 5,
+     "color": "#cf7a3c",
+     "mix": 0.55,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2
+    },
+    {
+     "type": "noise",
+     "size": 2,
+     "color": "#e6ac6c",
+     "mix": 0.45,
+     "cover": 0.4,
+     "soft": 2,
+     "octaves": 2
+    },
+    {
+     "type": "stripes",
+     "face": "ends",
+     "period": 0.5,
+     "width": 0.6,
+     "angle": 0,
+     "wobble": 0.018,
+     "color": "#bd6430",
+     "mix": 0.5,
+     "height": -0.045
+    },
+    {
+     "type": "stripes",
+     "face": "ends",
+     "period": 2.9,
+     "width": 0.1,
+     "angle": 90,
+     "wobble": 0.05,
+     "color": "#c9783f",
+     "mix": 0.35,
+     "height": -0.035
+    },
+    {
+     "type": "noise",
+     "size": 3,
+     "color": "#f0c690",
+     "mix": 0.4,
+     "cover": 0.4,
+     "soft": 2,
+     "octaves": 3
+    },
+    {
+     "type": "noise",
+     "size": 1.1,
+     "color": "#c6743c",
+     "mix": 0.35,
+     "cover": 0.4,
+     "soft": 2,
+     "octaves": 3,
+     "face": "side",
+     "height": -0.05
+    },
+    {
+     "type": "noise",
+     "size": 0.45,
+     "color": "#edbb84",
+     "mix": 0.3,
+     "cover": 0.4,
+     "soft": 2,
+     "octaves": 2,
+     "face": "side",
+     "height": 0.015
+    },
+    {
+     "type": "grain",
+     "size": 0.1,
+     "color": "#eec08a",
+     "mix": 0.18,
+     "height": 0.005
+    }
+   ]
+  },
+  "paste": {
+   "base": "#f0dc9a",
+   "rough": 0.42,
+   "tone": 0.03,
+   "detail": 0.5,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 3,
+     "color": "#e8cd82",
+     "mix": 0.45,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2
+    },
+    {
+     "type": "holes",
+     "size": 0.45,
+     "density": 0.2,
+     "color": "#c9a455",
+     "mix": 0.6,
+     "height": -0.1,
+     "squash": 0.6
+    },
+    {
+     "type": "holes",
+     "size": 0.2,
+     "density": 0.25,
+     "color": "#cbaa5c",
+     "mix": 0.5,
+     "height": -0.05
+    },
+    {
+     "type": "rim",
+     "depth": 0.55,
+     "color": "#e6bd66",
+     "mix": 0.75
+    },
+    {
+     "type": "rim",
+     "depth": 0.15,
+     "color": "#cd7c3e",
+     "mix": 1
+    }
+   ]
+  }
+ }
+}

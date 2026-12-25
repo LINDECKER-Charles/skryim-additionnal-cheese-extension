@@ -1,0 +1,168 @@
+{
+ "id": "mizithra",
+ "shape": {
+  "type": "lathe",
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    3.6,
+    0.2
+   ],
+   [
+    5.9,
+    2.2
+   ],
+   [
+    6.5,
+    5
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    4.4,
+    10.4
+   ],
+   [
+    2.5,
+    11.8
+   ],
+   [
+    1.25,
+    12.5
+   ],
+   [
+    1.55,
+    13.3
+   ],
+   [
+    1.2,
+    14
+   ],
+   [
+    0,
+    14.2
+   ]
+  ],
+  "rows": 20,
+  "folds": {
+   "count": 9,
+   "depth": 0.3,
+   "from": 0.0,
+   "power": 0.6,
+   "twist": 0.7
+  },
+  "segments": 54,
+  "irregular": 0.012
+ },
+ "extras": [
+  {
+   "type": "cord",
+   "z": 0.88,
+   "radius": 0.28,
+   "loop": 4.2,
+   "tail": 2.5,
+   "mat": "cord"
+  }
+ ],
+ "cut": {
+  "type": "half",
+  "facing": -72,
+  "offset": 1.0
+ },
+ "materials": {
+  "rind": {
+   "base": "#e9e1c8",
+   "rough": 0.85,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 5,
+     "cover": 0.5,
+     "color": "#d8c79c",
+     "mix": 0.6,
+     "soft": 2
+    },
+    {
+     "type": "noise",
+     "size": 2,
+     "cover": 0.4,
+     "color": "#f1ebd8",
+     "mix": 0.5
+    },
+    {
+     "type": "fibers",
+     "axis": "z",
+     "size": 0.9,
+     "stretch": 6,
+     "color": "#c4b28a",
+     "mix": 0.45,
+     "height": -0.08
+    },
+    {
+     "type": "weave",
+     "style": "cloth",
+     "size": 0.25,
+     "color": "#cdbf9b",
+     "mix": 0.12,
+     "height": 0.012
+    },
+    {
+     "type": "cracks",
+     "size": 3.5,
+     "width": 0.05,
+     "cover": 0.3,
+     "color": "#b9a678",
+     "mix": 0.5,
+     "height": -0.04
+    },
+    {
+     "type": "grain",
+     "size": 0.2,
+     "color": "#cfc098",
+     "mix": 0.4,
+     "height": 0.035
+    }
+   ]
+  },
+  "paste": {
+   "base": "#eee7d0",
+   "rough": 0.75,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 2,
+     "cover": 0.5,
+     "color": "#e0d3ac",
+     "mix": 0.55
+    },
+    {
+     "type": "cracks",
+     "size": 3,
+     "width": 0.06,
+     "cover": 0.35,
+     "color": "#c4b488",
+     "mix": 0.6,
+     "height": -0.05
+    },
+    {
+     "type": "grain",
+     "size": 0.15,
+     "color": "#d9cca6",
+     "mix": 0.4,
+     "height": 0.03
+    },
+    {
+     "type": "rim",
+     "depth": 0.5,
+     "color": "#d9c48c",
+     "mix": 0.8
+    }
+   ]
+  }
+ }
+}

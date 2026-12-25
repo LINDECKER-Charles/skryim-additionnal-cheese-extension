@@ -1,0 +1,153 @@
+{
+ "id": "serra_estrela",
+ "shape": {
+  "type": "lathe",
+  "d": 17,
+  "h": 6,
+  "edge": 2.2,
+  "bulge": 0.11,
+  "dish": 0.25,
+  "irregular": 0.03
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 80,
+  "facing": -62
+ },
+ "materials": {
+  "rind": {
+   "base": "#d5ac52",
+   "rough": 0.45,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 6,
+     "color": "#c29238",
+     "mix": 0.6,
+     "cover": 0.5,
+     "soft": 2.4
+    },
+    {
+     "type": "noise",
+     "size": 2.5,
+     "color": "#e3c478",
+     "mix": 0.45,
+     "cover": 0.5,
+     "soft": 2
+    },
+    {
+     "type": "noise",
+     "size": 1,
+     "color": "#a87c2e",
+     "mix": 0.2,
+     "cover": 0.25
+    },
+    {
+     "type": "wrinkles",
+     "size": 1.6,
+     "width": 0.3,
+     "sharp": 2.5,
+     "color": "#a67a30",
+     "mix": 0.22,
+     "height": -0.04
+    },
+    {
+     "type": "grain",
+     "size": 0.12,
+     "color": "#ead394",
+     "mix": 0.18
+    }
+   ],
+   "detail": 0.4
+  },
+  "paste": {
+   "base": "#efdfa8",
+   "rough": 0.2,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 3.5,
+     "color": "#e8cf85",
+     "mix": 0.55,
+     "cover": 0.5,
+     "soft": 2.4
+    },
+    {
+     "type": "noise",
+     "size": 2,
+     "color": "#f5ebc2",
+     "mix": 0.45,
+     "cover": 0.5,
+     "soft": 2.4,
+     "height": 0.05
+    },
+    {
+     "type": "holes",
+     "size": 0.25,
+     "density": 0.1,
+     "color": "#cbb26c",
+     "mix": 0.5,
+     "height": -0.04
+    },
+    {
+     "type": "rim",
+     "depth": 1.2,
+     "invert": true,
+     "color": "#f3e6b0",
+     "mix": 0.6,
+     "rough": 0.15
+    },
+    {
+     "type": "rim",
+     "depth": 0.4,
+     "color": "#c29440",
+     "mix": 0.95
+    }
+   ],
+   "detail": 0.15
+  },
+  "linen": {
+   "base": "#e4ddc9",
+   "rough": 0.9,
+   "layers": [
+    {
+     "type": "weave",
+     "style": "cloth",
+     "size": 0.35,
+     "color": "#a89d83",
+     "mix": 0.45,
+     "height": 0.03
+    },
+    {
+     "type": "rings",
+     "period": 1.9,
+     "width": 0.3,
+     "color": "#c2b79c",
+     "mix": 0.35,
+     "height": -0.12,
+     "wobble": 0.12
+    },
+    {
+     "type": "noise",
+     "size": 5,
+     "color": "#d6cbad",
+     "mix": 0.35,
+     "cover": 0.5,
+     "soft": 2.4
+    }
+   ]
+  }
+ },
+ "extras": [
+  {
+   "type": "sleeve",
+   "z": [
+    0.15,
+    0.79
+   ],
+   "thick": 0.42,
+   "rows": 8,
+   "mat": "linen"
+  }
+ ]
+}

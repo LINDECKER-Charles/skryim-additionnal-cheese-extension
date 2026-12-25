@@ -1,0 +1,191 @@
+{
+ "id": "gaperon",
+ "shape": {
+  "type": "lathe",
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    3.2,
+    0
+   ],
+   [
+    4.35,
+    0.8
+   ],
+   [
+    4.6,
+    2.3
+   ],
+   [
+    4.35,
+    3.8
+   ],
+   [
+    3.5,
+    5.3
+   ],
+   [
+    2.2,
+    6.5
+   ],
+   [
+    1.15,
+    7.25
+   ],
+   [
+    0.75,
+    7.75
+   ],
+   [
+    0.5,
+    8.15
+   ],
+   [
+    0,
+    8.2
+   ]
+  ],
+  "rows": 20,
+  "segments": 64,
+  "irregular": 0.022,
+  "folds": {
+   "count": 13,
+   "depth": 0.3,
+   "from": 0.22,
+   "power": 0.9,
+   "twist": 0.5
+  }
+ },
+ "cut": {
+  "type": "half",
+  "facing": -62,
+  "offset": 1.0
+ },
+ "cavity": 0.1,
+ "gloss": {
+  "power": 25,
+  "strength": 0.6
+ },
+ "materials": {
+  "rind": {
+   "base": "#ebe4d0",
+   "rough": 0.88,
+   "tone": 0.03,
+   "detail": 0.4,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 4,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2,
+     "color": "#e0d3b2",
+     "mix": 0.4
+    },
+    {
+     "type": "noise",
+     "size": 1.8,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2,
+     "color": "#f3eee0",
+     "mix": 0.35
+    },
+    {
+     "type": "fibers",
+     "axis": "z",
+     "size": 0.35,
+     "stretch": 9,
+     "color": "#ded2b4",
+     "mix": 0.2,
+     "height": 0.045,
+     "z": [
+      0.12,
+      0.92
+     ]
+    },
+    {
+     "type": "wrinkles",
+     "size": 0.6,
+     "width": 0.9,
+     "height": 0.02
+    },
+    {
+     "type": "spots",
+     "size": 0.14,
+     "density": 0.03,
+     "color": "#7d6f5e",
+     "mix": 0.45,
+     "snap": true
+    },
+    {
+     "type": "grain",
+     "size": 0.1,
+     "color": "#d3c6a4",
+     "mix": 0.2,
+     "height": 0.012
+    }
+   ]
+  },
+  "paste": {
+   "base": "#f0e8cd",
+   "rough": 0.62,
+   "tone": 0.03,
+   "detail": 0.4,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 2.5,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2,
+     "color": "#e8dcb4",
+     "mix": 0.45
+    },
+    {
+     "type": "noise",
+     "size": 0.9,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2,
+     "color": "#f5efdc",
+     "mix": 0.4,
+     "height": 0.02
+    },
+    {
+     "type": "grain",
+     "size": 0.12,
+     "color": "#dccfa6",
+     "mix": 0.2,
+     "height": 0.006
+    },
+    {
+     "type": "spots",
+     "size": 0.12,
+     "density": 0.13,
+     "color": "#3a302a",
+     "mix": 0.85,
+     "jitter": 0.6
+    },
+    {
+     "type": "spots",
+     "size": 0.38,
+     "density": 0.08,
+     "color": "#dcc48a",
+     "mix": 0.6,
+     "ragged": 0.4,
+     "seed": 7
+    },
+    {
+     "type": "rim",
+     "depth": 0.22,
+     "color": "#e3d3a6",
+     "mix": 0.8
+    }
+   ]
+  }
+ }
+}

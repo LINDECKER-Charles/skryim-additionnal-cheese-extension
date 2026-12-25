@@ -1,0 +1,156 @@
+{
+ "id": "garrotxa",
+ "shape": {
+  "type": "lathe",
+  "d": 16,
+  "h": 7.6,
+  "edge": 2,
+  "bulge": 0.035,
+  "dome": 0.35,
+  "irregular": 0.022
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 75,
+  "facing": -62
+ },
+ "materials": {
+  "rind": {
+   "base": "#77736c",
+   "rough": 0.95,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 6,
+     "color": "#66625c",
+     "mix": 0.6,
+     "cover": 0.5,
+     "soft": 2.4
+    },
+    {
+     "type": "noise",
+     "size": 2.2,
+     "color": "#8d8981",
+     "mix": 0.5,
+     "cover": 0.5,
+     "soft": 2
+    },
+    {
+     "type": "noise",
+     "size": 0.8,
+     "color": "#a39e93",
+     "mix": 0.2,
+     "cover": 0.25,
+     "soft": 1.6
+    },
+    {
+     "type": "noise",
+     "size": 1.6,
+     "color": "#7c6a50",
+     "mix": 0.3,
+     "cover": 0.18,
+     "soft": 1.4
+    },
+    {
+     "type": "noise",
+     "size": 3.5,
+     "color": "#c9c6ba",
+     "mix": 0.65,
+     "cover": 0.3,
+     "soft": 1.3
+    },
+    {
+     "type": "noise",
+     "size": 2.2,
+     "color": "#45423c",
+     "mix": 0.45,
+     "cover": 0.18,
+     "soft": 1.2
+    },
+    {
+     "type": "stripes",
+     "face": "top",
+     "period": 2.1,
+     "width": 0.2,
+     "cross": true,
+     "angle": 40,
+     "color": "#504c43",
+     "mix": 0.38,
+     "height": -0.1,
+     "wobble": 0.18
+    },
+    {
+     "type": "grain",
+     "size": 0.1,
+     "color": "#a8a398",
+     "mix": 0.18,
+     "height": 0.02
+    },
+    {
+     "type": "grain",
+     "size": 0.25,
+     "color": "#55514c",
+     "mix": 0.1,
+     "seed": 8
+    }
+   ],
+   "detail": 0.5
+  },
+  "paste": {
+   "base": "#efead8",
+   "rough": 0.52,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 4,
+     "color": "#e5ddc2",
+     "mix": 0.5,
+     "cover": 0.5,
+     "soft": 2.2
+    },
+    {
+     "type": "noise",
+     "size": 1,
+     "color": "#f4f0e2",
+     "mix": 0.4,
+     "cover": 0.5
+    },
+    {
+     "type": "holes",
+     "size": 0.3,
+     "density": 0.14,
+     "color": "#c6bc9c",
+     "mix": 0.6,
+     "height": -0.08
+    },
+    {
+     "type": "cracks",
+     "size": 3,
+     "width": 0.04,
+     "cover": 0.25,
+     "color": "#d2c8a8",
+     "mix": 0.4,
+     "height": -0.04
+    },
+    {
+     "type": "rim",
+     "depth": 0.5,
+     "color": "#d9c794",
+     "mix": 0.85
+    },
+    {
+     "type": "rim",
+     "depth": 0.16,
+     "color": "#6a665f",
+     "mix": 0.98
+    }
+   ],
+   "detail": 0.4
+  }
+ },
+ "gloss": {
+  "power": 20,
+  "strength": 0.45
+ },
+ "cavity": 0.12
+}

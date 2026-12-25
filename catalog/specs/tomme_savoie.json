@@ -1,0 +1,142 @@
+{
+ "id": "tomme_savoie",
+ "shape": {
+  "type": "lathe",
+  "d": 20,
+  "h": 7,
+  "edge": 1.5,
+  "bulge": 0.045,
+  "irregular": 0.03,
+  "segments": 36
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 70,
+  "facing": -62
+ },
+ "cavity": 0.09,
+ "gloss": {
+  "power": 20,
+  "strength": 0.45
+ },
+ "materials": {
+  "rind": {
+   "base": "#8f8472",
+   "rough": 0.95,
+   "tone": 0.05,
+   "detail": 0.5,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 9,
+     "color": "#8c6844",
+     "mix": 0.7,
+     "cover": 0.42,
+     "soft": 2.2,
+     "octaves": 3
+    },
+    {
+     "type": "noise",
+     "size": 8,
+     "color": "#77736b",
+     "mix": 0.7,
+     "cover": 0.5,
+     "soft": 2.4,
+     "octaves": 2
+    },
+    {
+     "type": "noise",
+     "size": 3,
+     "color": "#a59d8d",
+     "mix": 0.5,
+     "cover": 0.45,
+     "soft": 2.4,
+     "octaves": 3,
+     "height": 0.14
+    },
+    {
+     "type": "noise",
+     "size": 3,
+     "color": "#625a4f",
+     "mix": 0.4,
+     "cover": 0.25,
+     "soft": 2.2,
+     "octaves": 5,
+     "height": -0.04
+    },
+    {
+     "type": "noise",
+     "size": 2,
+     "color": "#c0b8a8",
+     "mix": 0.35,
+     "cover": 0.25,
+     "soft": 2.2,
+     "octaves": 5
+    },
+    {
+     "type": "noise",
+     "size": 1.1,
+     "color": "#bf9e58",
+     "mix": 0.45,
+     "cover": 0.02,
+     "soft": 1.2,
+     "octaves": 3,
+     "height": 0.02
+    },
+    {
+     "type": "grain",
+     "size": 0.2,
+     "color": "#bcb4a4",
+     "mix": 0.22,
+     "height": 0.012
+    }
+   ]
+  },
+  "paste": {
+   "base": "#edd9a0",
+   "rough": 0.45,
+   "tone": 0.03,
+   "detail": 0.5,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 4,
+     "color": "#e4cb86",
+     "mix": 0.45,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2
+    },
+    {
+     "type": "holes",
+     "size": 0.5,
+     "density": 0.25,
+     "color": "#b7964e",
+     "mix": 0.7,
+     "height": -0.12,
+     "squash": 0.6
+    },
+    {
+     "type": "holes",
+     "size": 0.22,
+     "density": 0.25,
+     "color": "#c2a358",
+     "mix": 0.6,
+     "height": -0.05
+    },
+    {
+     "type": "rim",
+     "depth": 0.8,
+     "color": "#d3ac64",
+     "mix": 0.75
+    },
+    {
+     "type": "rim",
+     "depth": 0.28,
+     "color": "#7f7261",
+     "mix": 1
+    }
+   ]
+  }
+ }
+}

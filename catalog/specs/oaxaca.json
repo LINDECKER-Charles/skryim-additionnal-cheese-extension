@@ -1,0 +1,45 @@
+{
+ "id": "oaxaca",
+ "shape": {
+  "type": "yarn",
+  "d": 12,
+  "h": 9,
+  "ribbon": 2.9,
+  "thick": 1.5,
+  "loops": 8,
+  "seed": 5,
+  "irregular": 0.018
+ },
+ "cut": null,
+ "gloss": {
+  "power": 55,
+  "strength": 1.2
+ },
+ "cavity": 0.05,
+ "materials": {
+  "rind": {
+   "base": "#e9d496",
+   "rough": 0.33,
+   "detail": 0.2,
+   "tone": 0.02,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 7,
+     "cover": 0.5,
+     "soft": 2.5,
+     "color": "#e3c87e",
+     "mix": 0.55
+    },
+    {
+     "type": "noise",
+     "size": 4,
+     "cover": 0.3,
+     "soft": 2.8,
+     "color": "#f1e3b0",
+     "mix": 0.45
+    }
+   ]
+  }
+ }
+}

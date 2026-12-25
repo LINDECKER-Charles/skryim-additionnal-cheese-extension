@@ -1,0 +1,251 @@
+{
+ "id": "oscypek",
+ "shape": {
+  "type": "lathe",
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    0.55,
+    0.15
+   ],
+   [
+    0.95,
+    1.2
+   ],
+   [
+    1.9,
+    2.8
+   ],
+   [
+    2.8,
+    4.4
+   ],
+   [
+    3.1,
+    4.9
+   ],
+   [
+    3.45,
+    5.4
+   ],
+   [
+    3.55,
+    6
+   ],
+   [
+    3.6,
+    8
+   ],
+   [
+    3.65,
+    10
+   ],
+   [
+    3.6,
+    12
+   ],
+   [
+    3.55,
+    14
+   ],
+   [
+    3.45,
+    14.6
+   ],
+   [
+    3.1,
+    15.1
+   ],
+   [
+    2.8,
+    15.6
+   ],
+   [
+    1.9,
+    17.2
+   ],
+   [
+    0.95,
+    18.8
+   ],
+   [
+    0.55,
+    19.85
+   ],
+   [
+    0,
+    20
+   ]
+  ],
+  "rows": 22,
+  "segments": 32,
+  "irregular": 0.005
+ },
+ "cut": {
+  "type": "half",
+  "facing": -80
+ },
+ "materials": {
+  "rind": {
+   "base": "#b8792a",
+   "rough": 0.32,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 5,
+     "color": "#9a5a18",
+     "mix": 0.55,
+     "cover": 0.5,
+     "soft": 2.4
+    },
+    {
+     "type": "noise",
+     "size": 2,
+     "color": "#d49a42",
+     "mix": 0.4,
+     "cover": 0.5,
+     "soft": 2
+    },
+    {
+     "type": "noise",
+     "size": 1,
+     "color": "#7a430f",
+     "mix": 0.18,
+     "cover": 0.25
+    },
+    {
+     "type": "carve",
+     "rows": [
+      {
+       "z": 0.5,
+       "h": 3.6,
+       "count": 8,
+       "motif": "diamond"
+      },
+      {
+       "z": 0.37,
+       "h": 1.4,
+       "count": 14,
+       "motif": "tooth"
+      },
+      {
+       "z": 0.63,
+       "h": 1.4,
+       "count": 14,
+       "motif": "tooth"
+      },
+      {
+       "z": 0.305,
+       "h": 0.6,
+       "count": 1,
+       "motif": "line"
+      },
+      {
+       "z": 0.695,
+       "h": 0.6,
+       "count": 1,
+       "motif": "line"
+      },
+      {
+       "z": 0.2,
+       "h": 1.8,
+       "count": 8,
+       "motif": "chevron"
+      },
+      {
+       "z": 0.8,
+       "h": 1.8,
+       "count": 8,
+       "motif": "chevron"
+      }
+     ],
+     "color": "#6e3a0c",
+     "mix": 0.7,
+     "height": -0.22
+    },
+    {
+     "type": "noise",
+     "size": 4,
+     "color": "#5e300a",
+     "mix": 0.55,
+     "cover": 0.5,
+     "z": [
+      -0.2,
+      0.14
+     ],
+     "fade": 0.1
+    },
+    {
+     "type": "noise",
+     "size": 4,
+     "color": "#5e300a",
+     "mix": 0.55,
+     "cover": 0.5,
+     "z": [
+      0.86,
+      1.2
+     ],
+     "fade": 0.1
+    },
+    {
+     "type": "grain",
+     "size": 0.12,
+     "color": "#d9a452",
+     "mix": 0.15
+    }
+   ],
+   "detail": 0.3
+  },
+  "paste": {
+   "base": "#efe0b0",
+   "rough": 0.45,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 2,
+     "color": "#e6d093",
+     "mix": 0.45,
+     "cover": 0.5,
+     "soft": 2
+    },
+    {
+     "type": "fibers",
+     "axis": "z",
+     "size": 0.4,
+     "stretch": 5,
+     "color": "#dcc281",
+     "mix": 0.35
+    },
+    {
+     "type": "holes",
+     "size": 0.3,
+     "density": 0.16,
+     "color": "#c4a662",
+     "mix": 0.6,
+     "height": -0.08,
+     "squash": 1.8
+    },
+    {
+     "type": "rim",
+     "depth": 0.5,
+     "color": "#cf9c48",
+     "mix": 0.9
+    },
+    {
+     "type": "rim",
+     "depth": 0.14,
+     "color": "#8c5214",
+     "mix": 0.95
+    }
+   ],
+   "detail": 0.4
+  }
+ },
+ "gloss": {
+  "power": 55,
+  "strength": 1.2
+ }
+}

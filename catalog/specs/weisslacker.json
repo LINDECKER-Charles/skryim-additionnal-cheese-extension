@@ -1,0 +1,153 @@
+{
+ "id": "weisslacker",
+ "shape": {
+  "type": "box",
+  "l": 12,
+  "w": 12,
+  "h": 11.6,
+  "corner": 1.5,
+  "edge": 1.1,
+  "bulge": 0.035,
+  "taper": 0.97,
+  "pillow": 0.25,
+  "irregular": 0.012
+ },
+ "cut": {
+  "type": "slice",
+  "at": 0.62
+ },
+ "materials": {
+  "rind": {
+   "base": "#f0dfa2",
+   "rough": 0.08,
+   "detail": 0.15,
+   "tone": 0.02,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 8,
+     "color": "#e7d394",
+     "mix": 0.35,
+     "cover": 0.5,
+     "soft": 2.5,
+     "octaves": 2
+    },
+    {
+     "type": "noise",
+     "size": 4,
+     "color": "#f4ebc8",
+     "mix": 0.35,
+     "cover": 0.4,
+     "soft": 2.5,
+     "octaves": 2
+    },
+    {
+     "type": "noise",
+     "size": 1.6,
+     "color": "#e6d08c",
+     "mix": 0.2,
+     "cover": 0.4,
+     "soft": 2,
+     "octaves": 3,
+     "stretch": [
+      0.5,
+      1.6,
+      1
+     ],
+     "warp": 0.3,
+     "height": 0.05,
+     "face": "ends"
+    },
+    {
+     "type": "noise",
+     "size": 3,
+     "color": "#dfc27c",
+     "mix": 0.3,
+     "cover": 0.3,
+     "soft": 2,
+     "octaves": 2,
+     "z": [
+      0,
+      0.22
+     ],
+     "fade": 0.2
+    }
+   ]
+  },
+  "paste": {
+   "base": "#f2e4b0",
+   "rough": 0.45,
+   "detail": 0.3,
+   "tone": 0.02,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 5,
+     "color": "#ead794",
+     "mix": 0.4,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2
+    },
+    {
+     "type": "noise",
+     "size": 1.4,
+     "color": "#f7efcd",
+     "mix": 0.35,
+     "cover": 0.4,
+     "soft": 2,
+     "octaves": 3,
+     "height": 0.03
+    },
+    {
+     "type": "noise",
+     "size": 2.2,
+     "color": "#e3d092",
+     "mix": 0.3,
+     "cover": 0.25,
+     "soft": 1.6,
+     "octaves": 3,
+     "stretch": [
+      0.7,
+      0.7,
+      2
+     ],
+     "height": -0.05
+    },
+    {
+     "type": "noise",
+     "size": 0.9,
+     "color": "#d3bc78",
+     "mix": 0.45,
+     "cover": 0.045,
+     "soft": 0.7,
+     "octaves": 3,
+     "stretch": [
+      0.7,
+      0.7,
+      1.8
+     ],
+     "height": -0.09
+    },
+    {
+     "type": "grain",
+     "size": 0.18,
+     "color": "#faf4d8",
+     "mix": 0.25,
+     "height": 0.012
+    },
+    {
+     "type": "rim",
+     "depth": 0.35,
+     "color": "#e3c878",
+     "mix": 0.7
+    }
+   ]
+  }
+ },
+ "gloss": {
+  "power": 85,
+  "strength": 2.2
+ },
+ "cavity": 0.04
+}

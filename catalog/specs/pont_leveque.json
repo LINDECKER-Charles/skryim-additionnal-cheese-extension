@@ -1,0 +1,134 @@
+{
+ "id": "pont_leveque",
+ "shape": {
+  "type": "box",
+  "l": 10.5,
+  "w": 10.5,
+  "h": 3,
+  "corner": 0.9,
+  "edge": 0.55,
+  "pillow": 0.15,
+  "irregular": 0.014
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 90,
+  "facing": -45
+ },
+ "cavity": 0.03,
+ "gloss": {
+  "power": 30,
+  "strength": 0.7
+ },
+ "materials": {
+  "rind": {
+   "base": "#e2bf8c",
+   "rough": 0.78,
+   "tone": 0.03,
+   "detail": 0.5,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 4,
+     "color": "#d49c5e",
+     "mix": 0.6,
+     "cover": 0.45,
+     "soft": 2,
+     "octaves": 3
+    },
+    {
+     "type": "stripes",
+     "face": "ends",
+     "period": 0.4,
+     "width": 0.5,
+     "angle": 8,
+     "wobble": 0.09,
+     "color": "#c48f58",
+     "mix": 0.45,
+     "height": -0.022
+    },
+    {
+     "type": "noise",
+     "size": 1.5,
+     "color": "#f1e6d2",
+     "mix": 0.8,
+     "cover": 0.62,
+     "soft": 2.0,
+     "octaves": 4,
+     "rough": 0.92,
+     "height": 0.02,
+     "stretch": [
+      1,
+      0.6,
+      1
+     ]
+    },
+    {
+     "type": "noise",
+     "size": 0.7,
+     "color": "#f3eadb",
+     "mix": 0.45,
+     "cover": 0.45,
+     "soft": 1.4,
+     "octaves": 4,
+     "rough": 0.92
+    },
+    {
+     "type": "noise",
+     "size": 1.6,
+     "color": "#d08f52",
+     "mix": 0.4,
+     "cover": 0.25,
+     "soft": 1.4,
+     "octaves": 3,
+     "face": "side"
+    },
+    {
+     "type": "grain",
+     "size": 0.09,
+     "color": "#f4ecdc",
+     "mix": 0.22,
+     "height": 0.006
+    }
+   ]
+  },
+  "paste": {
+   "base": "#ecdc9c",
+   "rough": 0.38,
+   "tone": 0.03,
+   "detail": 0.5,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 2.5,
+     "color": "#e4cd84",
+     "mix": 0.45,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2
+    },
+    {
+     "type": "holes",
+     "size": 0.3,
+     "density": 0.3,
+     "color": "#c4a558",
+     "mix": 0.6,
+     "height": -0.07,
+     "squash": 0.5
+    },
+    {
+     "type": "rim",
+     "depth": 0.35,
+     "color": "#e6c980",
+     "mix": 0.7
+    },
+    {
+     "type": "rim",
+     "depth": 0.1,
+     "color": "#e0b984",
+     "mix": 1
+    }
+   ]
+  }
+ }
+}

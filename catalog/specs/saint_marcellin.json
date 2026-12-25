@@ -1,0 +1,121 @@
+{
+ "id": "saint_marcellin",
+ "shape": {
+  "type": "lathe",
+  "d": 7.5,
+  "h": 2.5,
+  "edge": 0.95,
+  "squash": 0.93,
+  "dish": 0.1,
+  "irregular": 0.04
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 95,
+  "facing": -70
+ },
+ "extras": [
+  {
+   "type": "dish",
+   "d": 9.0,
+   "h": 1.7,
+   "thick": 0.35
+  }
+ ],
+ "materials": {
+  "dish": {
+   "use": "dish",
+   "base": "#8f4a28"
+  },
+  "rind": {
+   "base": "#ecdfae",
+   "rough": 0.45,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 2.8,
+     "cover": 0.5,
+     "color": "#dcbc74",
+     "mix": 0.65
+    },
+    {
+     "type": "noise",
+     "size": 1.2,
+     "cover": 0.4,
+     "color": "#f3ecd4",
+     "mix": 0.65,
+     "rough": 0.7
+    },
+    {
+     "type": "wrinkles",
+     "size": 0.8,
+     "width": 0.9,
+     "sharp": 1.2,
+     "height": 0.06,
+     "stretch": [
+      1,
+      1.6,
+      2.5
+     ],
+     "face": "side"
+    },
+    {
+     "type": "stripes",
+     "face": "top",
+     "period": 0.5,
+     "width": 0.5,
+     "wobble": 0.12,
+     "angle": 12,
+     "color": "#e0c478",
+     "mix": 0.18,
+     "height": -0.025
+    },
+    {
+     "type": "noise",
+     "size": 0.7,
+     "cover": 0.16,
+     "color": "#cfa95c",
+     "mix": 0.4
+    },
+    {
+     "type": "grain",
+     "size": 0.1,
+     "color": "#d9c488",
+     "mix": 0.25
+    }
+   ]
+  },
+  "paste": {
+   "base": "#f2dc97",
+   "rough": 0.22,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 1.6,
+     "cover": 0.5,
+     "color": "#e6c46c",
+     "mix": 0.7,
+     "soft": 2
+    },
+    {
+     "type": "rim",
+     "depth": 0.35,
+     "color": "#c9963f",
+     "mix": 0.9
+    },
+    {
+     "type": "rim",
+     "depth": 1.1,
+     "color": "#f7eac0",
+     "mix": 0.6,
+     "invert": true
+    }
+   ]
+  }
+ },
+ "gloss": {
+  "power": 45,
+  "strength": 1.1
+ },
+ "cavity": 0.04
+}

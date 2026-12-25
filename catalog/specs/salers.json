@@ -1,0 +1,142 @@
+{
+ "id": "salers",
+ "shape": {
+  "type": "lathe",
+  "d": 40,
+  "h": 38,
+  "edge": 3,
+  "bulge": 0.035,
+  "irregular": 0.016,
+  "segments": 44
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 65,
+  "facing": -62
+ },
+ "cavity": 0.08,
+ "gloss": {
+  "power": 25,
+  "strength": 0.6
+ },
+ "materials": {
+  "rind": {
+   "base": "#c3a272",
+   "rough": 0.85,
+   "tone": 0.05,
+   "detail": 0.5,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 16,
+     "color": "#b57d3c",
+     "mix": 0.65,
+     "cover": 0.5,
+     "soft": 2.2,
+     "octaves": 3
+    },
+    {
+     "type": "noise",
+     "size": 13,
+     "color": "#a59b89",
+     "mix": 0.65,
+     "cover": 0.4,
+     "soft": 2,
+     "octaves": 3
+    },
+    {
+     "type": "noise",
+     "size": 6,
+     "color": "#dfc592",
+     "mix": 0.45,
+     "cover": 0.42,
+     "soft": 2.2,
+     "octaves": 4,
+     "height": 0.08
+    },
+    {
+     "type": "noise",
+     "size": 2.6,
+     "color": "#a56a30",
+     "mix": 0.5,
+     "cover": 0.22,
+     "soft": 1.7,
+     "octaves": 4,
+     "height": -0.09
+    },
+    {
+     "type": "noise",
+     "size": 1.6,
+     "color": "#e2d2b0",
+     "mix": 0.4,
+     "cover": 0.35,
+     "soft": 1.6,
+     "octaves": 3
+    },
+    {
+     "type": "weave",
+     "style": "cloth",
+     "size": 0.9,
+     "face": "side",
+     "color": "#94744a",
+     "mix": 0.12,
+     "height": 0.035
+    },
+    {
+     "type": "grain",
+     "size": 0.45,
+     "color": "#8d6b42",
+     "mix": 0.25,
+     "height": 0.03
+    }
+   ]
+  },
+  "paste": {
+   "base": "#ecd188",
+   "rough": 0.5,
+   "tone": 0.03,
+   "detail": 0.6,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 10,
+     "color": "#e4c06a",
+     "mix": 0.5,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2
+    },
+    {
+     "type": "noise",
+     "size": 2.5,
+     "color": "#f2dfa2",
+     "mix": 0.4,
+     "cover": 0.4,
+     "soft": 1.8,
+     "octaves": 4
+    },
+    {
+     "type": "cracks",
+     "size": 9,
+     "width": 0.13,
+     "cover": 0.05,
+     "color": "#c9a452",
+     "mix": 0.45,
+     "height": -0.12
+    },
+    {
+     "type": "rim",
+     "depth": 3,
+     "color": "#dba850",
+     "mix": 0.75
+    },
+    {
+     "type": "rim",
+     "depth": 0.8,
+     "color": "#9c7442",
+     "mix": 1
+    }
+   ]
+  }
+ }
+}

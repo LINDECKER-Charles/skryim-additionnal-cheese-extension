@@ -1,0 +1,488 @@
+{
+ "id": "korbacik",
+ "shape": {
+  "type": "group",
+  "parts": [
+   {
+    "shape": {
+     "type": "braid",
+     "l": 15.5,
+     "d": 1.85,
+     "strands": 3,
+     "strand": 0.42,
+     "turns": 2.4,
+     "steps": 24,
+     "sides": 4,
+     "pinch": 0.7
+    },
+    "rot": [
+     0,
+     0,
+     -3
+    ],
+    "at": [
+     -1.3,
+     -2.0,
+     0.0
+    ],
+    "mat": "rind"
+   },
+   {
+    "shape": {
+     "type": "lathe",
+     "d": 1.75,
+     "h": 0.7,
+     "edge": 0.3,
+     "hole": 0.6,
+     "segments": 8,
+     "side": 1
+    },
+    "rot": [
+     0,
+     90,
+     0
+    ],
+    "at": [
+     5.8999999999999995,
+     -2.06,
+     0.75
+    ],
+    "mat": "rind",
+    "body": false
+   },
+   {
+    "shape": {
+     "type": "lathe",
+     "d": 1.9,
+     "h": 0.55,
+     "edge": 0.25,
+     "hole": 1.0,
+     "segments": 10,
+     "side": 1
+    },
+    "at": [
+     -9.5,
+     -1.52,
+     0.2
+    ],
+    "mat": "rind"
+   },
+   {
+    "shape": {
+     "type": "braid",
+     "l": 5.6,
+     "d": 0.5,
+     "strands": 1,
+     "strand": 0.24,
+     "turns": 0.5,
+     "steps": 4,
+     "sides": 4,
+     "pinch": 1
+    },
+    "rot": [
+     0,
+     0,
+     -12
+    ],
+    "at": [
+     8.938813282054657,
+     -2.7621527342897263,
+     0.12
+    ],
+    "mat": "rind"
+   },
+   {
+    "shape": {
+     "type": "braid",
+     "l": 5.0,
+     "d": 0.5,
+     "strands": 1,
+     "strand": 0.24,
+     "turns": 0.5,
+     "steps": 4,
+     "sides": 4,
+     "pinch": 1
+    },
+    "rot": [
+     0,
+     0,
+     -1
+    ],
+    "at": [
+     8.699619237890978,
+     -2.043631016093209,
+     0.22
+    ],
+    "mat": "rind"
+   },
+   {
+    "shape": {
+     "type": "braid",
+     "l": 4.3999999999999995,
+     "d": 0.5,
+     "strands": 1,
+     "strand": 0.24,
+     "turns": 0.5,
+     "steps": 4,
+     "sides": 4,
+     "pinch": 1
+    },
+    "rot": [
+     0,
+     0,
+     8
+    ],
+    "at": [
+     8.378589751231456,
+     -1.5138191778878562,
+     0.32
+    ],
+    "mat": "rind"
+   },
+   {
+    "shape": {
+     "type": "braid",
+     "l": 15.5,
+     "d": 1.85,
+     "strands": 3,
+     "strand": 0.42,
+     "turns": 2.4,
+     "steps": 24,
+     "sides": 4,
+     "pinch": 0.7
+    },
+    "rot": [
+     0,
+     0,
+     0.5
+    ],
+    "at": [
+     -2.0,
+     0.1,
+     0.0
+    ],
+    "mat": "smoked"
+   },
+   {
+    "shape": {
+     "type": "lathe",
+     "d": 1.75,
+     "h": 0.7,
+     "edge": 0.3,
+     "hole": 0.6,
+     "segments": 8,
+     "side": 1
+    },
+    "rot": [
+     0,
+     90,
+     0
+    ],
+    "at": [
+     5.199999999999999,
+     0.11,
+     0.75
+    ],
+    "mat": "smoked",
+    "body": false
+   },
+   {
+    "shape": {
+     "type": "lathe",
+     "d": 1.9,
+     "h": 0.55,
+     "edge": 0.25,
+     "hole": 1.0,
+     "segments": 10,
+     "side": 1
+    },
+    "at": [
+     -10.200000000000001,
+     0.020000000000000004,
+     0.2
+    ],
+    "mat": "smoked"
+   },
+   {
+    "shape": {
+     "type": "braid",
+     "l": 5.0,
+     "d": 0.5,
+     "strands": 1,
+     "strand": 0.24,
+     "turns": 0.5,
+     "steps": 4,
+     "sides": 4,
+     "pinch": 1
+    },
+    "rot": [
+     0,
+     0,
+     -8.5
+    ],
+    "at": [
+     7.972539658404792,
+     -0.4495235278240266,
+     0.12
+    ],
+    "mat": "smoked"
+   },
+   {
+    "shape": {
+     "type": "braid",
+     "l": 4.3999999999999995,
+     "d": 0.5,
+     "strands": 1,
+     "strand": 0.24,
+     "turns": 0.5,
+     "steps": 4,
+     "sides": 4,
+     "pinch": 1
+    },
+    "rot": [
+     0,
+     0,
+     2.5
+    ],
+    "at": [
+     7.697906087480087,
+     0.1959626522037392,
+     0.22
+    ],
+    "mat": "smoked"
+   },
+   {
+    "shape": {
+     "type": "braid",
+     "l": 5.6,
+     "d": 0.5,
+     "strands": 1,
+     "strand": 0.24,
+     "turns": 0.5,
+     "steps": 4,
+     "sides": 4,
+     "pinch": 1
+    },
+    "rot": [
+     0,
+     0,
+     11.5
+    ],
+    "at": [
+     8.243789172938323,
+     0.8382302163681521,
+     0.32
+    ],
+    "mat": "smoked"
+   },
+   {
+    "shape": {
+     "type": "braid",
+     "l": 15.5,
+     "d": 1.85,
+     "strands": 3,
+     "strand": 0.42,
+     "turns": 2.4,
+     "steps": 24,
+     "sides": 4,
+     "pinch": 0.7
+    },
+    "rot": [
+     0,
+     0,
+     3
+    ],
+    "at": [
+     -1.4000000000000001,
+     2.1,
+     0.0
+    ],
+    "mat": "rind"
+   },
+   {
+    "shape": {
+     "type": "lathe",
+     "d": 1.75,
+     "h": 0.7,
+     "edge": 0.3,
+     "hole": 0.6,
+     "segments": 8,
+     "side": 1
+    },
+    "rot": [
+     0,
+     90,
+     0
+    ],
+    "at": [
+     5.8,
+     2.16,
+     0.75
+    ],
+    "mat": "rind",
+    "body": false
+   },
+   {
+    "shape": {
+     "type": "lathe",
+     "d": 1.9,
+     "h": 0.55,
+     "edge": 0.25,
+     "hole": 1.0,
+     "segments": 10,
+     "side": 1
+    },
+    "at": [
+     -9.600000000000001,
+     1.62,
+     0.2
+    ],
+    "mat": "rind"
+   },
+   {
+    "shape": {
+     "type": "braid",
+     "l": 4.3999999999999995,
+     "d": 0.5,
+     "strands": 1,
+     "strand": 0.24,
+     "turns": 0.5,
+     "steps": 4,
+     "sides": 4,
+     "pinch": 1
+    },
+    "rot": [
+     0,
+     0,
+     -6
+    ],
+    "at": [
+     8.287948169810202,
+     1.6900373808111626,
+     0.12
+    ],
+    "mat": "rind"
+   },
+   {
+    "shape": {
+     "type": "braid",
+     "l": 5.6,
+     "d": 0.5,
+     "strands": 1,
+     "strand": 0.24,
+     "turns": 0.5,
+     "steps": 4,
+     "sides": 4,
+     "pinch": 1
+    },
+    "rot": [
+     0,
+     0,
+     5
+    ],
+    "at": [
+     8.889345154656887,
+     2.344036079693443,
+     0.22
+    ],
+    "mat": "rind"
+   },
+   {
+    "shape": {
+     "type": "braid",
+     "l": 5.0,
+     "d": 0.5,
+     "strands": 1,
+     "strand": 0.24,
+     "turns": 0.5,
+     "steps": 4,
+     "sides": 4,
+     "pinch": 1
+    },
+    "rot": [
+     0,
+     0,
+     14
+    ],
+    "at": [
+     8.525739315689991,
+     2.8848047389991693,
+     0.32
+    ],
+    "mat": "rind"
+   }
+  ],
+  "irregular": 0.008
+ },
+ "cut": null,
+ "gloss": {
+  "power": 55,
+  "strength": 1.25
+ },
+ "materials": {
+  "rind": {
+   "base": "#e9dcb4",
+   "rough": 0.4,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 4,
+     "cover": 0.5,
+     "color": "#d3b877",
+     "mix": 0.6,
+     "soft": 2,
+     "octaves": 3
+    },
+    {
+     "type": "noise",
+     "size": 1.5,
+     "cover": 0.45,
+     "color": "#f2ead0",
+     "mix": 0.5,
+     "octaves": 3
+    },
+    {
+     "type": "fibers",
+     "axis": "x",
+     "size": 0.12,
+     "stretch": 14,
+     "color": "#d3b877",
+     "mix": 0.3,
+     "height": 0.015
+    }
+   ]
+  },
+  "smoked": {
+   "base": "#d9ae63",
+   "rough": 0.4,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 4,
+     "cover": 0.5,
+     "color": "#b98538",
+     "mix": 0.6,
+     "soft": 2,
+     "octaves": 3
+    },
+    {
+     "type": "noise",
+     "size": 1.5,
+     "cover": 0.45,
+     "color": "#e8c888",
+     "mix": 0.5,
+     "octaves": 3
+    },
+    {
+     "type": "fibers",
+     "axis": "x",
+     "size": 0.12,
+     "stretch": 14,
+     "color": "#b98538",
+     "mix": 0.3,
+     "height": 0.015
+    }
+   ]
+  }
+ }
+}

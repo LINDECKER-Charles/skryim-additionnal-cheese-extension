@@ -1,0 +1,322 @@
+{
+ "id": "shanklish",
+ "shape": {
+  "type": "group",
+  "parts": [
+   {
+    "shape": {
+     "type": "lathe",
+     "profile": [
+      [
+       0,
+       0
+      ],
+      [
+       1.9250000000000003,
+       0.28
+      ],
+      [
+       3.15,
+       1.75
+      ],
+      [
+       3.5,
+       3.5
+      ],
+      [
+       3.15,
+       5.25
+      ],
+      [
+       2.1,
+       6.405
+      ],
+      [
+       0,
+       6.93
+      ]
+     ],
+     "rows": 11,
+     "segments": 20
+    },
+    "at": [
+     0.6,
+     -3.6,
+     0
+    ],
+    "mat": "rind"
+   },
+   {
+    "shape": {
+     "type": "lathe",
+     "profile": [
+      [
+       0,
+       0
+      ],
+      [
+       1.87,
+       0.272
+      ],
+      [
+       3.06,
+       1.7
+      ],
+      [
+       3.4,
+       3.4
+      ],
+      [
+       3.06,
+       5.1
+      ],
+      [
+       2.04,
+       6.222
+      ],
+      [
+       0,
+       6.732
+      ]
+     ],
+     "rows": 11,
+     "segments": 20
+    },
+    "at": [
+     -5.6,
+     1.2,
+     0
+    ],
+    "mat": "chili",
+    "cut": false
+   },
+   {
+    "shape": {
+     "type": "lathe",
+     "profile": [
+      [
+       0,
+       0
+      ],
+      [
+       1.9250000000000003,
+       0.28
+      ],
+      [
+       3.15,
+       1.75
+      ],
+      [
+       3.5,
+       3.5
+      ],
+      [
+       3.15,
+       5.25
+      ],
+      [
+       2.1,
+       6.405
+      ],
+      [
+       0,
+       6.93
+      ]
+     ],
+     "rows": 11,
+     "segments": 20
+    },
+    "at": [
+     2.6,
+     3.4,
+     0
+    ],
+    "mat": "rind",
+    "cut": false
+   },
+   {
+    "shape": {
+     "type": "lathe",
+     "profile": [
+      [
+       0,
+       0
+      ],
+      [
+       1.7600000000000002,
+       0.256
+      ],
+      [
+       2.8800000000000003,
+       1.6
+      ],
+      [
+       3.2,
+       3.2
+      ],
+      [
+       2.8800000000000003,
+       4.800000000000001
+      ],
+      [
+       1.92,
+       5.856000000000001
+      ],
+      [
+       0,
+       6.336
+      ]
+     ],
+     "rows": 11,
+     "segments": 20
+    },
+    "at": [
+     7.6,
+     -1.4,
+     0
+    ],
+    "mat": "chili",
+    "cut": false
+   }
+  ],
+  "irregular": 0.02
+ },
+ "cut": {
+  "type": "half",
+  "facing": -90,
+  "offset": 3.6
+ },
+ "materials": {
+  "rind": {
+   "base": "#777339",
+   "rough": 0.88,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 2,
+     "cover": 0.5,
+     "color": "#565b28",
+     "mix": 0.65
+    },
+    {
+     "type": "noise",
+     "size": 1,
+     "cover": 0.4,
+     "color": "#9a8a45",
+     "mix": 0.5
+    },
+    {
+     "type": "flakes",
+     "length": 0.6,
+     "width": 0.25,
+     "density": 0.8,
+     "colors": [
+      "#47521f",
+      "#6c7030",
+      "#8b7a38"
+     ],
+     "mix": 0.9,
+     "height": 0.09
+    },
+    {
+     "type": "spots",
+     "size": 0.25,
+     "density": 0.45,
+     "color": "#d9c393",
+     "mix": 0.85,
+     "height": 0.06
+    },
+    {
+     "type": "grain",
+     "size": 0.12,
+     "color": "#2e2a18",
+     "mix": 0.35,
+     "height": 0.05
+    }
+   ]
+  },
+  "chili": {
+   "base": "#9c3f20",
+   "rough": 0.8,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 2,
+     "cover": 0.5,
+     "color": "#7a2a16",
+     "mix": 0.65
+    },
+    {
+     "type": "noise",
+     "size": 1,
+     "cover": 0.4,
+     "color": "#bd6128",
+     "mix": 0.55
+    },
+    {
+     "type": "flakes",
+     "length": 0.6,
+     "width": 0.25,
+     "density": 0.8,
+     "colors": [
+      "#6e2012",
+      "#b8461f",
+      "#c97a32"
+     ],
+     "mix": 0.9,
+     "height": 0.09
+    },
+    {
+     "type": "spots",
+     "size": 0.25,
+     "density": 0.45,
+     "color": "#d9c393",
+     "mix": 0.85,
+     "height": 0.06
+    },
+    {
+     "type": "grain",
+     "size": 0.12,
+     "color": "#2e2a18",
+     "mix": 0.35,
+     "height": 0.05
+    }
+   ]
+  },
+  "paste": {
+   "base": "#eee3c0",
+   "rough": 0.7,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 1,
+     "cover": 0.5,
+     "color": "#decb98",
+     "mix": 0.6
+    },
+    {
+     "type": "cracks",
+     "size": 1.6,
+     "width": 0.06,
+     "cover": 0.4,
+     "color": "#c6b07a",
+     "mix": 0.6,
+     "height": -0.05
+    },
+    {
+     "type": "grain",
+     "size": 0.15,
+     "color": "#f5eed8",
+     "mix": 0.5,
+     "height": 0.04
+    },
+    {
+     "type": "rim",
+     "depth": 0.45,
+     "color": "#a98a44",
+     "mix": 0.9
+    }
+   ]
+  }
+ }
+}

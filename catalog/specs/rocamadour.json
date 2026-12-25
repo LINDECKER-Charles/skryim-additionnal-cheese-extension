@@ -1,0 +1,151 @@
+{
+ "id": "rocamadour",
+ "shape": {
+  "type": "group",
+  "irregular": 0.018,
+  "parts": [
+   {
+    "shape": {
+     "type": "lathe",
+     "d": 6,
+     "h": 1.55,
+     "edge": 0.65,
+     "irregular": 0.02
+    },
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "cut": false
+   },
+   {
+    "shape": {
+     "type": "lathe",
+     "d": 6,
+     "h": 1.55,
+     "edge": 0.65,
+     "irregular": 0.02
+    },
+    "at": [
+     1.3,
+     0.6,
+     1.42
+    ],
+    "rot": [
+     2,
+     -3,
+     40
+    ],
+    "cut": false
+   },
+   {
+    "shape": {
+     "type": "lathe",
+     "d": 6,
+     "h": 1.55,
+     "edge": 0.65,
+     "irregular": 0.02
+    },
+    "at": [
+     -0.2,
+     -0.2,
+     2.86
+    ],
+    "rot": [
+     0,
+     0,
+     100
+    ]
+   }
+  ]
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 80,
+  "facing": -68
+ },
+ "materials": {
+  "rind": {
+   "base": "#e9dfbd",
+   "rough": 0.6,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 2.4,
+     "cover": 0.4,
+     "color": "#d9c28a",
+     "mix": 0.55
+    },
+    {
+     "type": "noise",
+     "size": 1.2,
+     "cover": 0.45,
+     "color": "#f2ecd8",
+     "mix": 0.6
+    },
+    {
+     "type": "wrinkles",
+     "size": 0.45,
+     "width": 0.6,
+     "sharp": 1.5,
+     "height": 0.025,
+     "stretch": [
+      1,
+      2.5,
+      1
+     ]
+    },
+    {
+     "type": "stripes",
+     "face": "top",
+     "period": 0.6,
+     "width": 0.3,
+     "wobble": 0.05,
+     "angle": 20,
+     "color": "#d5c08c",
+     "mix": 0.2,
+     "height": -0.022
+    },
+    {
+     "type": "noise",
+     "size": 0.5,
+     "cover": 0.12,
+     "color": "#c9a868",
+     "mix": 0.45
+    },
+    {
+     "type": "grain",
+     "size": 0.1,
+     "color": "#cdb783",
+     "mix": 0.25
+    }
+   ]
+  },
+  "paste": {
+   "base": "#f0e6c4",
+   "rough": 0.4,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 1.2,
+     "cover": 0.5,
+     "color": "#e6d49f",
+     "mix": 0.6,
+     "soft": 2
+    },
+    {
+     "type": "rim",
+     "depth": 0.22,
+     "color": "#cfae68",
+     "mix": 0.95
+    }
+   ]
+  }
+ },
+ "gloss": {
+  "power": 35,
+  "strength": 0.8
+ },
+ "cavity": 0.05
+}

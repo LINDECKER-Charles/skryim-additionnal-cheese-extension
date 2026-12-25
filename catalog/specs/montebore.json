@@ -1,0 +1,133 @@
+{
+ "id": "montebore",
+ "shape": {
+  "type": "group",
+  "irregular": 0.018,
+  "parts": [
+   {
+    "shape": {
+     "type": "lathe",
+     "d": 14,
+     "h": 5.2,
+     "edge": 1.15,
+     "bulge": 0.04,
+     "segments": 30
+    },
+    "at": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": {
+     "type": "lathe",
+     "d": 10.6,
+     "h": 4.6,
+     "edge": 1.15,
+     "bulge": 0.04,
+     "segments": 30
+    },
+    "at": [
+     0.2,
+     -0.1,
+     4.95
+    ]
+   },
+   {
+    "shape": {
+     "type": "lathe",
+     "d": 7.2,
+     "h": 4.2,
+     "edge": 1.15,
+     "bulge": 0.04,
+     "segments": 30
+    },
+    "at": [
+     -0.1,
+     0.15,
+     9.3
+    ]
+   }
+  ]
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 70
+ },
+ "materials": {
+  "rind": {
+   "base": "#ded0a4",
+   "rough": 0.68,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 4,
+     "cover": 0.5,
+     "soft": 1.4,
+     "color": "#c6a768",
+     "mix": 0.7
+    },
+    {
+     "type": "noise",
+     "size": 1.8,
+     "cover": 0.4,
+     "soft": 1.4,
+     "color": "#ebe3c8",
+     "mix": 0.65
+    },
+    {
+     "type": "wrinkles",
+     "size": 1.1,
+     "width": 0.55,
+     "color": "#a38a55",
+     "mix": 0.5,
+     "height": 0.08
+    },
+    {
+     "type": "noise",
+     "size": 1.2,
+     "cover": 0.15,
+     "soft": 1.4,
+     "color": "#9a7a48",
+     "mix": 0.45
+    },
+    {
+     "type": "grain",
+     "size": 0.15,
+     "color": "#f0e9d4",
+     "mix": 0.35,
+     "height": 0.015
+    }
+   ]
+  },
+  "paste": {
+   "base": "#eee3bd",
+   "rough": 0.5,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 2.5,
+     "cover": 0.5,
+     "soft": 1.4,
+     "color": "#e5d49c",
+     "mix": 0.5
+    },
+    {
+     "type": "holes",
+     "size": 0.35,
+     "density": 0.2,
+     "color": "#c2ad74",
+     "mix": 0.65,
+     "height": -0.1
+    },
+    {
+     "type": "rim",
+     "depth": 0.5,
+     "color": "#cdab62",
+     "mix": 0.85
+    }
+   ]
+  }
+ }
+}

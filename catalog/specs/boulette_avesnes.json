@@ -1,0 +1,146 @@
+{
+ "id": "boulette_avesnes",
+ "shape": {
+  "type": "lathe",
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    3.1,
+    0
+   ],
+   [
+    4.0,
+    0.7
+   ],
+   [
+    3.8,
+    2.4
+   ],
+   [
+    3.0,
+    4.8
+   ],
+   [
+    2.1,
+    7.2
+   ],
+   [
+    1.2,
+    9.1
+   ],
+   [
+    0.55,
+    9.9
+   ],
+   [
+    0,
+    10
+   ]
+  ],
+  "rows": 14,
+  "segments": 32,
+  "irregular": 0.05
+ },
+ "cut": {
+  "type": "half",
+  "facing": -30,
+  "offset": 0
+ },
+ "gloss": {
+  "power": 25,
+  "strength": 0.55
+ },
+ "materials": {
+  "rind": {
+   "base": "#ae3a1a",
+   "rough": 0.8,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 3,
+     "color": "#8c2812",
+     "mix": 0.7,
+     "cover": 0.5,
+     "height": 0.1
+    },
+    {
+     "type": "noise",
+     "size": 1.2,
+     "color": "#c65524",
+     "mix": 0.6,
+     "cover": 0.4,
+     "height": 0.06
+    },
+    {
+     "type": "spots",
+     "size": 0.5,
+     "density": 0.25,
+     "color": "#7c200e",
+     "mix": 0.5,
+     "height": -0.06,
+     "ragged": 0.3
+    },
+    {
+     "type": "grain",
+     "size": 0.22,
+     "color": "#d4632a",
+     "mix": 0.55,
+     "height": 0.05
+    },
+    {
+     "type": "grain",
+     "size": 0.12,
+     "color": "#6e1d0c",
+     "mix": 0.45,
+     "height": 0.02
+    }
+   ]
+  },
+  "paste": {
+   "base": "#efe0b8",
+   "rough": 0.65,
+   "layers": [
+    {
+     "type": "grain",
+     "size": 0.25,
+     "color": "#e2cc96",
+     "mix": 0.6,
+     "height": 0.03
+    },
+    {
+     "type": "flakes",
+     "length": 0.55,
+     "width": 0.16,
+     "density": 0.3,
+     "colors": [
+      "#66732f",
+      "#4a5a28",
+      "#8a8440"
+     ],
+     "mix": 0.85
+    },
+    {
+     "type": "spots",
+     "size": 0.2,
+     "density": 0.25,
+     "color": "#3a2f22"
+    },
+    {
+     "type": "rim",
+     "depth": 0.3,
+     "color": "#d07534",
+     "mix": 0.9
+    },
+    {
+     "type": "rim",
+     "depth": 0.12,
+     "color": "#a33418",
+     "mix": 1
+    }
+   ]
+  }
+ }
+}

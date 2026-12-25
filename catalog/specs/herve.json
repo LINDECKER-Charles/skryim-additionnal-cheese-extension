@@ -1,0 +1,102 @@
+{
+ "id": "herve",
+ "shape": {
+  "type": "box",
+  "l": 6,
+  "w": 6,
+  "h": 5,
+  "corner": 0.55,
+  "edge": 0.55,
+  "bulge": 0.02,
+  "pillow": 0.12,
+  "irregular": 0.02
+ },
+ "cut": {
+  "type": "half",
+  "facing": -68,
+  "offset": 0.1
+ },
+ "gloss": {
+  "power": 65,
+  "strength": 1.4
+ },
+ "materials": {
+  "rind": {
+   "base": "#c86a22",
+   "rough": 0.28,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 3,
+     "octaves": 2,
+     "soft": 2.6,
+     "color": "#a94d14",
+     "mix": 0.4
+    },
+    {
+     "type": "noise",
+     "size": 1.6,
+     "octaves": 3,
+     "cover": 0.3,
+     "color": "#e2933a",
+     "mix": 0.18,
+     "soft": 2.6
+    },
+    {
+     "type": "noise",
+     "size": 1.2,
+     "cover": 0.1,
+     "color": "#ecd3a0",
+     "mix": 0.55,
+     "rough": 0.7
+    },
+    {
+     "type": "grain",
+     "size": 0.12,
+     "color": "#e8a85a",
+     "mix": 0.1,
+     "height": 0.012
+    }
+   ],
+   "detail": 0.35,
+   "tone": 0.02
+  },
+  "paste": {
+   "base": "#f4dc92",
+   "rough": 0.42,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 2.5,
+     "octaves": 2,
+     "soft": 2,
+     "color": "#ecca68",
+     "mix": 0.55
+    },
+    {
+     "type": "holes",
+     "size": 0.28,
+     "density": 0.25,
+     "color": "#c6a453",
+     "mix": 0.65,
+     "height": -0.07
+    },
+    {
+     "type": "rim",
+     "depth": 0.55,
+     "color": "#e3b95c",
+     "mix": 0.9
+    },
+    {
+     "type": "rim",
+     "depth": 0.16,
+     "color": "#b9601f",
+     "mix": 0.95
+    }
+   ],
+   "detail": 0.35,
+   "tone": 0.02
+  }
+ },
+ "cavity": 0.04
+}

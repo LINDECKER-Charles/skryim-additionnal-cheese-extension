@@ -1,0 +1,116 @@
+{
+ "id": "parenica",
+ "shape": {
+  "type": "spiral",
+  "thick": 0.46,
+  "h": 5,
+  "turns": 4,
+  "gap": 1.1,
+  "double": true
+ },
+ "extras": [
+  {
+   "type": "cord",
+   "z": 0.5,
+   "radius": 0.2,
+   "mat": "string"
+  }
+ ],
+ "cut": {
+  "type": "slice",
+  "at": 0.72
+ },
+ "gloss": {
+  "power": 45,
+  "strength": 1.1
+ },
+ "materials": {
+  "rind": {
+   "base": "#d9a455",
+   "rough": 0.42,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 5,
+     "cover": 0.5,
+     "color": "#bd7c2c",
+     "mix": 0.6,
+     "soft": 2.6,
+     "octaves": 3
+    },
+    {
+     "type": "noise",
+     "size": 2,
+     "cover": 0.45,
+     "color": "#e8c079",
+     "mix": 0.45,
+     "soft": 2.4,
+     "octaves": 3
+    },
+    {
+     "type": "rings",
+     "period": 0.9,
+     "width": 0.3,
+     "wobble": 0.35,
+     "color": "#b97a2e",
+     "mix": 0.35,
+     "height": -0.035,
+     "face": "side"
+    },
+    {
+     "type": "fibers",
+     "axis": "around",
+     "size": 0.18,
+     "stretch": 10,
+     "color": "#ecc98a",
+     "mix": 0.3,
+     "height": 0.02
+    },
+    {
+     "type": "noise",
+     "size": 2.5,
+     "cover": 0.45,
+     "color": "#a8661f",
+     "mix": 0.5,
+     "soft": 2,
+     "octaves": 3,
+     "face": "top"
+    }
+   ]
+  },
+  "string": {
+   "base": "#e2b862",
+   "rough": 0.45,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 0.6,
+     "cover": 0.5,
+     "color": "#b77a2c",
+     "mix": 0.6
+    }
+   ]
+  },
+  "paste": {
+   "base": "#f0dca4",
+   "rough": 0.5,
+   "layers": [
+    {
+     "type": "fibers",
+     "axis": "x",
+     "size": 0.2,
+     "stretch": 7,
+     "color": "#dfc27a",
+     "mix": 0.5,
+     "height": 0.02
+    },
+    {
+     "type": "rim",
+     "depth": 0.1,
+     "color": "#b9782a",
+     "mix": 0.9
+    }
+   ]
+  }
+ }
+}

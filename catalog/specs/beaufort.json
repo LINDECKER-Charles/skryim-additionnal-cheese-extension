@@ -1,0 +1,156 @@
+{
+ "id": "beaufort",
+ "shape": {
+  "type": "lathe",
+  "d": 62,
+  "h": 14,
+  "edge": 1.1,
+  "bulge": -0.045,
+  "irregular": 0.006,
+  "segments": 44
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 65,
+  "facing": -62
+ },
+ "cavity": 0.08,
+ "gloss": {
+  "power": 35,
+  "strength": 0.8
+ },
+ "materials": {
+  "rind": {
+   "base": "#a96f36",
+   "rough": 0.62,
+   "tone": 0.04,
+   "detail": 0.5,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 22,
+     "color": "#9a602c",
+     "mix": 0.55,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 3
+    },
+    {
+     "type": "noise",
+     "size": 9,
+     "color": "#c89455",
+     "mix": 0.4,
+     "cover": 0.4,
+     "soft": 2,
+     "octaves": 3
+    },
+    {
+     "type": "fibers",
+     "face": "side",
+     "axis": "around",
+     "size": 0.9,
+     "stretch": 9,
+     "color": "#8a5528",
+     "mix": 0.35,
+     "height": 0.03
+    },
+    {
+     "type": "noise",
+     "size": 1.1,
+     "color": "#dfc08a",
+     "mix": 0.55,
+     "cover": 0.35,
+     "soft": 1.2,
+     "octaves": 3,
+     "face": "side",
+     "height": 0.04
+    },
+    {
+     "type": "noise",
+     "size": 7,
+     "color": "#dcbf90",
+     "mix": 0.45,
+     "cover": 0.3,
+     "soft": 1.8,
+     "octaves": 4,
+     "face": "side"
+    },
+    {
+     "type": "noise",
+     "size": 18,
+     "color": "#c59a62",
+     "mix": 0.5,
+     "cover": 0.42,
+     "soft": 2.4,
+     "octaves": 3,
+     "face": "ends",
+     "rough": 0.85
+    },
+    {
+     "type": "noise",
+     "size": 1.2,
+     "color": "#d2ab74",
+     "mix": 0.28,
+     "cover": 0.35,
+     "soft": 1.8,
+     "octaves": 3,
+     "face": "ends",
+     "height": 0.03
+    },
+    {
+     "type": "emblem",
+     "motif": "ring",
+     "size": 33,
+     "width": 0.05,
+     "color": "#8f5a2a",
+     "mix": 0.35,
+     "height": -0.08
+    },
+    {
+     "type": "grain",
+     "size": 0.45,
+     "color": "#d9b67e",
+     "mix": 0.18,
+     "height": 0.02
+    }
+   ]
+  },
+  "paste": {
+   "base": "#f0dc9c",
+   "rough": 0.42,
+   "tone": 0.03,
+   "detail": 0.5,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 12,
+     "color": "#ead084",
+     "mix": 0.45,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2
+    },
+    {
+     "type": "holes",
+     "size": 0.8,
+     "density": 0.04,
+     "color": "#c6a154",
+     "mix": 0.55,
+     "height": -0.15
+    },
+    {
+     "type": "rim",
+     "depth": 3.2,
+     "color": "#e0b660",
+     "mix": 0.7
+    },
+    {
+     "type": "rim",
+     "depth": 0.55,
+     "color": "#a86c30",
+     "mix": 1
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "id": "livarot",
+ "shape": {
+  "type": "lathe",
+  "d": 12,
+  "h": 5,
+  "edge": 0.9,
+  "bulge": 0.02,
+  "irregular": 0.012
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 70
+ },
+ "extras": [
+  {
+   "type": "bands",
+   "z": [
+    0.22,
+    0.36,
+    0.5,
+    0.64,
+    0.78
+   ],
+   "width": 0.42,
+   "thick": 0.11,
+   "mat": "reed"
+  }
+ ],
+ "materials": {
+  "reed": {
+   "base": "#7f7040",
+   "append": [
+    {
+     "type": "noise",
+     "size": 2,
+     "color": "#4f4a28",
+     "mix": 0.55,
+     "cover": 0.45
+    },
+    {
+     "type": "noise",
+     "size": 1.5,
+     "color": "#a8955a",
+     "mix": 0.5,
+     "cover": 0.3
+    }
+   ]
+  },
+  "rind": {
+   "base": "#cf8238",
+   "rough": 0.45,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 3.5,
+     "color": "#bd6524",
+     "mix": 0.65,
+     "cover": 0.5
+    },
+    {
+     "type": "noise",
+     "size": 1.2,
+     "color": "#dfa45c",
+     "mix": 0.5,
+     "cover": 0.4
+    },
+    {
+     "type": "stripes",
+     "face": "top",
+     "period": 0.85,
+     "width": 0.4,
+     "angle": 20,
+     "color": "#ecc48a",
+     "mix": 0.3,
+     "height": 0.035
+    },
+    {
+     "type": "stripes",
+     "face": "top",
+     "period": 2.6,
+     "width": 0.2,
+     "angle": 108,
+     "color": "#a9561f",
+     "mix": 0.3,
+     "height": -0.03
+    },
+    {
+     "type": "noise",
+     "size": 2.0,
+     "color": "#ead0a6",
+     "mix": 0.45,
+     "cover": 0.18,
+     "rough": 0.8
+    },
+    {
+     "type": "grain",
+     "size": 0.12,
+     "color": "#e8b478",
+     "mix": 0.3,
+     "height": 0.012
+    }
+   ]
+  },
+  "paste": {
+   "base": "#ecd38e",
+   "rough": 0.4,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 2,
+     "color": "#e2c272",
+     "mix": 0.5,
+     "cover": 0.5,
+     "soft": 2
+    },
+    {
+     "type": "holes",
+     "size": 0.4,
+     "density": 0.3,
+     "color": "#b98f45",
+     "mix": 0.7,
+     "height": -0.12
+    },
+    {
+     "type": "rim",
+     "depth": 0.2,
+     "color": "#c4702c",
+     "mix": 0.95
+    }
+   ]
+  }
+ }
+}

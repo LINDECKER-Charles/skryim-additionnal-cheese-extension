@@ -1,0 +1,100 @@
+{
+ "id": "schabziger",
+ "shape": {
+  "type": "lathe",
+  "d": 5.6,
+  "h": 6.8,
+  "taper": 0.72,
+  "edge": 0.55,
+  "irregular": 0.012
+ },
+ "cut": {
+  "type": "half",
+  "facing": -62,
+  "piece": true
+ },
+ "gloss": {
+  "power": 30,
+  "strength": 0.7
+ },
+ "materials": {
+  "rind": {
+   "base": "#c5cba6",
+   "rough": 0.72,
+   "detail": 0.5,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 2.6,
+     "cover": 0.5,
+     "soft": 2,
+     "color": "#b6be94",
+     "mix": 0.45
+    },
+    {
+     "type": "noise",
+     "size": 1.1,
+     "cover": 0.35,
+     "soft": 1.5,
+     "color": "#d3d7b6",
+     "mix": 0.45,
+     "height": 0.025
+    },
+    {
+     "type": "fibers",
+     "face": "side",
+     "axis": "z",
+     "size": 0.5,
+     "stretch": 7,
+     "color": "#a9b287",
+     "mix": 0.14,
+     "height": -0.012
+    },
+    {
+     "type": "spots",
+     "size": 0.11,
+     "density": 0.22,
+     "ragged": 0.6,
+     "color": "#7c8852",
+     "mix": 0.6
+    }
+   ]
+  },
+  "paste": {
+   "base": "#ccd1ad",
+   "rough": 0.68,
+   "detail": 0.5,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 2,
+     "soft": 1.8,
+     "color": "#bbc295",
+     "mix": 0.55
+    },
+    {
+     "type": "spots",
+     "size": 0.18,
+     "density": 0.35,
+     "ragged": 0.6,
+     "color": "#6f7d42",
+     "mix": 0.8
+    },
+    {
+     "type": "holes",
+     "size": 0.2,
+     "density": 0.2,
+     "color": "#8b965c",
+     "mix": 0.65,
+     "height": -0.03
+    },
+    {
+     "type": "rim",
+     "depth": 0.25,
+     "color": "#aab381",
+     "mix": 0.85
+    }
+   ]
+  }
+ }
+}

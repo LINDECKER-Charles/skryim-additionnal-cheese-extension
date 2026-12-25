@@ -1,0 +1,169 @@
+{
+ "id": "leyden",
+ "shape": {
+  "type": "lathe",
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    9,
+    0
+   ],
+   [
+    14.6,
+    0.1
+   ],
+   [
+    16.4,
+    0.8
+   ],
+   [
+    17.4,
+    2.6
+   ],
+   [
+    18.2,
+    5.8
+   ],
+   [
+    18.85,
+    9.2
+   ],
+   [
+    18.95,
+    9.95
+   ],
+   [
+    18.95,
+    9.95
+   ],
+   [
+    18.4,
+    10
+   ],
+   [
+    10,
+    10
+   ],
+   [
+    0,
+    10
+   ]
+  ],
+  "rows": 22,
+  "segments": 40,
+  "irregular": 0.004
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 60
+ },
+ "materials": {
+  "rind": {
+   "base": "#6e2716",
+   "rough": 0.15,
+   "detail": 0.3,
+   "tone": 0.02,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 12,
+     "color": "#581c0f",
+     "mix": 0.4,
+     "cover": 0.5,
+     "soft": 2.5,
+     "octaves": 2
+    },
+    {
+     "type": "noise",
+     "size": 5,
+     "color": "#83301d",
+     "mix": 0.3,
+     "cover": 0.35,
+     "soft": 2.5,
+     "octaves": 2
+    },
+    {
+     "type": "line",
+     "z": 0.985,
+     "width": 0.32,
+     "wobble": 0.05,
+     "color": "#b4583a",
+     "mix": 0.6,
+     "face": "side"
+    },
+    {
+     "type": "noise",
+     "size": 4,
+     "color": "#4c140d",
+     "mix": 0.45,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2,
+     "z": [
+      0,
+      0.25
+     ],
+     "fade": 0.2
+    }
+   ]
+  },
+  "paste": {
+   "base": "#e8cf74",
+   "rough": 0.42,
+   "detail": 0.3,
+   "tone": 0.02,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 7,
+     "color": "#dfbf5a",
+     "mix": 0.4,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2
+    },
+    {
+     "type": "flakes",
+     "length": 0.85,
+     "width": 0.36,
+     "density": 0.045,
+     "colors": [
+      "#7a5420",
+      "#5a3a14",
+      "#8f6a2c"
+     ],
+     "mix": 0.9,
+     "height": 0.02
+    },
+    {
+     "type": "holes",
+     "size": 0.35,
+     "density": 0.05,
+     "color": "#c4a044",
+     "mix": 0.5,
+     "height": -0.06
+    },
+    {
+     "type": "rim",
+     "depth": 1.0,
+     "color": "#d3a23e",
+     "mix": 0.65
+    },
+    {
+     "type": "rim",
+     "depth": 0.22,
+     "color": "#6a1c12",
+     "mix": 0.95
+    }
+   ]
+  }
+ },
+ "gloss": {
+  "power": 70,
+  "strength": 1.7
+ },
+ "cavity": 0.03
+}

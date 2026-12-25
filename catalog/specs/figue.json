@@ -1,0 +1,149 @@
+{
+ "id": "figue",
+ "shape": {
+  "type": "lathe",
+  "profile": [
+   [
+    0,
+    0
+   ],
+   [
+    2.0,
+    0
+   ],
+   [
+    3.15,
+    0.8
+   ],
+   [
+    3.55,
+    2.2
+   ],
+   [
+    3.2,
+    3.7
+   ],
+   [
+    2.2,
+    4.9
+   ],
+   [
+    1.15,
+    5.7
+   ],
+   [
+    0.62,
+    6.3
+   ],
+   [
+    0.75,
+    6.85
+   ],
+   [
+    0.4,
+    7.15
+   ],
+   [
+    0,
+    7.05
+   ]
+  ],
+  "rows": 22,
+  "segments": 40,
+  "folds": {
+   "count": 9,
+   "depth": 0.28,
+   "from": 0.45,
+   "power": 1.0,
+   "twist": 1.2
+  },
+  "irregular": 0.022
+ },
+ "cut": {
+  "type": "half",
+  "facing": -55,
+  "offset": 0.7
+ },
+ "materials": {
+  "rind": {
+   "base": "#77746c",
+   "rough": 0.88,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 2.8,
+     "cover": 0.5,
+     "color": "#4d4c4a",
+     "mix": 0.7
+    },
+    {
+     "type": "noise",
+     "size": 1.2,
+     "cover": 0.4,
+     "color": "#b6b3a6",
+     "mix": 0.65
+    },
+    {
+     "type": "noise",
+     "size": 1.8,
+     "cover": 0.2,
+     "color": "#d8d3bf",
+     "mix": 0.6
+    },
+    {
+     "type": "wrinkles",
+     "size": 0.4,
+     "width": 0.9,
+     "sharp": 2,
+     "height": 0.025
+    },
+    {
+     "type": "grain",
+     "size": 0.1,
+     "color": "#3e3d3c",
+     "mix": 0.35,
+     "height": 0.02
+    }
+   ]
+  },
+  "paste": {
+   "base": "#f1ecdd",
+   "rough": 0.7,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 1.5,
+     "cover": 0.5,
+     "color": "#e8dec3",
+     "mix": 0.5
+    },
+    {
+     "type": "grain",
+     "size": 0.1,
+     "color": "#d9cfb0",
+     "mix": 0.35,
+     "height": 0.02
+    },
+    {
+     "type": "rim",
+     "depth": 0.5,
+     "color": "#e2d09c",
+     "mix": 0.8
+    },
+    {
+     "type": "rim",
+     "depth": 0.16,
+     "color": "#55544f",
+     "mix": 1.0,
+     "soft": 0.3,
+     "wobble": 0.08
+    }
+   ]
+  }
+ },
+ "gloss": {
+  "power": 25,
+  "strength": 0.6
+ },
+ "cavity": 0.07
+}

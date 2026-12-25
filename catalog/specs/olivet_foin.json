@@ -1,0 +1,111 @@
+{
+ "id": "olivet_foin",
+ "shape": {
+  "type": "lathe",
+  "d": 12,
+  "h": 2.6,
+  "edge": 0.9,
+  "irregular": 0.016
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 72
+ },
+ "materials": {
+  "rind": {
+   "base": "#e9e2ca",
+   "rough": 0.88,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 3.5,
+     "cover": 0.5,
+     "color": "#d8c696",
+     "mix": 0.6
+    },
+    {
+     "type": "noise",
+     "size": 1.2,
+     "cover": 0.4,
+     "color": "#f2eee2",
+     "mix": 0.6
+    },
+    {
+     "type": "flakes",
+     "length": 3.2,
+     "width": 0.16,
+     "density": 0.28,
+     "color": "#9a8a42",
+     "mix": 0.95,
+     "height": 0.07,
+     "seed": 1,
+     "gap": 0.45,
+     "face": "exposed"
+    },
+    {
+     "type": "flakes",
+     "length": 2.4,
+     "width": 0.16,
+     "density": 0.28,
+     "color": "#c4a457",
+     "mix": 0.95,
+     "height": 0.07,
+     "seed": 2,
+     "gap": 0.45,
+     "face": "exposed"
+    },
+    {
+     "type": "flakes",
+     "length": 1.8,
+     "width": 0.16,
+     "density": 0.22,
+     "color": "#6f6a34",
+     "mix": 0.95,
+     "height": 0.07,
+     "seed": 3,
+     "gap": 0.45,
+     "face": "exposed"
+    },
+    {
+     "type": "grain",
+     "size": 0.1,
+     "color": "#cfc2a0",
+     "mix": 0.3,
+     "height": 0.012
+    }
+   ]
+  },
+  "paste": {
+   "base": "#f0e2b0",
+   "rough": 0.35,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 2.5,
+     "cover": 0.5,
+     "color": "#e8d28c",
+     "mix": 0.6,
+     "soft": 2
+    },
+    {
+     "type": "holes",
+     "size": 0.22,
+     "density": 0.12,
+     "color": "#cdb46c",
+     "mix": 0.6,
+     "height": -0.08
+    },
+    {
+     "type": "rim",
+     "depth": 0.25,
+     "color": "#d2b878",
+     "mix": 0.95
+    }
+   ]
+  }
+ },
+ "gloss": {
+  "power": 25,
+  "strength": 0.7
+ }
+}

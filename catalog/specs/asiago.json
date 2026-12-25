@@ -1,0 +1,105 @@
+{
+ "id": "asiago",
+ "shape": {
+  "type": "lathe",
+  "d": 34,
+  "h": 11,
+  "edge": 1.6,
+  "bulge": 0.045,
+  "irregular": 0.008
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 68
+ },
+ "gloss": {
+  "power": 45,
+  "strength": 1.0
+ },
+ "materials": {
+  "rind": {
+   "base": "#dfb86c",
+   "rough": 0.38,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 11,
+     "cover": 0.5,
+     "soft": 2,
+     "color": "#c89547",
+     "mix": 0.35
+    },
+    {
+     "type": "noise",
+     "size": 6,
+     "cover": 0.4,
+     "soft": 1.6,
+     "color": "#e6c37a",
+     "mix": 0.22
+    },
+    {
+     "type": "noise",
+     "face": "top",
+     "size": 7,
+     "cover": 0.35,
+     "color": "#e3bd70",
+     "mix": 0.5
+    },
+    {
+     "type": "rings",
+     "face": "side",
+     "period": 5.5,
+     "width": 0.3,
+     "color": "#b5853a",
+     "mix": 0.18,
+     "height": -0.03
+    }
+   ],
+   "detail": 0.3
+  },
+  "paste": {
+   "base": "#eedca8",
+   "rough": 0.45,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 6,
+     "soft": 2,
+     "color": "#e6d096",
+     "mix": 0.5
+    },
+    {
+     "type": "noise",
+     "size": 2,
+     "soft": 2,
+     "color": "#f2e6bf",
+     "mix": 0.45
+    },
+    {
+     "type": "holes",
+     "size": 0.9,
+     "density": 0.3,
+     "squash": 0.7,
+     "color": "#b69655",
+     "mix": 0.75,
+     "height": -0.15
+    },
+    {
+     "type": "holes",
+     "size": 0.4,
+     "density": 0.3,
+     "color": "#c2a466",
+     "mix": 0.65,
+     "height": -0.07
+    },
+    {
+     "type": "rim",
+     "depth": 0.9,
+     "color": "#d2a555",
+     "mix": 0.9
+    }
+   ],
+   "detail": 0.5
+  }
+ }
+}

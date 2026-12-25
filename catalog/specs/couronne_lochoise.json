@@ -1,0 +1,137 @@
+{
+ "id": "couronne_lochoise",
+ "shape": {
+  "type": "lathe",
+  "profile": [
+   [
+    4.3,
+    0
+   ],
+   [
+    5.5,
+    0
+   ],
+   [
+    6.35,
+    0.7
+   ],
+   [
+    6.5,
+    2.0
+   ],
+   [
+    5.9,
+    3.4
+   ],
+   [
+    4.8,
+    4.0
+   ],
+   [
+    3.7,
+    3.55
+   ],
+   [
+    3.0,
+    2.2
+   ],
+   [
+    3.2,
+    0.7
+   ],
+   [
+    4.3,
+    0
+   ]
+  ],
+  "rows": 22,
+  "segments": 44,
+  "irregular": 0.022
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 62
+ },
+ "materials": {
+  "rind": {
+   "base": "#8a8980",
+   "rough": 0.9,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 3.5,
+     "cover": 0.5,
+     "color": "#64666a",
+     "mix": 0.6
+    },
+    {
+     "type": "noise",
+     "size": 1.6,
+     "cover": 0.38,
+     "color": "#c4c2b4",
+     "mix": 0.6
+    },
+    {
+     "type": "noise",
+     "size": 0.7,
+     "cover": 0.22,
+     "color": "#ecead9",
+     "mix": 0.6
+    },
+    {
+     "type": "wrinkles",
+     "size": 0.55,
+     "width": 0.9,
+     "sharp": 2,
+     "height": 0.035
+    },
+    {
+     "type": "grain",
+     "size": 0.1,
+     "color": "#45464a",
+     "mix": 0.3,
+     "height": 0.02
+    }
+   ]
+  },
+  "paste": {
+   "base": "#f2eee1",
+   "rough": 0.7,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 1.5,
+     "cover": 0.5,
+     "color": "#e9e0c6",
+     "mix": 0.5
+    },
+    {
+     "type": "grain",
+     "size": 0.1,
+     "color": "#d9d0b3",
+     "mix": 0.35,
+     "height": 0.02
+    },
+    {
+     "type": "rim",
+     "depth": 0.45,
+     "color": "#e3d2a0",
+     "mix": 0.8
+    },
+    {
+     "type": "rim",
+     "depth": 0.18,
+     "color": "#4e4f50",
+     "mix": 1.0,
+     "soft": 0.3,
+     "wobble": 0.08
+    }
+   ]
+  }
+ },
+ "gloss": {
+  "power": 25,
+  "strength": 0.6
+ },
+ "cavity": 0.1
+}

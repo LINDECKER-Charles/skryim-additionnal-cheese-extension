@@ -1,0 +1,80 @@
+{
+ "id": "fourme_ambert",
+ "shape": {
+  "type": "lathe",
+  "d": 13,
+  "h": 19,
+  "edge": 0.7,
+  "bulge": 0.02,
+  "irregular": 0.015
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 75
+ },
+ "materials": {
+  "rind": {
+   "base": "#a9a08c",
+   "rough": 0.9,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 3.5,
+     "cover": 0.5,
+     "color": "#857c6b",
+     "mix": 0.7,
+     "height": 0.05
+    },
+    {
+     "type": "noise",
+     "size": 1.6,
+     "cover": 0.35,
+     "color": "#d6cfbd",
+     "mix": 0.7,
+     "height": 0.04
+    },
+    {
+     "type": "noise",
+     "size": 1.2,
+     "cover": 0.12,
+     "soft": 1,
+     "color": "#a9673c",
+     "mix": 0.6
+    },
+    {
+     "type": "grain",
+     "size": 0.12,
+     "color": "#cfc8b6",
+     "mix": 0.4,
+     "height": 0.02
+    }
+   ]
+  },
+  "paste": {
+   "base": "#f0e5c4",
+   "rough": 0.5,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 3,
+     "color": "#e6d5a4",
+     "mix": 0.5
+    },
+    {
+     "type": "mold",
+     "size": 0.9,
+     "cover": 0.2,
+     "color": "#4f6674",
+     "mix": 0.9,
+     "height": -0.08
+    },
+    {
+     "type": "rim",
+     "depth": 0.6,
+     "color": "#c9b483",
+     "mix": 0.8
+    }
+   ]
+  }
+ }
+}

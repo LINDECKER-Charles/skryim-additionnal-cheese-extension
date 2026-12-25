@@ -1,0 +1,107 @@
+{
+ "id": "caerphilly",
+ "shape": {
+  "type": "lathe",
+  "d": 25,
+  "h": 7,
+  "edge": 1.5,
+  "bulge": 0.025,
+  "irregular": 0.022
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 72
+ },
+ "gloss": {
+  "power": 25,
+  "strength": 0.5
+ },
+ "materials": {
+  "rind": {
+   "base": "#aaa595",
+   "rough": 0.92,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 8,
+     "cover": 0.5,
+     "color": "#8c877a",
+     "mix": 0.5,
+     "height": 0.08
+    },
+    {
+     "type": "noise",
+     "size": 3,
+     "cover": 0.42,
+     "color": "#d5d1c4",
+     "mix": 0.55,
+     "height": 0.06
+    },
+    {
+     "type": "noise",
+     "size": 2,
+     "cover": 0.14,
+     "color": "#8b7454",
+     "mix": 0.4
+    },
+    {
+     "type": "grain",
+     "size": 0.7,
+     "color": "#e4e0d4",
+     "mix": 0.25,
+     "height": 0.035
+    }
+   ],
+   "detail": 0.5
+  },
+  "paste": {
+   "base": "#f0e9c9",
+   "rough": 0.6,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 4,
+     "soft": 2,
+     "color": "#e9e3ca",
+     "mix": 0.5
+    },
+    {
+     "type": "cracks",
+     "size": 1.5,
+     "width": 0.11,
+     "cover": 0.35,
+     "color": "#e0d6ae",
+     "height": -0.1
+    },
+    {
+     "type": "holes",
+     "size": 0.5,
+     "density": 0.2,
+     "color": "#cbc19c",
+     "mix": 0.7,
+     "height": -0.09
+    },
+    {
+     "type": "grain",
+     "size": 0.7,
+     "color": "#faf6e8",
+     "mix": 0.25,
+     "height": 0.04
+    },
+    {
+     "type": "rim",
+     "depth": 1.5,
+     "color": "#e0ca87",
+     "mix": 0.85
+    },
+    {
+     "type": "rim",
+     "depth": 0.35,
+     "color": "#9a917c",
+     "mix": 0.95
+    }
+   ],
+   "detail": 0.5
+  }
+ }
+}

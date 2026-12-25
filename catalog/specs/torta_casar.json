@@ -1,0 +1,404 @@
+{
+ "id": "torta_casar",
+ "shape": {
+  "type": "group",
+  "irregular": 0.014,
+  "parts": [
+   {
+    "shape": {
+     "type": "lathe",
+     "profile": [
+      [
+       0,
+       0
+      ],
+      [
+       5.8,
+       0
+      ],
+      [
+       6.75,
+       0.7
+      ],
+      [
+       7.05,
+       2.4
+      ],
+      [
+       6.95,
+       4.2
+      ],
+      [
+       6.65,
+       5.3
+      ],
+      [
+       6.15,
+       5.75
+      ],
+      [
+       5.6,
+       5.65
+      ],
+      [
+       5.2,
+       5.15
+      ],
+      [
+       4.6,
+       4.85
+      ],
+      [
+       2.5,
+       4.95
+      ],
+      [
+       0,
+       5.0
+      ]
+     ],
+     "rows": 22,
+     "segments": 36
+    },
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "shape": {
+     "type": "strand",
+     "path": [
+      [
+       -1.6,
+       2.0,
+       4.9
+      ],
+      [
+       -2.7,
+       2.9,
+       6.6
+      ],
+      [
+       -4.2,
+       4.1,
+       8.6
+      ],
+      [
+       -5.5,
+       5.1,
+       10.2
+      ]
+     ],
+     "d": 0.75,
+     "tip": 0.8,
+     "sides": 8,
+     "steps": 7
+    },
+    "at": [
+     0,
+     0,
+     0
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ],
+    "mat": "spoon",
+    "body": false,
+    "cut": false
+   },
+   {
+    "shape": {
+     "type": "lathe",
+     "profile": [
+      [
+       0,
+       0
+      ],
+      [
+       1.1,
+       0.1
+      ],
+      [
+       1.5,
+       0.5
+      ],
+      [
+       1.1,
+       0.95
+      ],
+      [
+       0,
+       1.0
+      ]
+     ],
+     "rows": 6,
+     "segments": 14
+    },
+    "at": [
+     -1.4,
+     1.7,
+     4.6
+    ],
+    "rot": [
+     18,
+     -22,
+     0
+    ],
+    "mat": "spoon",
+    "body": false,
+    "cut": false
+   },
+   {
+    "shape": {
+     "type": "lathe",
+     "profile": [
+      [
+       0,
+       0
+      ],
+      [
+       3.0,
+       0
+      ],
+      [
+       3.3,
+       0.12
+      ],
+      [
+       2.8,
+       0.36
+      ],
+      [
+       1.4,
+       0.75
+      ],
+      [
+       0,
+       1.0
+      ]
+     ],
+     "rows": 8,
+     "segments": 24,
+     "squash": 0.8,
+     "folds": {
+      "count": 3,
+      "depth": 0.2,
+      "from": -1
+     }
+    },
+    "at": [
+     1.5,
+     -2.9,
+     0
+    ],
+    "rot": [
+     0,
+     0,
+     -62
+    ],
+    "mat": "cream",
+    "body": false,
+    "cut": false
+   }
+  ]
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 72,
+  "facing": -62
+ },
+ "cavity": 0.1,
+ "gloss": {
+  "power": 60,
+  "strength": 1.2
+ },
+ "materials": {
+  "rind": {
+   "base": "#d8b27a",
+   "rough": 0.5,
+   "detail": 0.5,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 5,
+     "color": "#c48f55",
+     "mix": 0.5,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 3
+    },
+    {
+     "type": "noise",
+     "size": 2,
+     "color": "#e6cd9c",
+     "mix": 0.5,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 3
+    },
+    {
+     "type": "noise",
+     "size": 3.5,
+     "color": "#c97f58",
+     "mix": 0.28,
+     "cover": 0.3,
+     "soft": 2,
+     "octaves": 3,
+     "face": "side"
+    },
+    {
+     "type": "noise",
+     "size": 1.2,
+     "color": "#d6ae76",
+     "mix": 0.15,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2,
+     "height": 0.03
+    },
+    {
+     "type": "cracks",
+     "size": 2.4,
+     "width": 0.05,
+     "cover": 0.3,
+     "color": "#a8743c",
+     "mix": 0.35,
+     "height": -0.05,
+     "face": "side"
+    },
+    {
+     "type": "grain",
+     "size": 0.12,
+     "color": "#ecd9ae",
+     "mix": 0.22
+    },
+    {
+     "type": "fill",
+     "color": "#eedcaa",
+     "mix": 0.97,
+     "face": "top",
+     "z": [
+      0.3,
+      0.505
+     ],
+     "fade": 0.018,
+     "rough": 0.16
+    },
+    {
+     "type": "noise",
+     "size": 2,
+     "color": "#e4cf96",
+     "mix": 0.4,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2,
+     "face": "top",
+     "z": [
+      0.3,
+      0.5
+     ],
+     "fade": 0.02,
+     "height": 0.05
+    }
+   ]
+  },
+  "cream": {
+   "base": "#eedcaa",
+   "rough": 0.16,
+   "tone": 0.03,
+   "detail": 0.25,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 2.5,
+     "color": "#e6d199",
+     "mix": 0.4,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 3
+    },
+    {
+     "type": "noise",
+     "size": 1.6,
+     "color": "#f3e6c0",
+     "mix": 0.35,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2,
+     "height": 0.04,
+     "stretch": [
+      0.6,
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  "spoon": {
+   "use": "stick",
+   "base": "#a97a48"
+  },
+  "paste": {
+   "base": "#eedda8",
+   "rough": 0.15,
+   "tone": 0.03,
+   "detail": 0.15,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 3,
+     "color": "#e4cd8c",
+     "mix": 0.45,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 3
+    },
+    {
+     "type": "noise",
+     "size": 1.6,
+     "color": "#f4ebc8",
+     "mix": 0.4,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 3,
+     "height": 0.05
+    },
+    {
+     "type": "noise",
+     "size": 1.8,
+     "color": "#d8bd78",
+     "mix": 0.15,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2,
+     "height": 0.12,
+     "stretch": [
+      1.4,
+      1.4,
+      0.5
+     ]
+    },
+    {
+     "type": "rim",
+     "depth": 0.3,
+     "color": "#c08f50",
+     "mix": 0.9,
+     "z": [
+      -1,
+      0.35
+     ],
+     "fade": 0.03
+    }
+   ]
+  }
+ }
+}

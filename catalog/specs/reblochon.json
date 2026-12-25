@@ -1,0 +1,150 @@
+{
+ "id": "reblochon",
+ "shape": {
+  "type": "lathe",
+  "d": 14,
+  "h": 3.5,
+  "edge": 1.0,
+  "bulge": 0.03,
+  "dome": 0.08,
+  "irregular": 0.012,
+  "segments": 36
+ },
+ "cut": {
+  "type": "wedge",
+  "angle": 75,
+  "facing": -62
+ },
+ "cavity": 0.06,
+ "gloss": {
+  "power": 30,
+  "strength": 0.7
+ },
+ "materials": {
+  "rind": {
+   "base": "#e2a04c",
+   "rough": 0.65,
+   "tone": 0.03,
+   "detail": 0.4,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 5,
+     "color": "#d58d3c",
+     "mix": 0.5,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2
+    },
+    {
+     "type": "fill",
+     "face": "ends",
+     "color": "#efdfc4",
+     "mix": 0.45
+    },
+    {
+     "type": "noise",
+     "size": 4.5,
+     "color": "#f2e6d0",
+     "mix": 0.7,
+     "cover": 0.6,
+     "soft": 3,
+     "octaves": 4,
+     "face": "ends",
+     "rough": 0.92
+    },
+    {
+     "type": "noise",
+     "size": 0.55,
+     "color": "#f6eee0",
+     "mix": 0.45,
+     "cover": 0.5,
+     "soft": 1.8,
+     "octaves": 3,
+     "face": "ends",
+     "rough": 0.92,
+     "height": 0.018
+    },
+    {
+     "type": "noise",
+     "size": 3.2,
+     "color": "#f0dfc0",
+     "mix": 0.6,
+     "cover": 0.4,
+     "soft": 2.6,
+     "octaves": 5,
+     "face": "side",
+     "rough": 0.9
+    },
+    {
+     "type": "noise",
+     "size": 0.8,
+     "color": "#d9a35c",
+     "mix": 0.4,
+     "cover": 0.22,
+     "soft": 1.6,
+     "octaves": 4,
+     "face": "ends",
+     "height": -0.02
+    },
+    {
+     "type": "grain",
+     "size": 0.1,
+     "color": "#f3e6cc",
+     "mix": 0.15,
+     "height": 0.004
+    }
+   ]
+  },
+  "paste": {
+   "base": "#efe0ae",
+   "rough": 0.36,
+   "tone": 0.03,
+   "detail": 0.4,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 2.5,
+     "color": "#e9d497",
+     "mix": 0.4,
+     "cover": 0.5,
+     "soft": 2,
+     "octaves": 2
+    },
+    {
+     "type": "holes",
+     "size": 0.5,
+     "density": 0.3,
+     "color": "#c4a65c",
+     "mix": 0.65,
+     "height": -0.1,
+     "squash": 0.5,
+     "z": [
+      0.08,
+      0.5
+     ]
+    },
+    {
+     "type": "holes",
+     "size": 0.25,
+     "density": 0.15,
+     "color": "#cbb06a",
+     "mix": 0.5,
+     "height": -0.05
+    },
+    {
+     "type": "rim",
+     "depth": 0.4,
+     "color": "#ecd08c",
+     "mix": 0.7
+    },
+    {
+     "type": "rim",
+     "depth": 0.13,
+     "color": "#dc9c48",
+     "mix": 1
+    }
+   ]
+  }
+ }
+}

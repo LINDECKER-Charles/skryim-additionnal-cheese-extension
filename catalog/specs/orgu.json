@@ -1,0 +1,89 @@
+{
+ "id": "orgu",
+ "shape": {
+  "type": "braid",
+  "l": 20,
+  "d": 7.8,
+  "turns": 1.7,
+  "strand": 1.5,
+  "sides": 10,
+  "steps": 40,
+  "pinch": 0.5,
+  "irregular": 0.01
+ },
+ "cut": {
+  "type": "slice",
+  "at": 0.68
+ },
+ "gloss": {
+  "power": 55,
+  "strength": 1.2
+ },
+ "materials": {
+  "rind": {
+   "base": "#eee5c8",
+   "rough": 0.4,
+   "detail": 0.35,
+   "tone": 0.02,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 5,
+     "cover": 0.5,
+     "color": "#e2cd96",
+     "mix": 0.6,
+     "soft": 2.4,
+     "octaves": 3
+    },
+    {
+     "type": "noise",
+     "size": 1.6,
+     "cover": 0.45,
+     "color": "#f4efdc",
+     "mix": 0.4,
+     "soft": 2,
+     "octaves": 3
+    },
+    {
+     "type": "fibers",
+     "axis": "x",
+     "size": 0.25,
+     "stretch": 14,
+     "color": "#e4d6ae",
+     "mix": 0.2,
+     "height": 0.02
+    }
+   ]
+  },
+  "paste": {
+   "base": "#efe8d2",
+   "rough": 0.5,
+   "layers": [
+    {
+     "type": "noise",
+     "size": 1.2,
+     "cover": 0.5,
+     "color": "#e2d5b0",
+     "mix": 0.6,
+     "soft": 1.6
+    },
+    {
+     "type": "holes",
+     "size": 0.3,
+     "density": 0.2,
+     "squash": 0.5,
+     "color": "#c9b98c",
+     "mix": 0.5,
+     "height": -0.06
+    },
+    {
+     "type": "rim",
+     "depth": 0.2,
+     "color": "#d8c48e",
+     "mix": 0.7
+    }
+   ]
+  }
+ },
+ "cavity": 0.35
+}
