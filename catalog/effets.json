@@ -1,0 +1,418 @@
+{
+ "familles": {"vitalite": "Vitalité", "abri": "Protection", "combat": "Combat", "ruse": "Ruse", "savoir": "Savoir-faire", "arcanes": "Magie", "voyage": "Voyage", "contrepartie": "Contrepartie"},
+ "sante": "0F33CB:Skyrim.esm",
+ "satiete": {"tres_petite": "002EE1:Update.esm", "petite": "002EE2:Update.esm", "moyenne": "002EE3:Update.esm"},
+ "effets": {
+  "sante": {"editorId": "ACE_Effect_FortifyHealth", "famille": "vitalite", "libelle": "Santé max", "affichage": "+{}", "nom": "Fortify Health", "description": "Health is increased by <mag> points for <dur> seconds.", "valeur": "Health", "motCle": "065A31:Skyrim.esm"},
+  "vigueur": {"editorId": "ACE_Effect_FortifyStamina", "famille": "vitalite", "libelle": "Vigueur max", "affichage": "+{}", "nom": "Fortify Stamina", "description": "Stamina is increased by <mag> points for <dur> seconds.", "valeur": "Stamina", "motCle": "065A32:Skyrim.esm"},
+  "magie": {"editorId": "ACE_Effect_FortifyMagicka", "famille": "vitalite", "libelle": "Magie max", "affichage": "+{}", "nom": "Fortify Magicka", "description": "Magicka is increased by <mag> points for <dur> seconds.", "valeur": "Magicka", "motCle": "065A33:Skyrim.esm"},
+  "regen_sante": {"editorId": "ACE_Effect_RegenHealth", "famille": "vitalite", "libelle": "Régénération de santé", "affichage": "+{} %", "nom": "Regenerate Health", "description": "Health regenerates <mag>% faster for <dur> seconds.", "valeur": "HealRateMult", "motCle": "065A30:Skyrim.esm"},
+  "regen_vigueur": {"editorId": "ACE_Effect_RegenStamina", "famille": "vitalite", "libelle": "Régénération de vigueur", "affichage": "+{} %", "nom": "Regenerate Stamina", "description": "Stamina regenerates <mag>% faster for <dur> seconds.", "valeur": "StaminaRateMult", "motCle": "065A35:Skyrim.esm"},
+  "regen_magie": {"editorId": "ACE_Effect_RegenMagicka", "famille": "vitalite", "libelle": "Régénération de magie", "affichage": "+{} %", "nom": "Regenerate Magicka", "description": "Magicka regenerates <mag>% faster for <dur> seconds.", "valeur": "MagickaRateMult", "motCle": "065A34:Skyrim.esm"},
+  "froid": {"editorId": "ACE_Effect_ResistFrost", "famille": "abri", "libelle": "Résistance au froid", "affichage": "+{} %", "nom": "Resist Frost", "description": "Resist <mag>% of frost damage for <dur> seconds.", "valeur": "ResistFrost", "motCle": "065A38:Skyrim.esm"},
+  "feu": {"editorId": "ACE_Effect_ResistFire", "famille": "abri", "libelle": "Résistance au feu", "affichage": "+{} %", "nom": "Resist Fire", "description": "Resist <mag>% of fire damage for <dur> seconds.", "valeur": "ResistFire", "motCle": "065A37:Skyrim.esm"},
+  "foudre": {"editorId": "ACE_Effect_ResistShock", "famille": "abri", "libelle": "Résistance à la foudre", "affichage": "+{} %", "nom": "Resist Shock", "description": "Resist <mag>% of shock damage for <dur> seconds.", "valeur": "ResistShock", "motCle": "065A39:Skyrim.esm"},
+  "sorts": {"editorId": "ACE_Effect_ResistMagic", "famille": "abri", "libelle": "Résistance à la magie", "affichage": "+{} %", "nom": "Resist Magic", "description": "Resist <mag>% of magic for <dur> seconds.", "valeur": "ResistMagic", "motCle": "065A3A:Skyrim.esm"},
+  "poison": {"editorId": "ACE_Effect_ResistPoison", "famille": "abri", "libelle": "Résistance au poison", "affichage": "+{} %", "nom": "Resist Poison", "description": "Resist <mag>% of poison for <dur> seconds.", "valeur": "PoisonResist", "motCle": "10EB5F:Skyrim.esm"},
+  "armure": {"editorId": "ACE_Effect_Armor", "famille": "abri", "libelle": "Armure", "affichage": "+{}", "nom": "Thick Rind", "description": "Armor rating is increased by <mag> points for <dur> seconds.", "valeur": "DamageResist", "motCle": "ACE_Keyword_Armor"},
+  "maladie": {"famille": "abri", "libelle": "Soigne les maladies", "affichage": "", "nom": "Cure Disease", "description": "Cures all diseases.", "vanilla": "0AE722:Skyrim.esm"},
+  "une_main": {"editorId": "ACE_Effect_OneHanded", "famille": "combat", "libelle": "Armes à une main", "affichage": "+{} %", "nom": "Fortify One-handed", "description": "One-handed weapons do <mag>% more damage for <dur> seconds.", "valeur": "OneHandedPowerModifier", "motCle": "065A1F:Skyrim.esm"},
+  "deux_mains": {"editorId": "ACE_Effect_TwoHanded", "famille": "combat", "libelle": "Armes à deux mains", "affichage": "+{} %", "nom": "Fortify Two-handed", "description": "Two-handed weapons do <mag>% more damage for <dur> seconds.", "valeur": "TwoHandedPowerModifier", "motCle": "065A20:Skyrim.esm"},
+  "arc": {"editorId": "ACE_Effect_Archery", "famille": "combat", "libelle": "Arcs", "affichage": "+{} %", "nom": "Fortify Archery", "description": "Bows do <mag>% more damage for <dur> seconds.", "valeur": "MarksmanPowerModifier", "motCle": "065A21:Skyrim.esm"},
+  "parade": {"editorId": "ACE_Effect_Block", "famille": "combat", "libelle": "Parade", "affichage": "+{} %", "nom": "Fortify Block", "description": "Blocking absorbs <mag>% more damage for <dur> seconds.", "valeur": "BlockPowerModifier", "motCle": "065A1E:Skyrim.esm"},
+  "poings": {"editorId": "ACE_Effect_Unarmed", "famille": "combat", "libelle": "Poings", "affichage": "+{}", "nom": "Brawler's Appetite", "description": "Unarmed strikes do <mag> additional damage for <dur> seconds.", "valeur": "UnarmedDamage", "motCle": "ACE_Keyword_Unarmed"},
+  "morts_vivants": {"editorId": "ACE_Effect_UndeadBane", "famille": "combat", "libelle": "Dégâts aux morts-vivants", "affichage": "+10 %", "nom": "Undead Bane", "description": "You do <10>% more weapon damage to the undead for <dur> seconds.", "motCle": "ACE_Keyword_UndeadBane", "perk": {"editorId": "ACE_Perk_UndeadBane", "point": "ModAttackDamage", "facteur": 1.1, "onglets": 3, "onglet": 2, "motCle": "013796:Skyrim.esm"}},
+  "betes": {"editorId": "ACE_Effect_BeastWard", "famille": "combat", "libelle": "Dégâts des bêtes", "affichage": "−15 %", "nom": "Beast Ward", "description": "Damage taken from animals is reduced by <15>% for <dur> seconds.", "motCle": "ACE_Keyword_BeastWard", "perk": {"editorId": "ACE_Perk_BeastWard", "point": "ModIncomingDamage", "facteur": 0.85, "onglets": 3, "onglet": 1, "motCle": "013798:Skyrim.esm"}},
+  "discretion": {"editorId": "ACE_Effect_Sneak", "famille": "ruse", "libelle": "Discrétion", "affichage": "+{} %", "nom": "Fortify Sneak", "description": "You are <mag>% harder to detect for <dur> seconds.", "valeur": "SneakingPowerModifier", "motCle": "065A27:Skyrim.esm"},
+  "crochetage": {"editorId": "ACE_Effect_Lockpicking", "famille": "ruse", "libelle": "Crochetage", "affichage": "+{} %", "nom": "Fortify Lockpicking", "description": "Lockpicking is <mag>% easier for <dur> seconds.", "valeur": "LockpickingPowerModifier", "motCle": "065A26:Skyrim.esm"},
+  "vision": {"famille": "ruse", "libelle": "Vision nocturne", "affichage": "", "nom": "Night Eye", "description": "Improved night vision for <dur> seconds.", "vanilla": "06B10C:Skyrim.esm"},
+  "commerce": {"editorId": "ACE_Effect_Barter", "famille": "savoir", "libelle": "Meilleurs prix", "affichage": "+{} %", "nom": "Fortify Barter", "description": "You haggle for <mag>% better prices for <dur> seconds.", "valeur": "SpeechcraftPowerModifier", "motCle": "065A29:Skyrim.esm"},
+  "forge": {"editorId": "ACE_Effect_Smithing", "famille": "savoir", "libelle": "Forge", "affichage": "+{} %", "nom": "Fortify Smithing", "description": "For <dur> seconds, weapon and armor improving is <mag>% better.", "valeur": "SmithingPowerModifier", "motCle": "065A22:Skyrim.esm"},
+  "alchimie": {"editorId": "ACE_Effect_Alchemy", "famille": "savoir", "libelle": "Alchimie", "affichage": "+{} %", "nom": "Fortify Alchemy", "description": "Potions you mix are <mag>% stronger for <dur> seconds.", "valeur": "AlchemyPowerModifier", "motCle": "065A28:Skyrim.esm"},
+  "apprentissage": {"editorId": "ACE_Effect_Learning", "famille": "savoir", "libelle": "Compétences plus vite", "affichage": "+5 %", "nom": "Food for Thought", "description": "All skills improve <5>% faster for <dur> seconds.", "motCle": "ACE_Keyword_Learning", "perk": {"editorId": "ACE_Perk_Learning", "point": "ModSkillUse", "facteur": 1.05, "onglets": 1}},
+  "cris": {"editorId": "ACE_Effect_Shout", "famille": "savoir", "libelle": "Cris plus fréquents", "affichage": "−{} %", "nom": "Clear Throat", "description": "The time between shouts is shorter for <dur> seconds.", "valeur": "ShoutRecoveryMult", "motCle": "ACE_Keyword_Shout", "pourcent": true},
+  "destruction": {"editorId": "ACE_Effect_Destruction", "famille": "arcanes", "libelle": "Destruction", "affichage": "+{} %", "nom": "Fortify Destruction", "description": "Destruction spells are <mag>% stronger for <dur> seconds.", "valeur": "DestructionPowerModifier", "motCle": "065A2B:Skyrim.esm"},
+  "guerison": {"editorId": "ACE_Effect_Restoration", "famille": "arcanes", "libelle": "Guérison", "affichage": "+{} %", "nom": "Fortify Restoration", "description": "Restoration spells are <mag>% stronger for <dur> seconds.", "valeur": "RestorationPowerModifier", "motCle": "065A2D:Skyrim.esm"},
+  "illusion": {"editorId": "ACE_Effect_Illusion", "famille": "arcanes", "libelle": "Illusion", "affichage": "+{} %", "nom": "Fortify Illusion", "description": "Illusion spells are <mag>% stronger for <dur> seconds.", "valeur": "IllusionPowerModifier", "motCle": "065A2C:Skyrim.esm"},
+  "conjuration": {"editorId": "ACE_Effect_Conjuration", "famille": "arcanes", "libelle": "Conjuration", "affichage": "+{} %", "nom": "Fortify Conjuration", "description": "Conjuration spells last <mag>% longer for <dur> seconds.", "valeur": "ConjurationPowerModifier", "motCle": "065A2A:Skyrim.esm"},
+  "charge": {"editorId": "ACE_Effect_CarryWeight", "famille": "voyage", "libelle": "Charge portée", "affichage": "+{}", "nom": "Fortify Carry Weight", "description": "Carrying capacity increases by <mag> for <dur> seconds.", "valeur": "CarryWeight", "motCle": "065A2F:Skyrim.esm"},
+  "apnee": {"famille": "voyage", "libelle": "Respiration aquatique", "affichage": "", "nom": "Waterbreathing", "description": "Can breathe underwater for <dur> seconds.", "vanilla": "03AC2D:Skyrim.esm"},
+  "lueur": {"editorId": "ACE_Effect_Glow", "famille": "voyage", "libelle": "Halo de lumière", "affichage": "", "nom": "Lantern Belly", "description": "A soft light hovers over you for <dur> seconds.", "motCle": "ACE_Keyword_Glow", "lumiere": {"source": "03FA58:Skyrim.esm", "art": "041F06:Skyrim.esm"}},
+  "chute": {"editorId": "ACE_Effect_SoftLanding", "famille": "voyage", "libelle": "Dégâts de chute", "affichage": "−50 %", "nom": "Soft Landing", "description": "Falling damage is reduced by <50>% for <dur> seconds.", "motCle": "ACE_Keyword_SoftLanding", "perk": {"editorId": "ACE_Perk_SoftLanding", "point": "ModFallingDamage", "facteur": 0.5, "onglets": 1}},
+  "faible_feu": {"editorId": "ACE_Effect_WeaknessFire", "famille": "contrepartie", "libelle": "Faiblesse au feu", "affichage": "−{} %", "nom": "Weakness to Fire", "description": "You are <mag>% weaker to fire damage for <dur> seconds.", "valeur": "ResistFire", "motCle": "074F4E:Skyrim.esm", "malus": true},
+  "faible_froid": {"editorId": "ACE_Effect_WeaknessFrost", "famille": "contrepartie", "libelle": "Faiblesse au froid", "affichage": "−{} %", "nom": "Weakness to Frost", "description": "You are <mag>% weaker to frost damage for <dur> seconds.", "valeur": "ResistFrost", "motCle": "074F4F:Skyrim.esm", "malus": true},
+  "lourdeur": {"editorId": "ACE_Effect_HeavyStomach", "famille": "contrepartie", "libelle": "Vigueur plus lente", "affichage": "−{} %", "nom": "Heavy Stomach", "description": "Stamina regenerates <mag>% slower for <dur> seconds.", "valeur": "StaminaRateMult", "motCle": "ACE_Keyword_HeavyStomach", "malus": true},
+  "haleine": {"editorId": "ACE_Effect_StrongBreath", "famille": "contrepartie", "libelle": "Éloquence", "affichage": "−{}", "nom": "Strong Breath", "description": "Speech is reduced by <mag> points for <dur> seconds.", "valeur": "Speech", "motCle": "ACE_Keyword_StrongBreath", "malus": true}
+ },
+ "fromages": {
+  "neufchatel": {"clin": "Mara bénit les cœurs offerts", "variantes": {
+   "whole": {"nom": "Sweetheart Cheese", "poids": 0.7, "prix": 9, "sante": 15, "satiete": "petite", "effets": [{"effet": "guerison", "magnitude": 6, "duree": 300}, {"effet": "commerce", "magnitude": 4, "duree": 300}]},
+   "cut": {"nom": "Halved Sweetheart Cheese", "poids": 0.5, "prix": 7, "sante": 10, "satiete": "petite", "effets": [{"effet": "guerison", "magnitude": 5, "duree": 240}, {"effet": "commerce", "magnitude": 3, "duree": 240}]}}},
+  "livarot": {"clin": "Ration de légionnaire", "variantes": {
+   "whole": {"nom": "Legate's Stripe Cheese", "poids": 1.1, "prix": 11, "sante": 16, "satiete": "petite", "effets": [{"effet": "une_main", "magnitude": 5, "duree": 300}, {"effet": "parade", "magnitude": 8, "duree": 300}]},
+   "cut": {"nom": "Sliced Legate's Stripe Cheese", "poids": 1.0, "prix": 9, "sante": 12, "satiete": "petite", "effets": [{"effet": "une_main", "magnitude": 4, "duree": 240}, {"effet": "parade", "magnitude": 7, "duree": 240}]},
+   "piece": {"nom": "Legate's Stripe Cheese Wedge", "poids": 0.4, "prix": 4, "sante": 6, "satiete": "tres_petite", "effets": [{"effet": "une_main", "magnitude": 3, "duree": 150}, {"effet": "parade", "magnitude": 4, "duree": 150}]}}},
+  "pont_leveque": {"clin": "Béni parmi les tombes", "variantes": {
+   "whole": {"nom": "Old Abbey Square", "poids": 0.9, "prix": 9, "sante": 16, "satiete": "petite", "effets": [{"effet": "morts_vivants", "duree": 300}]},
+   "cut": {"nom": "Sliced Old Abbey Square", "poids": 0.8, "prix": 7, "sante": 12, "satiete": "petite", "effets": [{"effet": "morts_vivants", "duree": 240}]},
+   "piece": {"nom": "Old Abbey Corner", "poids": 0.3, "prix": 3, "sante": 5, "satiete": "tres_petite", "effets": [{"effet": "morts_vivants", "duree": 150}]}}},
+  "maroilles": {"clin": "Du cœur au mortier, l'haleine aussi", "variantes": {
+   "whole": {"nom": "Brickmason's Cheese", "poids": 1.5, "prix": 11, "sante": 18, "satiete": "petite", "effets": [{"effet": "forge", "magnitude": 8, "duree": 300}, {"effet": "haleine", "magnitude": 5, "duree": 300}]},
+   "cut": {"nom": "Sliced Brickmason's Cheese", "poids": 1.4, "prix": 9, "sante": 14, "satiete": "petite", "effets": [{"effet": "forge", "magnitude": 7, "duree": 240}, {"effet": "haleine", "magnitude": 4, "duree": 240}]},
+   "piece": {"nom": "Brickmason's Cheese Corner", "poids": 0.5, "prix": 4, "sante": 6, "satiete": "tres_petite", "effets": [{"effet": "forge", "magnitude": 4, "duree": 150}, {"effet": "haleine", "magnitude": 3, "duree": 150}]}}},
+  "boulette_avesnes": {"clin": "Le volcan dans l'assiette", "variantes": {
+   "whole": {"nom": "Red Mountain Cone", "poids": 0.8, "prix": 16, "sante": 19, "satiete": "petite", "effets": [{"effet": "feu", "magnitude": 15, "duree": 480}, {"effet": "destruction", "magnitude": 9, "duree": 480}]},
+   "cut": {"nom": "Halved Red Mountain Cone", "poids": 0.5, "prix": 12, "sante": 14, "satiete": "petite", "effets": [{"effet": "feu", "magnitude": 13, "duree": 390}, {"effet": "destruction", "magnitude": 8, "duree": 390}]}}},
+  "langres": {"clin": "Kyne, dame des tempêtes", "variantes": {
+   "whole": {"nom": "Kyne's Basin Cheese", "poids": 1.1, "prix": 11, "sante": 16, "satiete": "petite", "effets": [{"effet": "foudre", "magnitude": 10, "duree": 300}, {"effet": "cris", "magnitude": 10, "duree": 300}]},
+   "cut": {"nom": "Sliced Kyne's Basin Cheese", "poids": 1.0, "prix": 9, "sante": 12, "satiete": "petite", "effets": [{"effet": "foudre", "magnitude": 9, "duree": 240}, {"effet": "cris", "magnitude": 9, "duree": 240}]},
+   "piece": {"nom": "Kyne's Basin Cheese Wedge", "poids": 0.4, "prix": 4, "sante": 6, "satiete": "tres_petite", "effets": [{"effet": "foudre", "magnitude": 5, "duree": 150}, {"effet": "cris", "magnitude": 5, "duree": 150}]}}},
+  "chaource": {"clin": "La force de l'ours blanc", "variantes": {
+   "whole": {"nom": "Snowbear Cheese", "poids": 1.3, "prix": 11, "sante": 17, "satiete": "petite", "effets": [{"effet": "froid", "magnitude": 10, "duree": 300}, {"effet": "deux_mains", "magnitude": 5, "duree": 300}]},
+   "cut": {"nom": "Sliced Snowbear Cheese", "poids": 1.1, "prix": 9, "sante": 13, "satiete": "petite", "effets": [{"effet": "froid", "magnitude": 9, "duree": 240}, {"effet": "deux_mains", "magnitude": 4, "duree": 240}]},
+   "piece": {"nom": "Snowbear Cheese Wedge", "poids": 0.4, "prix": 5, "sante": 6, "satiete": "tres_petite", "effets": [{"effet": "froid", "magnitude": 5, "duree": 150}, {"effet": "deux_mains", "magnitude": 3, "duree": 150}]}}},
+  "reblochon": {"clin": "Le percepteur n'en saura rien", "variantes": {
+   "whole": {"nom": "Second Milking Cheese", "poids": 0.9, "prix": 10, "sante": 16, "satiete": "petite", "effets": [{"effet": "discretion", "magnitude": 8, "duree": 300}, {"effet": "commerce", "magnitude": 4, "duree": 300}]},
+   "cut": {"nom": "Sliced Second Milking Cheese", "poids": 0.8, "prix": 8, "sante": 12, "satiete": "petite", "effets": [{"effet": "discretion", "magnitude": 7, "duree": 240}, {"effet": "commerce", "magnitude": 3, "duree": 240}]},
+   "piece": {"nom": "Second Milking Cheese Wedge", "poids": 0.3, "prix": 4, "sante": 5, "satiete": "tres_petite", "effets": [{"effet": "discretion", "magnitude": 4, "duree": 150}, {"effet": "commerce", "magnitude": 2, "duree": 150}]}}},
+  "beaufort": {"clin": "Un été d'alpage dans les jambes", "variantes": {
+   "whole": {"nom": "Highpasture Wheel", "poids": 3.8, "prix": 56, "sante": 35, "satiete": "moyenne", "effets": [{"effet": "vigueur", "magnitude": 30, "duree": 720}, {"effet": "regen_vigueur", "magnitude": 35, "duree": 720}]},
+   "cut": {"nom": "Sliced Highpasture Wheel", "poids": 3.3, "prix": 45, "sante": 26, "satiete": "moyenne", "effets": [{"effet": "vigueur", "magnitude": 26, "duree": 570}, {"effet": "regen_vigueur", "magnitude": 30, "duree": 570}]},
+   "piece": {"nom": "Highpasture Wedge", "poids": 1.3, "prix": 22, "sante": 12, "satiete": "tres_petite", "effets": [{"effet": "vigueur", "magnitude": 15, "duree": 360}, {"effet": "regen_vigueur", "magnitude": 18, "duree": 360}]}}},
+  "saint_nectaire": {"clin": "Une bonne nuit sur la paille", "variantes": {
+   "whole": {"nom": "Strawbed Cheese", "poids": 1.3, "prix": 10, "sante": 17, "satiete": "petite", "effets": [{"effet": "regen_sante", "magnitude": 33, "duree": 300}]},
+   "cut": {"nom": "Sliced Strawbed Cheese", "poids": 1.1, "prix": 8, "sante": 13, "satiete": "petite", "effets": [{"effet": "regen_sante", "magnitude": 28, "duree": 240}]},
+   "piece": {"nom": "Strawbed Cheese Wedge", "poids": 0.4, "prix": 4, "sante": 6, "satiete": "tres_petite", "effets": [{"effet": "regen_sante", "magnitude": 17, "duree": 150}]}}},
+  "tomme_savoie": {"clin": "La Voix des Grises-Barbes", "variantes": {
+   "whole": {"nom": "Greybeard Tomme", "poids": 1.5, "prix": 11, "sante": 18, "satiete": "petite", "effets": [{"effet": "cris", "magnitude": 13, "duree": 300}]},
+   "cut": {"nom": "Sliced Greybeard Tomme", "poids": 1.3, "prix": 8, "sante": 14, "satiete": "petite", "effets": [{"effet": "cris", "magnitude": 11, "duree": 240}]},
+   "piece": {"nom": "Greybeard Tomme Wedge", "poids": 0.5, "prix": 4, "sante": 6, "satiete": "tres_petite", "effets": [{"effet": "cris", "magnitude": 7, "duree": 150}]}}},
+  "salers": {"clin": "Fort comme un mammouth, vif comme lui", "variantes": {
+   "whole": {"nom": "Mammoth Drum Cheese", "poids": 6.0, "prix": 77, "sante": 40, "satiete": "moyenne", "effets": [{"effet": "sante", "magnitude": 42, "duree": 720}, {"effet": "charge", "magnitude": 42, "duree": 720}, {"effet": "lourdeur", "magnitude": 25, "duree": 720}]},
+   "cut": {"nom": "Sliced Mammoth Drum Cheese", "poids": 5.3, "prix": 62, "sante": 30, "satiete": "moyenne", "effets": [{"effet": "sante", "magnitude": 36, "duree": 570}, {"effet": "charge", "magnitude": 36, "duree": 570}, {"effet": "lourdeur", "magnitude": 21, "duree": 570}]},
+   "piece": {"nom": "Mammoth Drum Cheese Wedge", "poids": 2.1, "prix": 31, "sante": 14, "satiete": "tres_petite", "effets": [{"effet": "sante", "magnitude": 21, "duree": 360}, {"effet": "charge", "magnitude": 21, "duree": 360}, {"effet": "lourdeur", "magnitude": 13, "duree": 360}]}}},
+  "fourme_ambert": {"clin": "Il a mûri parmi les draugr", "variantes": {
+   "whole": {"nom": "Barrow Blue", "poids": 1.9, "prix": 22, "sante": 24, "satiete": "petite", "effets": [{"effet": "morts_vivants", "duree": 480}, {"effet": "vision", "duree": 180}]},
+   "cut": {"nom": "Sliced Barrow Blue", "poids": 1.7, "prix": 17, "sante": 18, "satiete": "petite", "effets": [{"effet": "morts_vivants", "duree": 390}, {"effet": "vision", "duree": 150}]},
+   "piece": {"nom": "Barrow Blue Wedge", "poids": 0.7, "prix": 9, "sante": 8, "satiete": "tres_petite", "effets": [{"effet": "morts_vivants", "duree": 240}, {"effet": "vision", "duree": 90}]}}},
+  "mont_dor": {"clin": "Une écorce contre l'hiver", "variantes": {
+   "whole": {"nom": "Sprucebark Cheese", "poids": 1.2, "prix": 18, "sante": 21, "satiete": "petite", "effets": [{"effet": "froid", "magnitude": 15, "duree": 480}, {"effet": "regen_sante", "magnitude": 35, "duree": 480}]},
+   "cut": {"nom": "Sliced Sprucebark Cheese", "poids": 1.1, "prix": 14, "sante": 16, "satiete": "petite", "effets": [{"effet": "froid", "magnitude": 13, "duree": 390}, {"effet": "regen_sante", "magnitude": 30, "duree": 390}]},
+   "piece": {"nom": "Sprucebark Cheese Wedge", "poids": 0.4, "prix": 7, "sante": 7, "satiete": "tres_petite", "effets": [{"effet": "froid", "magnitude": 8, "duree": 240}, {"effet": "regen_sante", "magnitude": 18, "duree": 240}]}}},
+  "saint_marcellin": {"clin": "Le casse-croûte du valet de ferme", "variantes": {
+   "whole": {"nom": "Farmhand's Button", "poids": 0.6, "prix": 8, "sante": 14, "satiete": "petite", "effets": [{"effet": "vigueur", "magnitude": 20, "duree": 300}]},
+   "cut": {"nom": "Sliced Farmhand's Button", "poids": 0.5, "prix": 6, "sante": 11, "satiete": "petite", "effets": [{"effet": "vigueur", "magnitude": 17, "duree": 240}]},
+   "piece": {"nom": "Farmhand's Button Wedge", "poids": 0.2, "prix": 3, "sante": 5, "satiete": "tres_petite", "effets": [{"effet": "vigueur", "magnitude": 10, "duree": 150}]}}},
+  "crottin": {"clin": "Un rat dans la Souricière", "variantes": {
+   "whole": {"nom": "Skeever Nugget", "poids": 0.7, "prix": 9, "sante": 15, "satiete": "petite", "effets": [{"effet": "discretion", "magnitude": 11, "duree": 300}, {"effet": "poison", "magnitude": 21, "duree": 300}, {"effet": "haleine", "magnitude": 5, "duree": 300}]},
+   "cut": {"nom": "Halved Skeever Nugget", "poids": 0.4, "prix": 7, "sante": 10, "satiete": "petite", "effets": [{"effet": "discretion", "magnitude": 9, "duree": 240}, {"effet": "poison", "magnitude": 18, "duree": 240}, {"effet": "haleine", "magnitude": 4, "duree": 240}]}}},
+  "rocamadour": {"clin": "Sept mille marches, trois pièces", "variantes": {
+   "whole": {"nom": "Pilgrim's Coins", "poids": 0.7, "prix": 9, "sante": 15, "satiete": "petite", "effets": [{"effet": "regen_vigueur", "magnitude": 15, "duree": 300}, {"effet": "commerce", "magnitude": 4, "duree": 300}]},
+   "cut": {"nom": "Sliced Pilgrim's Coins", "poids": 0.6, "prix": 8, "sante": 11, "satiete": "petite", "effets": [{"effet": "regen_vigueur", "magnitude": 13, "duree": 240}, {"effet": "commerce", "magnitude": 3, "duree": 240}]},
+   "piece": {"nom": "Pilgrim's Coin Wedge", "poids": 0.3, "prix": 4, "sante": 5, "satiete": "tres_petite", "effets": [{"effet": "regen_vigueur", "magnitude": 8, "duree": 150}, {"effet": "commerce", "magnitude": 2, "duree": 150}]}}},
+  "selles_sur_cher": {"clin": "La cendre ne craint plus le feu", "variantes": {
+   "whole": {"nom": "Ashfall Puck", "poids": 0.7, "prix": 8, "sante": 15, "satiete": "petite", "effets": [{"effet": "feu", "magnitude": 13, "duree": 300}]},
+   "cut": {"nom": "Sliced Ashfall Puck", "poids": 0.6, "prix": 7, "sante": 11, "satiete": "petite", "effets": [{"effet": "feu", "magnitude": 11, "duree": 240}]},
+   "piece": {"nom": "Ashfall Puck Wedge", "poids": 0.2, "prix": 3, "sante": 5, "satiete": "tres_petite", "effets": [{"effet": "feu", "magnitude": 7, "duree": 150}]}}},
+  "ossau_iraty": {"clin": "Le pied sûr des brebis", "variantes": {
+   "whole": {"nom": "Karth Ewe Wheel", "poids": 2.2, "prix": 15, "sante": 21, "satiete": "petite", "effets": [{"effet": "regen_vigueur", "magnitude": 15, "duree": 300}, {"effet": "chute", "duree": 300}]},
+   "cut": {"nom": "Sliced Karth Ewe Wheel", "poids": 2.0, "prix": 12, "sante": 16, "satiete": "petite", "effets": [{"effet": "regen_vigueur", "magnitude": 13, "duree": 240}, {"effet": "chute", "duree": 240}]},
+   "piece": {"nom": "Karth Ewe Wedge", "poids": 0.8, "prix": 6, "sante": 7, "satiete": "tres_petite", "effets": [{"effet": "regen_vigueur", "magnitude": 8, "duree": 150}, {"effet": "chute", "duree": 150}]}}},
+  "gaperon": {"clin": "L'ail soigne, le géant cogne", "variantes": {
+   "whole": {"nom": "Giant's Toe Cheese", "poids": 1.0, "prix": 10, "sante": 16, "satiete": "petite", "effets": [{"effet": "deux_mains", "magnitude": 5, "duree": 300}, {"effet": "maladie", "magnitude": 1}]},
+   "cut": {"nom": "Halved Giant's Toe Cheese", "poids": 0.7, "prix": 8, "sante": 11, "satiete": "petite", "effets": [{"effet": "deux_mains", "magnitude": 4, "duree": 240}, {"effet": "maladie", "magnitude": 1}]}}},
+  "trappe_echourgnac": {"clin": "La noix, vieux contrepoison", "variantes": {
+   "whole": {"nom": "Walnut-Washed Cheese", "poids": 1.0, "prix": 17, "sante": 20, "satiete": "petite", "effets": [{"effet": "alchimie", "magnitude": 6, "duree": 480}, {"effet": "poison", "magnitude": 25, "duree": 480}]},
+   "cut": {"nom": "Sliced Walnut-Washed Cheese", "poids": 0.9, "prix": 13, "sante": 15, "satiete": "petite", "effets": [{"effet": "alchimie", "magnitude": 5, "duree": 390}, {"effet": "poison", "magnitude": 21, "duree": 390}]},
+   "piece": {"nom": "Walnut-Washed Cheese Wedge", "poids": 0.4, "prix": 7, "sante": 7, "satiete": "tres_petite", "effets": [{"effet": "alchimie", "magnitude": 3, "duree": 240}, {"effet": "poison", "magnitude": 13, "duree": 240}]}}},
+  "brique_forez": {"clin": "Un sillon dans la neige", "variantes": {
+   "whole": {"nom": "Snowfurrow Cheese", "poids": 0.6, "prix": 8, "sante": 14, "satiete": "petite", "effets": [{"effet": "froid", "magnitude": 13, "duree": 300}]},
+   "cut": {"nom": "Sliced Snowfurrow Cheese", "poids": 0.5, "prix": 6, "sante": 11, "satiete": "petite", "effets": [{"effet": "froid", "magnitude": 11, "duree": 240}]},
+   "piece": {"nom": "Snowfurrow Cheese Chunk", "poids": 0.2, "prix": 3, "sante": 5, "satiete": "tres_petite", "effets": [{"effet": "froid", "magnitude": 7, "duree": 150}]}}},
+  "figue": {"clin": "Un fruit de cendre", "variantes": {
+   "whole": {"nom": "Ash Fig", "poids": 0.8, "prix": 16, "sante": 19, "satiete": "petite", "effets": [{"effet": "feu", "magnitude": 15, "duree": 480}, {"effet": "magie", "magnitude": 20, "duree": 480}]},
+   "cut": {"nom": "Halved Ash Fig", "poids": 0.6, "prix": 12, "sante": 13, "satiete": "petite", "effets": [{"effet": "feu", "magnitude": 13, "duree": 390}, {"effet": "magie", "magnitude": 17, "duree": 390}]}}},
+  "murol": {"clin": "Ça roule tout seul", "variantes": {
+   "whole": {"nom": "Wheelwright's Cheese", "poids": 0.9, "prix": 10, "sante": 16, "satiete": "petite", "effets": [{"effet": "charge", "magnitude": 15, "duree": 300}, {"effet": "regen_vigueur", "magnitude": 15, "duree": 300}]},
+   "cut": {"nom": "Sliced Wheelwright's Cheese", "poids": 0.8, "prix": 8, "sante": 12, "satiete": "petite", "effets": [{"effet": "charge", "magnitude": 13, "duree": 240}, {"effet": "regen_vigueur", "magnitude": 13, "duree": 240}]},
+   "piece": {"nom": "Wheelwright's Cheese Wedge", "poids": 0.3, "prix": 4, "sante": 6, "satiete": "tres_petite", "effets": [{"effet": "charge", "magnitude": 8, "duree": 150}, {"effet": "regen_vigueur", "magnitude": 8, "duree": 150}]}}},
+  "couronne_lochoise": {"clin": "La couronne d'un haut roi", "variantes": {
+   "whole": {"nom": "Jagged Crown Cheese", "poids": 0.9, "prix": 28, "sante": 24, "satiete": "petite", "effets": [{"effet": "cris", "magnitude": 20, "duree": 720}, {"effet": "deux_mains", "magnitude": 12, "duree": 720}]},
+   "cut": {"nom": "Sliced Jagged Crown Cheese", "poids": 0.8, "prix": 22, "sante": 18, "satiete": "petite", "effets": [{"effet": "cris", "magnitude": 17, "duree": 570}, {"effet": "deux_mains", "magnitude": 10, "duree": 570}]},
+   "piece": {"nom": "Jagged Crown Cheese Chunk", "poids": 0.3, "prix": 11, "sante": 8, "satiete": "tres_petite", "effets": [{"effet": "cris", "magnitude": 10, "duree": 360}, {"effet": "deux_mains", "magnitude": 6, "duree": 360}]}}},
+  "olivet_foin": {"clin": "Bon pour tomber, pas pour brûler", "variantes": {
+   "whole": {"nom": "Haystack Cheese", "poids": 0.7, "prix": 8, "sante": 15, "satiete": "petite", "effets": [{"effet": "chute", "duree": 300}, {"effet": "faible_feu", "magnitude": 10, "duree": 300}]},
+   "cut": {"nom": "Sliced Haystack Cheese", "poids": 0.6, "prix": 7, "sante": 11, "satiete": "petite", "effets": [{"effet": "chute", "duree": 240}, {"effet": "faible_feu", "magnitude": 9, "duree": 240}]},
+   "piece": {"nom": "Haystack Cheese Wedge", "poids": 0.2, "prix": 3, "sante": 5, "satiete": "tres_petite", "effets": [{"effet": "chute", "duree": 150}, {"effet": "faible_feu", "magnitude": 5, "duree": 150}]}}},
+  "tomme_marc": {"clin": "Le vin délie les bourses", "variantes": {
+   "whole": {"nom": "Vintner's Tomme", "poids": 1.4, "prix": 16, "sante": 22, "satiete": "petite", "effets": [{"effet": "commerce", "magnitude": 8, "duree": 480}, {"effet": "lourdeur", "magnitude": 20, "duree": 480}]},
+   "cut": {"nom": "Sliced Vintner's Tomme", "poids": 1.2, "prix": 13, "sante": 16, "satiete": "petite", "effets": [{"effet": "commerce", "magnitude": 7, "duree": 390}, {"effet": "lourdeur", "magnitude": 17, "duree": 390}]},
+   "piece": {"nom": "Vintner's Tomme Wedge", "poids": 0.5, "prix": 6, "sante": 8, "satiete": "tres_petite", "effets": [{"effet": "commerce", "magnitude": 4, "duree": 240}, {"effet": "lourdeur", "magnitude": 10, "duree": 240}]}}},
+  "mothais": {"clin": "Tapi dans les feuilles", "variantes": {
+   "whole": {"nom": "Leaf-Bed Cheese", "poids": 0.5, "prix": 9, "sante": 14, "satiete": "petite", "effets": [{"effet": "discretion", "magnitude": 8, "duree": 300}, {"effet": "arc", "magnitude": 5, "duree": 300}]},
+   "cut": {"nom": "Sliced Leaf-Bed Cheese", "poids": 0.4, "prix": 7, "sante": 11, "satiete": "petite", "effets": [{"effet": "discretion", "magnitude": 7, "duree": 240}, {"effet": "arc", "magnitude": 4, "duree": 240}]},
+   "piece": {"nom": "Leaf-Bed Cheese Wedge", "poids": 0.2, "prix": 3, "sante": 5, "satiete": "tres_petite", "effets": [{"effet": "discretion", "magnitude": 4, "duree": 150}, {"effet": "arc", "magnitude": 3, "duree": 150}]}}},
+  "clochette": {"clin": "La cloche éloigne les loups", "variantes": {
+   "whole": {"nom": "Cowbell Cheese", "poids": 0.9, "prix": 9, "sante": 16, "satiete": "petite", "effets": [{"effet": "betes", "duree": 300}]},
+   "cut": {"nom": "Halved Cowbell Cheese", "poids": 0.6, "prix": 7, "sante": 11, "satiete": "petite", "effets": [{"effet": "betes", "duree": 240}]}}},
+  "brin_amour": {"clin": "Le maquis du chasseur", "variantes": {
+   "whole": {"nom": "Underbrush Cheese", "poids": 1.1, "prix": 17, "sante": 20, "satiete": "petite", "effets": [{"effet": "poison", "magnitude": 25, "duree": 480}, {"effet": "arc", "magnitude": 8, "duree": 480}]},
+   "cut": {"nom": "Sliced Underbrush Cheese", "poids": 0.9, "prix": 14, "sante": 15, "satiete": "petite", "effets": [{"effet": "poison", "magnitude": 21, "duree": 390}, {"effet": "arc", "magnitude": 7, "duree": 390}]},
+   "piece": {"nom": "Underbrush Cheese Wedge", "poids": 0.4, "prix": 7, "sante": 7, "satiete": "tres_petite", "effets": [{"effet": "poison", "magnitude": 13, "duree": 240}, {"effet": "arc", "magnitude": 4, "duree": 240}]}}},
+  "caciocavallo": {"clin": "Deux sacoches bien pleines", "variantes": {
+   "whole": {"nom": "Saddlebag Cheese", "poids": 1.2, "prix": 18, "sante": 21, "satiete": "petite", "effets": [{"effet": "charge", "magnitude": 20, "duree": 480}, {"effet": "vigueur", "magnitude": 20, "duree": 480}]},
+   "cut": {"nom": "Halved Saddlebag Cheese", "poids": 0.8, "prix": 13, "sante": 14, "satiete": "petite", "effets": [{"effet": "charge", "magnitude": 17, "duree": 390}, {"effet": "vigueur", "magnitude": 17, "duree": 390}]}}},
+  "burrata": {"clin": "Le luxe ouvre les portes", "variantes": {
+   "whole": {"nom": "Cream Purse", "poids": 1.2, "prix": 31, "sante": 25, "satiete": "petite", "effets": [{"effet": "commerce", "magnitude": 9, "duree": 720}, {"effet": "sante", "magnitude": 30, "duree": 720}]},
+   "cut": {"nom": "Halved Cream Purse", "poids": 1.0, "prix": 23, "sante": 17, "satiete": "petite", "effets": [{"effet": "commerce", "magnitude": 8, "duree": 570}, {"effet": "sante", "magnitude": 26, "duree": 570}]}}},
+  "pecorino_romano": {"clin": "Noir et dur comme un bouclier", "variantes": {
+   "whole": {"nom": "Colovian Ewe Cheese", "poids": 4.2, "prix": 34, "sante": 33, "satiete": "moyenne", "effets": [{"effet": "armure", "magnitude": 25, "duree": 480}, {"effet": "vigueur", "magnitude": 20, "duree": 480}]},
+   "cut": {"nom": "Sliced Colovian Ewe Cheese", "poids": 3.7, "prix": 27, "sante": 25, "satiete": "moyenne", "effets": [{"effet": "armure", "magnitude": 21, "duree": 390}, {"effet": "vigueur", "magnitude": 17, "duree": 390}]},
+   "piece": {"nom": "Colovian Ewe Cheese Wedge", "poids": 1.5, "prix": 14, "sante": 11, "satiete": "tres_petite", "effets": [{"effet": "armure", "magnitude": 13, "duree": 240}, {"effet": "vigueur", "magnitude": 10, "duree": 240}]}}},
+  "taleggio": {"clin": "Des caves où l'on entre sans clef", "variantes": {
+   "whole": {"nom": "Damp-Cellar Slab", "poids": 1.6, "prix": 12, "sante": 18, "satiete": "petite", "effets": [{"effet": "crochetage", "magnitude": 10, "duree": 300}, {"effet": "poison", "magnitude": 15, "duree": 300}]},
+   "cut": {"nom": "Sliced Damp-Cellar Slab", "poids": 1.4, "prix": 10, "sante": 14, "satiete": "petite", "effets": [{"effet": "crochetage", "magnitude": 9, "duree": 240}, {"effet": "poison", "magnitude": 13, "duree": 240}]},
+   "piece": {"nom": "Damp-Cellar Corner", "poids": 0.6, "prix": 5, "sante": 6, "satiete": "tres_petite", "effets": [{"effet": "crochetage", "magnitude": 5, "duree": 150}, {"effet": "poison", "magnitude": 8, "duree": 150}]}}},
+  "castelmagno": {"clin": "La mousse du marais", "variantes": {
+   "whole": {"nom": "Mossback Cheese", "poids": 2.7, "prix": 26, "sante": 27, "satiete": "moyenne", "effets": [{"effet": "apnee", "duree": 120}, {"effet": "alchimie", "magnitude": 6, "duree": 480}]},
+   "cut": {"nom": "Sliced Mossback Cheese", "poids": 2.4, "prix": 21, "sante": 20, "satiete": "petite", "effets": [{"effet": "apnee", "duree": 90}, {"effet": "alchimie", "magnitude": 5, "duree": 390}]},
+   "piece": {"nom": "Mossback Cheese Wedge", "poids": 1.0, "prix": 10, "sante": 9, "satiete": "tres_petite", "effets": [{"effet": "apnee", "duree": 60}, {"effet": "alchimie", "magnitude": 3, "duree": 240}]}}},
+  "ragusano": {"clin": "Une poutre de navire", "variantes": {
+   "whole": {"nom": "Shipwright's Beam", "poids": 2.2, "prix": 23, "sante": 25, "satiete": "petite", "effets": [{"effet": "apnee", "duree": 120}, {"effet": "forge", "magnitude": 9, "duree": 480}]},
+   "cut": {"nom": "Sliced Shipwright's Beam", "poids": 2.0, "prix": 19, "sante": 19, "satiete": "petite", "effets": [{"effet": "apnee", "duree": 90}, {"effet": "forge", "magnitude": 8, "duree": 390}]},
+   "piece": {"nom": "Shipwright's Beam Chunk", "poids": 0.8, "prix": 9, "sante": 9, "satiete": "tres_petite", "effets": [{"effet": "apnee", "duree": 60}, {"effet": "forge", "magnitude": 5, "duree": 240}]}}},
+  "montebore": {"clin": "Les forges sous Markarth", "variantes": {
+   "whole": {"nom": "Markarth Step Cheese", "poids": 1.7, "prix": 36, "sante": 27, "satiete": "petite", "effets": [{"effet": "forge", "magnitude": 12, "duree": 720}, {"effet": "foudre", "magnitude": 20, "duree": 720}]},
+   "cut": {"nom": "Sliced Markarth Step Cheese", "poids": 1.5, "prix": 28, "sante": 20, "satiete": "petite", "effets": [{"effet": "forge", "magnitude": 10, "duree": 570}, {"effet": "foudre", "magnitude": 17, "duree": 570}]},
+   "piece": {"nom": "Markarth Step Cheese Wedge", "poids": 0.6, "prix": 14, "sante": 9, "satiete": "tres_petite", "effets": [{"effet": "forge", "magnitude": 6, "duree": 360}, {"effet": "foudre", "magnitude": 10, "duree": 360}]}}},
+  "formaggio_fossa": {"clin": "La fosse des Parjures", "variantes": {
+   "whole": {"nom": "Pit-Buried Cheese", "poids": 1.5, "prix": 34, "sante": 26, "satiete": "petite", "effets": [{"effet": "destruction", "magnitude": 17, "duree": 720}, {"effet": "une_main", "magnitude": 17, "duree": 720}, {"effet": "haleine", "magnitude": 10, "duree": 720}]},
+   "cut": {"nom": "Sliced Pit-Buried Cheese", "poids": 1.3, "prix": 27, "sante": 19, "satiete": "petite", "effets": [{"effet": "destruction", "magnitude": 14, "duree": 570}, {"effet": "une_main", "magnitude": 14, "duree": 570}, {"effet": "haleine", "magnitude": 9, "duree": 570}]},
+   "piece": {"nom": "Pit-Buried Cheese Chunk", "poids": 0.5, "prix": 13, "sante": 9, "satiete": "tres_petite", "effets": [{"effet": "destruction", "magnitude": 9, "duree": 360}, {"effet": "une_main", "magnitude": 9, "duree": 360}, {"effet": "haleine", "magnitude": 5, "duree": 360}]}}},
+  "canestrato": {"clin": "Un panier solide", "variantes": {
+   "whole": {"nom": "Basketweaver's Cheese", "poids": 2.5, "prix": 14, "sante": 22, "satiete": "moyenne", "effets": [{"effet": "charge", "magnitude": 20, "duree": 300}]},
+   "cut": {"nom": "Sliced Basketweaver's Cheese", "poids": 2.2, "prix": 11, "sante": 17, "satiete": "petite", "effets": [{"effet": "charge", "magnitude": 17, "duree": 240}]},
+   "piece": {"nom": "Basketweaver's Cheese Wedge", "poids": 0.9, "prix": 5, "sante": 8, "satiete": "tres_petite", "effets": [{"effet": "charge", "magnitude": 10, "duree": 150}]}}},
+  "fiore_sardo": {"clin": "La fumée des bergers en armes", "variantes": {
+   "whole": {"nom": "Double-Keel Wheel", "poids": 2.2, "prix": 23, "sante": 25, "satiete": "petite", "effets": [{"effet": "feu", "magnitude": 15, "duree": 480}, {"effet": "une_main", "magnitude": 8, "duree": 480}]},
+   "cut": {"nom": "Sliced Double-Keel Wheel", "poids": 2.0, "prix": 19, "sante": 19, "satiete": "petite", "effets": [{"effet": "feu", "magnitude": 13, "duree": 390}, {"effet": "une_main", "magnitude": 7, "duree": 390}]},
+   "piece": {"nom": "Double-Keel Wedge", "poids": 0.8, "prix": 9, "sante": 9, "satiete": "tres_petite", "effets": [{"effet": "feu", "magnitude": 8, "duree": 240}, {"effet": "une_main", "magnitude": 4, "duree": 240}]}}},
+  "asiago": {"clin": "Une pomme par jour", "variantes": {
+   "whole": {"nom": "Rift Orchard Wheel", "poids": 2.5, "prix": 16, "sante": 22, "satiete": "moyenne", "effets": [{"effet": "regen_sante", "magnitude": 25, "duree": 300}, {"effet": "vigueur", "magnitude": 15, "duree": 300}]},
+   "cut": {"nom": "Sliced Rift Orchard Wheel", "poids": 2.2, "prix": 12, "sante": 17, "satiete": "petite", "effets": [{"effet": "regen_sante", "magnitude": 21, "duree": 240}, {"effet": "vigueur", "magnitude": 13, "duree": 240}]},
+   "piece": {"nom": "Rift Orchard Wedge", "poids": 0.9, "prix": 6, "sante": 8, "satiete": "tres_petite", "effets": [{"effet": "regen_sante", "magnitude": 13, "duree": 150}, {"effet": "vigueur", "magnitude": 8, "duree": 150}]}}},
+  "tete_de_moine": {"clin": "Prière de prêtre", "variantes": {
+   "whole": {"nom": "Priest's Tonsure Cheese", "poids": 1.6, "prix": 35, "sante": 26, "satiete": "petite", "effets": [{"effet": "morts_vivants", "duree": 720}, {"effet": "guerison", "magnitude": 12, "duree": 720}]},
+   "cut": {"nom": "Sliced Priest's Tonsure Cheese", "poids": 1.4, "prix": 28, "sante": 20, "satiete": "petite", "effets": [{"effet": "morts_vivants", "duree": 570}, {"effet": "guerison", "magnitude": 10, "duree": 570}]},
+   "piece": {"nom": "Priest's Tonsure Cheese Wedge", "poids": 0.6, "prix": 14, "sante": 9, "satiete": "tres_petite", "effets": [{"effet": "morts_vivants", "duree": 360}, {"effet": "guerison", "magnitude": 6, "duree": 360}]}}},
+  "schabziger": {"clin": "Le trèfle porte chance", "variantes": {
+   "whole": {"nom": "Clover Cone", "poids": 0.7, "prix": 9, "sante": 15, "satiete": "petite", "effets": [{"effet": "crochetage", "magnitude": 10, "duree": 300}, {"effet": "alchimie", "magnitude": 4, "duree": 300}]},
+   "cut": {"nom": "Halved Clover Cone", "poids": 0.6, "prix": 8, "sante": 11, "satiete": "petite", "effets": [{"effet": "crochetage", "magnitude": 9, "duree": 240}, {"effet": "alchimie", "magnitude": 3, "duree": 240}]},
+   "piece": {"nom": "Clover Cone Chunk", "poids": 0.3, "prix": 4, "sante": 5, "satiete": "tres_petite", "effets": [{"effet": "crochetage", "magnitude": 5, "duree": 150}, {"effet": "alchimie", "magnitude": 2, "duree": 150}]}}},
+  "raclette": {"clin": "Le dos à l'âtre", "variantes": {
+   "whole": {"nom": "Hearthmelt Cheese", "poids": 1.4, "prix": 19, "sante": 22, "satiete": "petite", "effets": [{"effet": "froid", "magnitude": 15, "duree": 480}, {"effet": "sante", "magnitude": 20, "duree": 480}]},
+   "cut": {"nom": "Sliced Hearthmelt Cheese", "poids": 1.2, "prix": 15, "sante": 16, "satiete": "petite", "effets": [{"effet": "froid", "magnitude": 13, "duree": 390}, {"effet": "sante", "magnitude": 17, "duree": 390}]},
+   "piece": {"nom": "Hearthmelt Cheese Wedge", "poids": 0.5, "prix": 7, "sante": 8, "satiete": "tres_petite", "effets": [{"effet": "froid", "magnitude": 8, "duree": 240}, {"effet": "sante", "magnitude": 10, "duree": 240}]}}},
+  "harzer": {"clin": "De l'or, ou presque", "variantes": {
+   "whole": {"nom": "Septim Cheese", "poids": 0.7, "prix": 8, "sante": 15, "satiete": "petite", "effets": [{"effet": "commerce", "magnitude": 5, "duree": 300}]},
+   "cut": {"nom": "Sliced Septim Cheese", "poids": 0.3, "prix": 3, "sante": 5, "satiete": "tres_petite", "effets": [{"effet": "commerce", "magnitude": 3, "duree": 150}]},
+   "piece": {"nom": "Septim Cheese Stack", "poids": 0.6, "prix": 7, "sante": 11, "satiete": "petite", "effets": [{"effet": "commerce", "magnitude": 4, "duree": 240}]}}},
+  "milbenkase": {"clin": "Les acariens n'aiment que la cendre", "variantes": {
+   "whole": {"nom": "Ash-Mite Cheese", "poids": 0.6, "prix": 25, "sante": 22, "satiete": "petite", "effets": [{"effet": "feu", "magnitude": 28, "duree": 720}, {"effet": "poison", "magnitude": 49, "duree": 720}, {"effet": "faible_froid", "magnitude": 20, "duree": 720}]},
+   "cut": {"nom": "Sliced Ash-Mite Cheese", "poids": 0.5, "prix": 20, "sante": 17, "satiete": "petite", "effets": [{"effet": "feu", "magnitude": 24, "duree": 570}, {"effet": "poison", "magnitude": 42, "duree": 570}, {"effet": "faible_froid", "magnitude": 17, "duree": 570}]},
+   "piece": {"nom": "Ash-Mite Cheese Wedge", "poids": 0.2, "prix": 10, "sante": 8, "satiete": "tres_petite", "effets": [{"effet": "feu", "magnitude": 14, "duree": 360}, {"effet": "poison", "magnitude": 25, "duree": 360}, {"effet": "faible_froid", "magnitude": 10, "duree": 360}]}}},
+  "weisslacker": {"clin": "La laque isole de la foudre", "variantes": {
+   "whole": {"nom": "White-Lacquer Cube", "poids": 2.2, "prix": 23, "sante": 25, "satiete": "petite", "effets": [{"effet": "foudre", "magnitude": 15, "duree": 480}, {"effet": "magie", "magnitude": 20, "duree": 480}]},
+   "cut": {"nom": "Sliced White-Lacquer Cube", "poids": 2.0, "prix": 19, "sante": 19, "satiete": "petite", "effets": [{"effet": "foudre", "magnitude": 13, "duree": 390}, {"effet": "magie", "magnitude": 17, "duree": 390}]},
+   "piece": {"nom": "White-Lacquer Chunk", "poids": 0.8, "prix": 9, "sante": 9, "satiete": "tres_petite", "effets": [{"effet": "foudre", "magnitude": 8, "duree": 240}, {"effet": "magie", "magnitude": 10, "duree": 240}]}}},
+  "tilsiter": {"clin": "Pain des chasseurs skaals", "variantes": {
+   "whole": {"nom": "Skaal Loaf", "poids": 1.6, "prix": 12, "sante": 18, "satiete": "petite", "effets": [{"effet": "froid", "magnitude": 10, "duree": 300}, {"effet": "betes", "duree": 300}]},
+   "cut": {"nom": "Sliced Skaal Loaf", "poids": 1.4, "prix": 10, "sante": 14, "satiete": "petite", "effets": [{"effet": "froid", "magnitude": 9, "duree": 240}, {"effet": "betes", "duree": 240}]},
+   "piece": {"nom": "Skaal Loaf Chunk", "poids": 0.6, "prix": 5, "sante": 6, "satiete": "tres_petite", "effets": [{"effet": "froid", "magnitude": 5, "duree": 150}, {"effet": "betes", "duree": 150}]}}},
+  "graukase": {"clin": "Les brumes de Morthal", "variantes": {
+   "whole": {"nom": "Greywater Cheese", "poids": 1.6, "prix": 13, "sante": 19, "satiete": "petite", "effets": [{"effet": "conjuration", "magnitude": 6, "duree": 300}, {"effet": "sorts", "magnitude": 4, "duree": 300}]},
+   "cut": {"nom": "Sliced Greywater Cheese", "poids": 1.4, "prix": 10, "sante": 14, "satiete": "petite", "effets": [{"effet": "conjuration", "magnitude": 5, "duree": 240}, {"effet": "sorts", "magnitude": 3, "duree": 240}]},
+   "piece": {"nom": "Greywater Cheese Chunk", "poids": 0.6, "prix": 5, "sante": 6, "satiete": "tres_petite", "effets": [{"effet": "conjuration", "magnitude": 3, "duree": 150}, {"effet": "sorts", "magnitude": 2, "duree": 150}]}}},
+  "belper_knolle": {"clin": "Un troll repousse, un troll brûle", "variantes": {
+   "whole": {"nom": "Peppered Troll Egg", "poids": 0.6, "prix": 8, "sante": 14, "satiete": "petite", "effets": [{"effet": "regen_sante", "magnitude": 35, "duree": 300}, {"effet": "faible_feu", "magnitude": 10, "duree": 300}]},
+   "cut": {"nom": "Halved Peppered Troll Egg", "poids": 0.5, "prix": 6, "sante": 11, "satiete": "petite", "effets": [{"effet": "regen_sante", "magnitude": 30, "duree": 240}, {"effet": "faible_feu", "magnitude": 9, "duree": 240}]},
+   "piece": {"nom": "Peppered Troll Egg Chunk", "poids": 0.2, "prix": 3, "sante": 5, "satiete": "tres_petite", "effets": [{"effet": "regen_sante", "magnitude": 18, "duree": 150}, {"effet": "faible_feu", "magnitude": 5, "duree": 150}]}}},
+  "double_gloucester": {"clin": "Dévaler la colline sans se casser", "variantes": {
+   "whole": {"nom": "Rolling Hill Wheel", "poids": 2.6, "prix": 16, "sante": 22, "satiete": "moyenne", "effets": [{"effet": "chute", "duree": 300}, {"effet": "vigueur", "magnitude": 15, "duree": 300}]},
+   "cut": {"nom": "Sliced Rolling Hill Wheel", "poids": 2.3, "prix": 13, "sante": 17, "satiete": "petite", "effets": [{"effet": "chute", "duree": 240}, {"effet": "vigueur", "magnitude": 13, "duree": 240}]},
+   "piece": {"nom": "Rolling Hill Wedge", "poids": 0.9, "prix": 6, "sante": 8, "satiete": "tres_petite", "effets": [{"effet": "chute", "duree": 150}, {"effet": "vigueur", "magnitude": 8, "duree": 150}]}}},
+  "caerphilly": {"clin": "Pour remonter le minerai", "variantes": {
+   "whole": {"nom": "Miner's Crumble", "poids": 1.7, "prix": 13, "sante": 19, "satiete": "petite", "effets": [{"effet": "forge", "magnitude": 6, "duree": 300}, {"effet": "charge", "magnitude": 15, "duree": 300}]},
+   "cut": {"nom": "Sliced Miner's Crumble", "poids": 1.5, "prix": 10, "sante": 14, "satiete": "petite", "effets": [{"effet": "forge", "magnitude": 5, "duree": 240}, {"effet": "charge", "magnitude": 13, "duree": 240}]},
+   "piece": {"nom": "Miner's Crumble Wedge", "poids": 0.6, "prix": 5, "sante": 7, "satiete": "tres_petite", "effets": [{"effet": "forge", "magnitude": 3, "duree": 150}, {"effet": "charge", "magnitude": 8, "duree": 150}]}}},
+  "shropshire_blue": {"clin": "Entre chien et loup", "variantes": {
+   "whole": {"nom": "Dusk-Vein Blue", "poids": 3.1, "prix": 28, "sante": 28, "satiete": "moyenne", "effets": [{"effet": "vision", "duree": 180}, {"effet": "illusion", "magnitude": 9, "duree": 480}]},
+   "cut": {"nom": "Sliced Dusk-Vein Blue", "poids": 2.7, "prix": 23, "sante": 21, "satiete": "moyenne", "effets": [{"effet": "vision", "duree": 150}, {"effet": "illusion", "magnitude": 8, "duree": 390}]},
+   "piece": {"nom": "Dusk-Vein Blue Wedge", "poids": 1.1, "prix": 11, "sante": 10, "satiete": "tres_petite", "effets": [{"effet": "vision", "duree": 90}, {"effet": "illusion", "magnitude": 5, "duree": 240}]}}},
+  "lancashire": {"clin": "Tenir l'hiver, tenir le mur", "variantes": {
+   "whole": {"nom": "Clothbound Holdfast", "poids": 4.2, "prix": 34, "sante": 33, "satiete": "moyenne", "effets": [{"effet": "parade", "magnitude": 12, "duree": 480}, {"effet": "froid", "magnitude": 15, "duree": 480}]},
+   "cut": {"nom": "Sliced Clothbound Holdfast", "poids": 3.7, "prix": 27, "sante": 25, "satiete": "moyenne", "effets": [{"effet": "parade", "magnitude": 10, "duree": 390}, {"effet": "froid", "magnitude": 13, "duree": 390}]},
+   "piece": {"nom": "Clothbound Holdfast Wedge", "poids": 1.5, "prix": 14, "sante": 11, "satiete": "tres_petite", "effets": [{"effet": "parade", "magnitude": 6, "duree": 240}, {"effet": "froid", "magnitude": 8, "duree": 240}]}}},
+  "caboc": {"clin": "Crème et avoine", "variantes": {
+   "whole": {"nom": "Oat-Rolled Cream", "poids": 0.6, "prix": 9, "sante": 14, "satiete": "petite", "effets": [{"effet": "sante", "magnitude": 15, "duree": 300}, {"effet": "vigueur", "magnitude": 15, "duree": 300}]},
+   "cut": {"nom": "Sliced Oat-Rolled Cream", "poids": 0.5, "prix": 7, "sante": 11, "satiete": "petite", "effets": [{"effet": "sante", "magnitude": 13, "duree": 240}, {"effet": "vigueur", "magnitude": 13, "duree": 240}]},
+   "piece": {"nom": "Oat-Rolled Cream Chunk", "poids": 0.2, "prix": 4, "sante": 5, "satiete": "tres_petite", "effets": [{"effet": "sante", "magnitude": 8, "duree": 150}, {"effet": "vigueur", "magnitude": 8, "duree": 150}]}}},
+  "hereford_hop": {"clin": "Une bagarre de taverne", "variantes": {
+   "whole": {"nom": "Hop-Crusted Cheese", "poids": 1.9, "prix": 12, "sante": 20, "satiete": "petite", "effets": [{"effet": "poings", "magnitude": 7, "duree": 300}, {"effet": "lourdeur", "magnitude": 15, "duree": 300}]},
+   "cut": {"nom": "Sliced Hop-Crusted Cheese", "poids": 1.7, "prix": 9, "sante": 15, "satiete": "petite", "effets": [{"effet": "poings", "magnitude": 6, "duree": 240}, {"effet": "lourdeur", "magnitude": 13, "duree": 240}]},
+   "piece": {"nom": "Hop-Crusted Cheese Wedge", "poids": 0.7, "prix": 5, "sante": 7, "satiete": "tres_petite", "effets": [{"effet": "poings", "magnitude": 4, "duree": 150}, {"effet": "lourdeur", "magnitude": 8, "duree": 150}]}}},
+  "brunost": {"clin": "Sucré comme un sort réussi", "variantes": {
+   "whole": {"nom": "Caramel Whey Block", "poids": 1.3, "prix": 10, "sante": 17, "satiete": "petite", "effets": [{"effet": "magie", "magnitude": 20, "duree": 300}]},
+   "cut": {"nom": "Halved Caramel Whey Block", "poids": 0.8, "prix": 7, "sante": 12, "satiete": "petite", "effets": [{"effet": "magie", "magnitude": 17, "duree": 240}]}}},
+  "gamalost": {"clin": "Le repas des draugr", "variantes": {
+   "whole": {"nom": "Draugr's Supper", "poids": 2.1, "prix": 23, "sante": 24, "satiete": "petite", "effets": [{"effet": "conjuration", "magnitude": 13, "duree": 480}, {"effet": "froid", "magnitude": 21, "duree": 480}, {"effet": "faible_feu", "magnitude": 15, "duree": 480}]},
+   "cut": {"nom": "Sliced Draugr's Supper", "poids": 1.9, "prix": 18, "sante": 18, "satiete": "petite", "effets": [{"effet": "conjuration", "magnitude": 11, "duree": 390}, {"effet": "froid", "magnitude": 18, "duree": 390}, {"effet": "faible_feu", "magnitude": 13, "duree": 390}]},
+   "piece": {"nom": "Draugr's Supper Wedge", "poids": 0.7, "prix": 9, "sante": 9, "satiete": "tres_petite", "effets": [{"effet": "conjuration", "magnitude": 7, "duree": 240}, {"effet": "froid", "magnitude": 11, "duree": 240}, {"effet": "faible_feu", "magnitude": 8, "duree": 240}]}}},
+  "vasterbotten": {"clin": "Longue garde", "variantes": {
+   "whole": {"nom": "Eastmarch Longkeep", "poids": 3.4, "prix": 30, "sante": 30, "satiete": "moyenne", "effets": [{"effet": "sante", "magnitude": 20, "duree": 480}, {"effet": "armure", "magnitude": 25, "duree": 480}]},
+   "cut": {"nom": "Sliced Eastmarch Longkeep", "poids": 3.0, "prix": 24, "sante": 22, "satiete": "moyenne", "effets": [{"effet": "sante", "magnitude": 17, "duree": 390}, {"effet": "armure", "magnitude": 21, "duree": 390}]},
+   "piece": {"nom": "Eastmarch Longkeep Wedge", "poids": 1.2, "prix": 12, "sante": 10, "satiete": "tres_petite", "effets": [{"effet": "sante", "magnitude": 10, "duree": 240}, {"effet": "armure", "magnitude": 13, "duree": 240}]}}},
+  "jani_cheese": {"clin": "Le feu du solstice", "variantes": {
+   "whole": {"nom": "Midsummer Caraway Cheese", "poids": 1.2, "prix": 11, "sante": 17, "satiete": "petite", "effets": [{"effet": "lueur", "duree": 300}, {"effet": "regen_sante", "magnitude": 25, "duree": 300}]},
+   "cut": {"nom": "Sliced Midsummer Caraway Cheese", "poids": 1.1, "prix": 9, "sante": 13, "satiete": "petite", "effets": [{"effet": "lueur", "duree": 240}, {"effet": "regen_sante", "magnitude": 21, "duree": 240}]},
+   "piece": {"nom": "Midsummer Caraway Cheese Wedge", "poids": 0.4, "prix": 4, "sante": 6, "satiete": "tres_petite", "effets": [{"effet": "lueur", "duree": 150}, {"effet": "regen_sante", "magnitude": 13, "duree": 150}]}}},
+  "varskes_suris": {"clin": "Un voile de brume", "variantes": {
+   "whole": {"nom": "Linen-Pressed Curd", "poids": 0.8, "prix": 9, "sante": 15, "satiete": "petite", "effets": [{"effet": "illusion", "magnitude": 8, "duree": 300}]},
+   "cut": {"nom": "Linen-Pressed Curd Knot", "poids": 0.3, "prix": 3, "sante": 5, "satiete": "tres_petite", "effets": [{"effet": "illusion", "magnitude": 4, "duree": 150}]},
+   "piece": {"nom": "Sliced Linen-Pressed Curd", "poids": 0.7, "prix": 7, "sante": 12, "satiete": "petite", "effets": [{"effet": "illusion", "magnitude": 7, "duree": 240}]}}},
+  "danablu": {"clin": "Des veines de givre", "variantes": {
+   "whole": {"nom": "Frostvein Blue", "poids": 2.1, "prix": 23, "sante": 25, "satiete": "petite", "effets": [{"effet": "froid", "magnitude": 15, "duree": 480}, {"effet": "magie", "magnitude": 20, "duree": 480}]},
+   "cut": {"nom": "Sliced Frostvein Blue", "poids": 1.9, "prix": 18, "sante": 18, "satiete": "petite", "effets": [{"effet": "froid", "magnitude": 13, "duree": 390}, {"effet": "magie", "magnitude": 17, "duree": 390}]},
+   "piece": {"nom": "Frostvein Blue Wedge", "poids": 0.8, "prix": 9, "sante": 9, "satiete": "tres_petite", "effets": [{"effet": "froid", "magnitude": 8, "duree": 240}, {"effet": "magie", "magnitude": 10, "duree": 240}]}}},
+  "gouda": {"clin": "La meule d'or", "variantes": {
+   "whole": {"nom": "Rorikstead Gold Wheel", "poids": 2.3, "prix": 15, "sante": 21, "satiete": "petite", "effets": [{"effet": "commerce", "magnitude": 4, "duree": 300}, {"effet": "vigueur", "magnitude": 15, "duree": 300}]},
+   "cut": {"nom": "Sliced Rorikstead Gold Wheel", "poids": 2.0, "prix": 12, "sante": 16, "satiete": "petite", "effets": [{"effet": "commerce", "magnitude": 3, "duree": 240}, {"effet": "vigueur", "magnitude": 13, "duree": 240}]},
+   "piece": {"nom": "Rorikstead Gold Wedge", "poids": 0.8, "prix": 6, "sante": 7, "satiete": "tres_petite", "effets": [{"effet": "commerce", "magnitude": 2, "duree": 150}, {"effet": "vigueur", "magnitude": 8, "duree": 150}]}}},
+  "leyden": {"clin": "Les épices des caravanes", "variantes": {
+   "whole": {"nom": "Caravan Spice Wheel", "poids": 2.4, "prix": 15, "sante": 21, "satiete": "petite", "effets": [{"effet": "poison", "magnitude": 15, "duree": 300}, {"effet": "commerce", "magnitude": 4, "duree": 300}]},
+   "cut": {"nom": "Sliced Caravan Spice Wheel", "poids": 2.1, "prix": 12, "sante": 16, "satiete": "petite", "effets": [{"effet": "poison", "magnitude": 13, "duree": 240}, {"effet": "commerce", "magnitude": 3, "duree": 240}]},
+   "piece": {"nom": "Caravan Spice Wedge", "poids": 0.8, "prix": 6, "sante": 7, "satiete": "tres_petite", "effets": [{"effet": "poison", "magnitude": 8, "duree": 150}, {"effet": "commerce", "magnitude": 2, "duree": 150}]}}},
+  "herve": {"clin": "Tout savoir, mal sentir", "variantes": {
+   "whole": {"nom": "Lexicon Cube", "poids": 1.1, "prix": 17, "sante": 20, "satiete": "petite", "effets": [{"effet": "apprentissage", "duree": 480}, {"effet": "foudre", "magnitude": 21, "duree": 480}, {"effet": "haleine", "magnitude": 8, "duree": 480}]},
+   "cut": {"nom": "Halved Lexicon Cube", "poids": 0.6, "prix": 13, "sante": 14, "satiete": "petite", "effets": [{"effet": "apprentissage", "duree": 390}, {"effet": "foudre", "magnitude": 18, "duree": 390}, {"effet": "haleine", "magnitude": 7, "duree": 390}]}}},
+  "passendale": {"clin": "Du pain et du fromage à la fois", "variantes": {
+   "whole": {"nom": "Breadloaf Cheese", "poids": 1.9, "prix": 12, "sante": 20, "satiete": "petite", "effets": [{"effet": "sante", "magnitude": 20, "duree": 300}]},
+   "cut": {"nom": "Sliced Breadloaf Cheese", "poids": 1.7, "prix": 9, "sante": 15, "satiete": "petite", "effets": [{"effet": "sante", "magnitude": 17, "duree": 240}]},
+   "piece": {"nom": "Breadloaf Cheese Wedge", "poids": 0.7, "prix": 5, "sante": 7, "satiete": "tres_petite", "effets": [{"effet": "sante", "magnitude": 10, "duree": 150}]}}},
+  "pesto_gouda": {"clin": "Il luit comme le nirnroot", "variantes": {
+   "whole": {"nom": "Nirnroot Cheese", "poids": 1.8, "prix": 37, "sante": 27, "satiete": "petite", "effets": [{"effet": "lueur", "duree": 720}, {"effet": "alchimie", "magnitude": 8, "duree": 720}]},
+   "cut": {"nom": "Sliced Nirnroot Cheese", "poids": 1.6, "prix": 29, "sante": 20, "satiete": "petite", "effets": [{"effet": "lueur", "duree": 570}, {"effet": "alchimie", "magnitude": 7, "duree": 570}]},
+   "piece": {"nom": "Nirnroot Cheese Wedge", "poids": 0.6, "prix": 15, "sante": 10, "satiete": "tres_petite", "effets": [{"effet": "lueur", "duree": 360}, {"effet": "alchimie", "magnitude": 4, "duree": 360}]}}},
+  "tetilla": {"clin": "Le charme de Dibella", "variantes": {
+   "whole": {"nom": "Dibella's Bounty", "poids": 1.2, "prix": 18, "sante": 21, "satiete": "petite", "effets": [{"effet": "illusion", "magnitude": 9, "duree": 480}, {"effet": "commerce", "magnitude": 6, "duree": 480}]},
+   "cut": {"nom": "Halved Dibella's Bounty", "poids": 0.7, "prix": 13, "sante": 15, "satiete": "petite", "effets": [{"effet": "illusion", "magnitude": 8, "duree": 390}, {"effet": "commerce", "magnitude": 5, "duree": 390}]}}},
+  "san_simon": {"clin": "Bouleau fumé, bois d'arc", "variantes": {
+   "whole": {"nom": "Smokehouse Spire", "poids": 1.2, "prix": 18, "sante": 21, "satiete": "petite", "effets": [{"effet": "feu", "magnitude": 15, "duree": 480}, {"effet": "arc", "magnitude": 8, "duree": 480}]},
+   "cut": {"nom": "Halved Smokehouse Spire", "poids": 0.7, "prix": 13, "sante": 15, "satiete": "petite", "effets": [{"effet": "feu", "magnitude": 13, "duree": 390}, {"effet": "arc", "magnitude": 7, "duree": 390}]}}},
+  "cabrales": {"clin": "Le noir bleu de Griffenoire", "variantes": {
+   "whole": {"nom": "Blackreach Blue", "poids": 2.3, "prix": 42, "sante": 29, "satiete": "petite", "effets": [{"effet": "vision", "duree": 240}, {"effet": "magie", "magnitude": 42, "duree": 720}, {"effet": "haleine", "magnitude": 10, "duree": 720}]},
+   "cut": {"nom": "Sliced Blackreach Blue", "poids": 2.1, "prix": 34, "sante": 22, "satiete": "petite", "effets": [{"effet": "vision", "duree": 195}, {"effet": "magie", "magnitude": 36, "duree": 570}, {"effet": "haleine", "magnitude": 9, "duree": 570}]},
+   "piece": {"nom": "Blackreach Blue Wedge", "poids": 0.8, "prix": 17, "sante": 10, "satiete": "tres_petite", "effets": [{"effet": "vision", "duree": 120}, {"effet": "magie", "magnitude": 21, "duree": 360}, {"effet": "haleine", "magnitude": 5, "duree": 360}]}}},
+  "mahon": {"clin": "Livré par la Compagnie", "variantes": {
+   "whole": {"nom": "East Empire Cushion", "poids": 1.6, "prix": 12, "sante": 18, "satiete": "petite", "effets": [{"effet": "commerce", "magnitude": 4, "duree": 300}, {"effet": "charge", "magnitude": 15, "duree": 300}]},
+   "cut": {"nom": "Sliced East Empire Cushion", "poids": 1.4, "prix": 10, "sante": 14, "satiete": "petite", "effets": [{"effet": "commerce", "magnitude": 3, "duree": 240}, {"effet": "charge", "magnitude": 13, "duree": 240}]},
+   "piece": {"nom": "East Empire Corner", "poids": 0.6, "prix": 5, "sante": 6, "satiete": "tres_petite", "effets": [{"effet": "commerce", "magnitude": 2, "duree": 150}, {"effet": "charge", "magnitude": 8, "duree": 150}]}}},
+  "torta_casar": {"clin": "La table du thane", "variantes": {
+   "whole": {"nom": "Spoon Cheese", "poids": 1.4, "prix": 33, "sante": 26, "satiete": "petite", "effets": [{"effet": "sante", "magnitude": 30, "duree": 720}, {"effet": "regen_sante", "magnitude": 50, "duree": 720}]},
+   "cut": {"nom": "Sliced Spoon Cheese", "poids": 1.3, "prix": 26, "sante": 19, "satiete": "petite", "effets": [{"effet": "sante", "magnitude": 26, "duree": 570}, {"effet": "regen_sante", "magnitude": 43, "duree": 570}]},
+   "piece": {"nom": "Spoon Cheese Wedge", "poids": 0.5, "prix": 13, "sante": 9, "satiete": "tres_petite", "effets": [{"effet": "sante", "magnitude": 15, "duree": 360}, {"effet": "regen_sante", "magnitude": 25, "duree": 360}]}}},
+  "afuegal_pitu": {"clin": "Ça réchauffe, ça énerve", "variantes": {
+   "whole": {"nom": "Throat-Choker Cheese", "poids": 1.3, "prix": 11, "sante": 17, "satiete": "petite", "effets": [{"effet": "poings", "magnitude": 5, "duree": 300}, {"effet": "froid", "magnitude": 10, "duree": 300}]},
+   "cut": {"nom": "Halved Throat-Choker Cheese", "poids": 0.8, "prix": 8, "sante": 12, "satiete": "petite", "effets": [{"effet": "poings", "magnitude": 4, "duree": 240}, {"effet": "froid", "magnitude": 9, "duree": 240}]}}},
+  "majorero": {"clin": "Une lame du désert", "variantes": {
+   "whole": {"nom": "Alik'r Palm Wheel", "poids": 2.0, "prix": 19, "sante": 24, "satiete": "petite", "effets": [{"effet": "une_main", "magnitude": 11, "duree": 480}, {"effet": "faible_froid", "magnitude": 15, "duree": 480}]},
+   "cut": {"nom": "Sliced Alik'r Palm Wheel", "poids": 1.7, "prix": 15, "sante": 18, "satiete": "petite", "effets": [{"effet": "une_main", "magnitude": 9, "duree": 390}, {"effet": "faible_froid", "magnitude": 13, "duree": 390}]},
+   "piece": {"nom": "Alik'r Palm Wedge", "poids": 0.7, "prix": 8, "sante": 8, "satiete": "tres_petite", "effets": [{"effet": "une_main", "magnitude": 6, "duree": 240}, {"effet": "faible_froid", "magnitude": 8, "duree": 240}]}}},
+  "valdeon": {"clin": "Les feuilles rouges de la Brèche", "variantes": {
+   "whole": {"nom": "Leaf-Wrapped Blue", "poids": 2.3, "prix": 24, "sante": 25, "satiete": "petite", "effets": [{"effet": "regen_magie", "magnitude": 25, "duree": 480}, {"effet": "betes", "duree": 480}]},
+   "cut": {"nom": "Sliced Leaf-Wrapped Blue", "poids": 2.0, "prix": 19, "sante": 19, "satiete": "petite", "effets": [{"effet": "regen_magie", "magnitude": 21, "duree": 390}, {"effet": "betes", "duree": 390}]},
+   "piece": {"nom": "Leaf-Wrapped Blue Wedge", "poids": 0.8, "prix": 9, "sante": 9, "satiete": "tres_petite", "effets": [{"effet": "regen_magie", "magnitude": 13, "duree": 240}, {"effet": "betes", "duree": 240}]}}},
+  "idiazabal": {"clin": "La cabane du berger", "variantes": {
+   "whole": {"nom": "Smoked Shepherd's Wheel", "poids": 2.1, "prix": 14, "sante": 20, "satiete": "petite", "effets": [{"effet": "feu", "magnitude": 10, "duree": 300}, {"effet": "betes", "duree": 300}]},
+   "cut": {"nom": "Sliced Smoked Shepherd's Wheel", "poids": 1.9, "prix": 11, "sante": 15, "satiete": "petite", "effets": [{"effet": "feu", "magnitude": 9, "duree": 240}, {"effet": "betes", "duree": 240}]},
+   "piece": {"nom": "Smoked Shepherd's Wedge", "poids": 0.7, "prix": 6, "sante": 7, "satiete": "tres_petite", "effets": [{"effet": "feu", "magnitude": 5, "duree": 150}, {"effet": "betes", "duree": 150}]}}},
+  "garrotxa": {"clin": "Courir avec les loups", "variantes": {
+   "whole": {"nom": "Wolfpelt Cheese", "poids": 1.5, "prix": 12, "sante": 18, "satiete": "petite", "effets": [{"effet": "betes", "duree": 300}, {"effet": "regen_vigueur", "magnitude": 15, "duree": 300}]},
+   "cut": {"nom": "Sliced Wolfpelt Cheese", "poids": 1.3, "prix": 10, "sante": 13, "satiete": "petite", "effets": [{"effet": "betes", "duree": 240}, {"effet": "regen_vigueur", "magnitude": 13, "duree": 240}]},
+   "piece": {"nom": "Wolfpelt Cheese Wedge", "poids": 0.5, "prix": 5, "sante": 6, "satiete": "tres_petite", "effets": [{"effet": "betes", "duree": 150}, {"effet": "regen_vigueur", "magnitude": 8, "duree": 150}]}}},
+  "serra_estrela": {"clin": "Le chardon guérit", "variantes": {
+   "whole": {"nom": "Thistle-Milk Cheese", "poids": 1.2, "prix": 18, "sante": 21, "satiete": "petite", "effets": [{"effet": "poison", "magnitude": 25, "duree": 480}, {"effet": "regen_sante", "magnitude": 35, "duree": 480}]},
+   "cut": {"nom": "Sliced Thistle-Milk Cheese", "poids": 1.1, "prix": 14, "sante": 16, "satiete": "petite", "effets": [{"effet": "poison", "magnitude": 21, "duree": 390}, {"effet": "regen_sante", "magnitude": 30, "duree": 390}]},
+   "piece": {"nom": "Thistle-Milk Cheese Wedge", "poids": 0.4, "prix": 7, "sante": 7, "satiete": "tres_petite", "effets": [{"effet": "poison", "magnitude": 13, "duree": 240}, {"effet": "regen_sante", "magnitude": 18, "duree": 240}]}}},
+  "oscypek": {"clin": "Les chants du scalde", "variantes": {
+   "whole": {"nom": "Skald's Spindle", "poids": 0.6, "prix": 14, "sante": 18, "satiete": "petite", "effets": [{"effet": "cris", "magnitude": 14, "duree": 480}, {"effet": "apprentissage", "duree": 480}]},
+   "cut": {"nom": "Halved Skald's Spindle", "poids": 0.5, "prix": 11, "sante": 13, "satiete": "petite", "effets": [{"effet": "cris", "magnitude": 12, "duree": 390}, {"effet": "apprentissage", "duree": 390}]}}},
+  "parenica": {"clin": "Lire le Parchemin", "variantes": {
+   "whole": {"nom": "Moth Priest's Scroll", "poids": 0.7, "prix": 26, "sante": 23, "satiete": "petite", "effets": [{"effet": "apprentissage", "duree": 720}, {"effet": "sorts", "magnitude": 8, "duree": 720}]},
+   "cut": {"nom": "Sliced Moth Priest's Scroll", "poids": 0.6, "prix": 21, "sante": 17, "satiete": "petite", "effets": [{"effet": "apprentissage", "duree": 570}, {"effet": "sorts", "magnitude": 7, "duree": 570}]},
+   "piece": {"nom": "Torn Moth Priest's Scroll", "poids": 0.2, "prix": 10, "sante": 8, "satiete": "tres_petite", "effets": [{"effet": "apprentissage", "duree": 360}, {"effet": "sorts", "magnitude": 4, "duree": 360}]}}},
+  "korbacik": {"clin": "Le fouet des dockers", "variantes": {
+   "whole": {"nom": "Whipcord Cheese", "poids": 0.5, "prix": 9, "sante": 14, "satiete": "petite", "effets": [{"effet": "charge", "magnitude": 15, "duree": 300}, {"effet": "une_main", "magnitude": 5, "duree": 300}]}}},
+  "branza_brad": {"clin": "Une peau d'écorce", "variantes": {
+   "whole": {"nom": "Pinebark Cheese", "poids": 1.6, "prix": 20, "sante": 22, "satiete": "petite", "effets": [{"effet": "armure", "magnitude": 25, "duree": 480}, {"effet": "poison", "magnitude": 25, "duree": 480}]},
+   "cut": {"nom": "Sliced Pinebark Cheese", "poids": 1.4, "prix": 16, "sante": 17, "satiete": "petite", "effets": [{"effet": "armure", "magnitude": 21, "duree": 390}, {"effet": "poison", "magnitude": 21, "duree": 390}]},
+   "piece": {"nom": "Pinebark Cheese Wedge", "poids": 0.6, "prix": 8, "sante": 8, "satiete": "tres_petite", "effets": [{"effet": "armure", "magnitude": 13, "duree": 240}, {"effet": "poison", "magnitude": 13, "duree": 240}]}}},
+  "kashkaval": {"clin": "La réserve de la garnison", "variantes": {
+   "whole": {"nom": "Holdfast Yellow", "poids": 2.6, "prix": 16, "sante": 23, "satiete": "moyenne", "effets": [{"effet": "armure", "magnitude": 15, "duree": 300}, {"effet": "parade", "magnitude": 8, "duree": 300}]},
+   "cut": {"nom": "Sliced Holdfast Yellow", "poids": 2.3, "prix": 13, "sante": 17, "satiete": "petite", "effets": [{"effet": "armure", "magnitude": 13, "duree": 240}, {"effet": "parade", "magnitude": 7, "duree": 240}]},
+   "piece": {"nom": "Holdfast Yellow Wedge", "poids": 0.9, "prix": 6, "sante": 8, "satiete": "tres_petite", "effets": [{"effet": "armure", "magnitude": 8, "duree": 150}, {"effet": "parade", "magnitude": 4, "duree": 150}]}}},
+  "mizithra": {"clin": "Goutte à goutte", "variantes": {
+   "whole": {"nom": "Hanging Whey Ball", "poids": 1.3, "prix": 10, "sante": 17, "satiete": "petite", "effets": [{"effet": "regen_magie", "magnitude": 20, "duree": 300}]},
+   "cut": {"nom": "Halved Hanging Whey Ball", "poids": 0.8, "prix": 7, "sante": 12, "satiete": "petite", "effets": [{"effet": "regen_magie", "magnitude": 17, "duree": 240}]}}},
+  "metsovone": {"clin": "La longère en hiver", "variantes": {
+   "whole": {"nom": "Longhouse Rope Cheese", "poids": 1.1, "prix": 11, "sante": 16, "satiete": "petite", "effets": [{"effet": "froid", "magnitude": 10, "duree": 300}, {"effet": "vigueur", "magnitude": 15, "duree": 300}]},
+   "cut": {"nom": "Sliced Longhouse Rope Cheese", "poids": 0.9, "prix": 8, "sante": 12, "satiete": "petite", "effets": [{"effet": "froid", "magnitude": 9, "duree": 240}, {"effet": "vigueur", "magnitude": 13, "duree": 240}]},
+   "piece": {"nom": "Longhouse Rope Cheese Chunk", "poids": 0.4, "prix": 4, "sante": 6, "satiete": "tres_petite", "effets": [{"effet": "froid", "magnitude": 5, "duree": 150}, {"effet": "vigueur", "magnitude": 8, "duree": 150}]}}},
+  "chechil": {"clin": "Plonger avec les morses", "variantes": {
+   "whole": {"nom": "Horker-Rope Cheese", "poids": 0.5, "prix": 9, "sante": 14, "satiete": "petite", "effets": [{"effet": "apnee", "duree": 90}, {"effet": "froid", "magnitude": 10, "duree": 300}]}}},
+  "tulum": {"clin": "Une peau de chèvre", "variantes": {
+   "whole": {"nom": "Goatskin Cheese", "poids": 1.8, "prix": 21, "sante": 23, "satiete": "petite", "effets": [{"effet": "armure", "magnitude": 25, "duree": 480}, {"effet": "charge", "magnitude": 20, "duree": 480}]},
+   "cut": {"nom": "Halved Goatskin Cheese", "poids": 1.1, "prix": 16, "sante": 16, "satiete": "petite", "effets": [{"effet": "armure", "magnitude": 21, "duree": 390}, {"effet": "charge", "magnitude": 17, "duree": 390}]}}},
+  "orgu": {"clin": "La vierge au bouclier", "variantes": {
+   "whole": {"nom": "Maiden's Braid", "poids": 0.7, "prix": 9, "sante": 15, "satiete": "petite", "effets": [{"effet": "une_main", "magnitude": 5, "duree": 300}, {"effet": "regen_vigueur", "magnitude": 15, "duree": 300}]},
+   "cut": {"nom": "Sliced Maiden's Braid", "poids": 0.6, "prix": 8, "sante": 11, "satiete": "petite", "effets": [{"effet": "une_main", "magnitude": 4, "duree": 240}, {"effet": "regen_vigueur", "magnitude": 13, "duree": 240}]},
+   "piece": {"nom": "Maiden's Braid Knot", "poids": 0.3, "prix": 4, "sante": 5, "satiete": "tres_petite", "effets": [{"effet": "une_main", "magnitude": 3, "duree": 150}, {"effet": "regen_vigueur", "magnitude": 8, "duree": 150}]}}},
+  "van_otlu": {"clin": "L'armoire de la guérisseuse", "variantes": {
+   "whole": {"nom": "Herbalist's Brick", "poids": 1.5, "prix": 19, "sante": 22, "satiete": "petite", "effets": [{"effet": "maladie", "magnitude": 1}, {"effet": "alchimie", "magnitude": 6, "duree": 480}]},
+   "cut": {"nom": "Sliced Herbalist's Brick", "poids": 1.3, "prix": 16, "sante": 17, "satiete": "petite", "effets": [{"effet": "maladie", "magnitude": 1}, {"effet": "alchimie", "magnitude": 5, "duree": 390}]},
+   "piece": {"nom": "Herbalist's Brick Chunk", "poids": 0.5, "prix": 8, "sante": 8, "satiete": "tres_petite", "effets": [{"effet": "alchimie", "magnitude": 3, "duree": 240}]}}},
+  "shanklish": {"clin": "Les ancêtres cendrais", "variantes": {
+   "whole": {"nom": "Ashlander Spice Balls", "poids": 1.0, "prix": 17, "sante": 20, "satiete": "petite", "effets": [{"effet": "conjuration", "magnitude": 9, "duree": 480}, {"effet": "feu", "magnitude": 15, "duree": 480}]},
+   "cut": {"nom": "Sliced Ashlander Spice Balls", "poids": 0.9, "prix": 13, "sante": 15, "satiete": "petite", "effets": [{"effet": "conjuration", "magnitude": 8, "duree": 390}, {"effet": "feu", "magnitude": 13, "duree": 390}]}}},
+  "labneh": {"clin": "L'huile de lampe, l'huile des serrures", "variantes": {
+   "whole": {"nom": "Oiled Curd Pearls", "poids": 1.0, "prix": 10, "sante": 16, "satiete": "petite", "effets": [{"effet": "lueur", "duree": 300}, {"effet": "crochetage", "magnitude": 10, "duree": 300}]}}},
+  "jameed": {"clin": "Dur comme un caillou", "variantes": {
+   "whole": {"nom": "Desert Stone Cheese", "poids": 0.7, "prix": 9, "sante": 15, "satiete": "petite", "effets": [{"effet": "poings", "magnitude": 5, "duree": 300}, {"effet": "armure", "magnitude": 15, "duree": 300}]},
+   "cut": {"nom": "Cracked Desert Stone Cheese", "poids": 0.6, "prix": 8, "sante": 11, "satiete": "petite", "effets": [{"effet": "poings", "magnitude": 4, "duree": 240}, {"effet": "armure", "magnitude": 13, "duree": 240}]}}},
+  "rushan": {"clin": "La lame des Akavirois", "variantes": {
+   "whole": {"nom": "Milk Fan", "poids": 0.7, "prix": 26, "sante": 23, "satiete": "petite", "effets": [{"effet": "une_main", "magnitude": 12, "duree": 720}, {"effet": "sorts", "magnitude": 8, "duree": 720}]}}},
+  "chhurpi": {"clin": "À mâcher des heures", "variantes": {
+   "whole": {"nom": "Yak-Bead String", "poids": 0.5, "prix": 8, "sante": 14, "satiete": "petite", "effets": [{"effet": "regen_vigueur", "magnitude": 20, "duree": 300}]}}},
+  "aarul": {"clin": "Le sac du pisteur", "variantes": {
+   "whole": {"nom": "Trail Curds", "poids": 0.5, "prix": 9, "sante": 14, "satiete": "petite", "effets": [{"effet": "charge", "magnitude": 15, "duree": 300}, {"effet": "arc", "magnitude": 5, "duree": 300}]},
+   "cut": {"nom": "Broken Trail Curds", "poids": 0.4, "prix": 7, "sante": 11, "satiete": "petite", "effets": [{"effet": "charge", "magnitude": 13, "duree": 240}, {"effet": "arc", "magnitude": 4, "duree": 240}]}}},
+  "sakura": {"clin": "La sève du Vermidor", "variantes": {
+   "whole": {"nom": "Gildergreen Blossom Cheese", "poids": 0.6, "prix": 25, "sante": 22, "satiete": "petite", "effets": [{"effet": "guerison", "magnitude": 12, "duree": 720}, {"effet": "regen_sante", "magnitude": 50, "duree": 720}]},
+   "cut": {"nom": "Sliced Gildergreen Blossom Cheese", "poids": 0.5, "prix": 20, "sante": 17, "satiete": "petite", "effets": [{"effet": "guerison", "magnitude": 10, "duree": 570}, {"effet": "regen_sante", "magnitude": 43, "duree": 570}]},
+   "piece": {"nom": "Gildergreen Blossom Cheese Wedge", "poids": 0.2, "prix": 10, "sante": 8, "satiete": "tres_petite", "effets": [{"effet": "guerison", "magnitude": 6, "duree": 360}, {"effet": "regen_sante", "magnitude": 25, "duree": 360}]}}},
+  "oaxaca": {"clin": "Un chat retombe sur ses pattes", "variantes": {
+   "whole": {"nom": "Yarn-Ball Cheese", "poids": 1.1, "prix": 11, "sante": 16, "satiete": "petite", "effets": [{"effet": "chute", "duree": 300}, {"effet": "discretion", "magnitude": 8, "duree": 300}]}}},
+  "cotija": {"clin": "Une bouchée de flammes", "variantes": {
+   "whole": {"nom": "Flame-Crusted Cheese", "poids": 2.4, "prix": 21, "sante": 26, "satiete": "petite", "effets": [{"effet": "destruction", "magnitude": 13, "duree": 480}, {"effet": "faible_froid", "magnitude": 15, "duree": 480}]},
+   "cut": {"nom": "Sliced Flame-Crusted Cheese", "poids": 2.1, "prix": 17, "sante": 19, "satiete": "petite", "effets": [{"effet": "destruction", "magnitude": 11, "duree": 390}, {"effet": "faible_froid", "magnitude": 13, "duree": 390}]},
+   "piece": {"nom": "Flame-Crusted Cheese Wedge", "poids": 0.8, "prix": 8, "sante": 9, "satiete": "tres_petite", "effets": [{"effet": "destruction", "magnitude": 7, "duree": 240}, {"effet": "faible_froid", "magnitude": 8, "duree": 240}]}}},
+  "coalho": {"clin": "Droit au but, comme une broche", "variantes": {
+   "whole": {"nom": "Skewered Cheese", "poids": 0.5, "prix": 8, "sante": 14, "satiete": "petite", "effets": [{"effet": "arc", "magnitude": 7, "duree": 300}]},
+   "cut": {"nom": "Sliced Skewered Cheese", "poids": 0.4, "prix": 6, "sante": 11, "satiete": "petite", "effets": [{"effet": "arc", "magnitude": 6, "duree": 240}]},
+   "piece": {"nom": "Skewered Cheese Bite", "poids": 0.2, "prix": 3, "sante": 5, "satiete": "tres_petite", "effets": [{"effet": "arc", "magnitude": 4, "duree": 150}]}}},
+  "wagasi": {"clin": "Le rouge monte aux joues", "variantes": {
+   "whole": {"nom": "Crimson-Dyed Cheese", "poids": 1.4, "prix": 19, "sante": 22, "satiete": "petite", "effets": [{"effet": "deux_mains", "magnitude": 8, "duree": 480}, {"effet": "regen_sante", "magnitude": 35, "duree": 480}]},
+   "cut": {"nom": "Sliced Crimson-Dyed Cheese", "poids": 1.2, "prix": 15, "sante": 16, "satiete": "petite", "effets": [{"effet": "deux_mains", "magnitude": 7, "duree": 390}, {"effet": "regen_sante", "magnitude": 30, "duree": 390}]},
+   "piece": {"nom": "Crimson-Dyed Cheese Chunk", "poids": 0.5, "prix": 8, "sante": 8, "satiete": "tres_petite", "effets": [{"effet": "deux_mains", "magnitude": 4, "duree": 240}, {"effet": "regen_sante", "magnitude": 18, "duree": 240}]}}}
+ }
+}
