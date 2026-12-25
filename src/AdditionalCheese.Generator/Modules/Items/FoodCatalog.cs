@@ -31,8 +31,8 @@ internal sealed record FoodCatalog(
 }
 
 /// <summary>
-/// Un effet du mod. Sa mécanique est l'une des quatre : effet vanilla repris tel quel, valeur d'acteur modifiée, perk
-/// temporaire ou lumière.
+/// Un effet du mod. Sa mécanique est l'une des cinq : effet vanilla repris tel quel, valeur d'acteur modifiée, perk
+/// temporaire, lumière ou vision nocturne.
 /// </summary>
 internal sealed record EffectSheet(
     [property: JsonPropertyName("famille")] string Family,
@@ -47,7 +47,8 @@ internal sealed record EffectSheet(
     [property: JsonPropertyName("malus")] bool Detrimental = false,
     [property: JsonPropertyName("pourcent")] bool Fraction = false,
     [property: JsonPropertyName("perk")] PerkSheet? Perk = null,
-    [property: JsonPropertyName("lumiere")] LightSheet? Light = null);
+    [property: JsonPropertyName("lumiere")] LightSheet? Light = null,
+    [property: JsonPropertyName("vision")] VisionSheet? Vision = null);
 
 /// <summary>Perk accordé le temps de l'effet. <c>Tab</c> est l'onglet de conditions qui porte sur l'adversaire.</summary>
 internal sealed record PerkSheet(
@@ -62,6 +63,12 @@ internal sealed record PerkSheet(
 internal sealed record LightSheet(
     [property: JsonPropertyName("source")] string Source,
     [property: JsonPropertyName("art")] string Art);
+
+/// <summary>Vision nocturne tenue par un script. <c>State</c> est la variable où les pouvoirs du jeu notent la leur.</summary>
+internal sealed record VisionSheet(
+    [property: JsonPropertyName("script")] string Script,
+    [property: JsonPropertyName("image")] string Image,
+    [property: JsonPropertyName("etat")] string State);
 
 internal sealed record FoodSheet(
     [property: JsonPropertyName("clin")] string Wink,

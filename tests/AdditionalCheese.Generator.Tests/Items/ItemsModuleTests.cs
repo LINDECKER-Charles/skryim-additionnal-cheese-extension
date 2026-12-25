@@ -68,7 +68,7 @@ public sealed class ItemsModuleTests : IDisposable
     [Fact]
     public void Un_perk_ou_une_lumiere_remplace_le_precedent()
     {
-        var others = _context.Mod.MagicEffects.Where(m => m.Archetype.ActorValue == ActorValue.None).ToList();
+        var others = _context.Mod.MagicEffects.Where(m => m.Archetype.ActorValue == ActorValue.None && m.VirtualMachineAdapter is null).ToList();
 
         Assert.NotEmpty(others);
         Assert.All(others, m =>
@@ -77,6 +77,23 @@ public sealed class ItemsModuleTests : IDisposable
             Assert.Single(m.Keywords!);
         });
         Assert.Equal(others.Count, others.Select(m => m.Keywords![0].FormKey).Distinct().Count());
+    }
+
+    [Fact]
+    public void Remanger_une_vision_nocturne_ne_la_coupe_pas()
+    {
+        var gameEffect = FormKey.Factory("06B10C:Skyrim.esm");
+        var vision = Assert.Single(_context.Mod.MagicEffects, m => m.VirtualMachineAdapter is not null);
+        var script = Assert.Single(vision.VirtualMachineAdapter!.Scripts);
+        var bound = script.Properties.Cast<IScriptObjectPropertyGetter>().ToDictionary(p => p.Name, p => p.Object.FormKey);
+
+        Assert.DoesNotContain(gameEffect, _context.Mod.Ingestibles.SelectMany(i => i.Effects).Select(e => e.BaseEffect.FormKey));
+        Assert.False(vision.Flags.HasFlag(MagicEffect.Flag.DispelWithKeywords));
+        Assert.Empty(vision.Keywords ?? []);
+        Assert.Equal(PapyrusScript.Properties(script.Name).Keys.Order(), bound.Keys.Order());
+        Assert.True(_context.Mod.ImageSpaceAdapters.ContainsKey(bound["View"]));
+        Assert.All(["Owner", "Shown"], name => Assert.True(_context.Mod.Globals.ContainsKey(bound[name])));
+        Assert.True(_context.LinkCache.TryResolve<IGlobalGetter>(bound["GameState"], out _));
     }
 
     [Fact]
