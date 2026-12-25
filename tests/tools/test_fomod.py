@@ -50,16 +50,19 @@ class ModuleConfigTest(unittest.TestCase):
                 self.assertEqual("Required", plugin.find("typeDescriptor/type").get("name"))
                 self.assertIn(f"{fomod.MODULE} {VERSION}", plugin.findtext("description"))
 
-    def test_patch_is_recommended_when_its_target_is_active(self):
+    def test_patch_choice_follows_the_state_of_its_target(self):
         plugins = steps(config(fomod.PATCHES))[1].findall("optionalFileGroups/group/plugins/plugin")
         for patch, plugin in zip(fomod.PATCHES, plugins, strict=True):
             with self.subTest(patch=patch.label):
                 self.assertEqual(["description", "files", "typeDescriptor"], tags(plugin))
                 choice = plugin.find("typeDescriptor/dependencyType")
-                self.assertEqual("Optional", choice.find("defaultType").get("name"))
-                dependency = choice.find("patterns/pattern/dependencies/fileDependency")
-                self.assertEqual((patch.target, "Active"), (dependency.get("file"), dependency.get("state")))
-                self.assertEqual("Recommended", choice.find("patterns/pattern/type").get("name"))
+                self.assertEqual("NotUsable", choice.find("defaultType").get("name"))
+                choices = {}
+                for pattern in choice.findall("patterns/pattern"):
+                    dependency = pattern.find("dependencies/fileDependency")
+                    self.assertEqual(patch.target, dependency.get("file"))
+                    choices[dependency.get("state")] = pattern.find("type").get("name")
+                self.assertEqual({"Active": "Recommended", "Inactive": "Optional"}, choices)
 
 
 class PackageTest(unittest.TestCase):

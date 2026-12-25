@@ -1,12 +1,14 @@
-"""Installateur FOMOD (MO2, Vortex) : fichiers communs, page de remerciement, une case par patch, cochée d'office si le mod visé est actif."""
+"""Installateur FOMOD (MO2, Vortex) : fichiers communs, page de remerciement, une case par patch, selon l'état du mod visé."""
 from dataclasses import dataclass
 from xml.etree import ElementTree as ET
 
 MODULE = "Additional Cheese"
 AUTHOR = "HexAnti"
-WEBSITE = "https://github.com/LINDECKER-Charles/skryim-additionnal-cheese-extension"
 XSI = "http://www.w3.org/2001/XMLSchema-instance"
 IMAGE = "fomod/images/banner.jpg"
+# Sans le mod visé, le patch n'aurait pas son master et le jeu planterait au lancement : la case est alors grisée.
+CHOICE_WITHOUT_TARGET = "NotUsable"
+CHOICE_BY_TARGET_STATE = {"Active": "Recommended", "Inactive": "Optional"}
 
 
 @dataclass(frozen=True)
@@ -38,7 +40,7 @@ def serialize(root):
 
 def info(version):
     root = ET.Element("fomod")
-    for tag, text in (("Name", MODULE), ("Author", AUTHOR), ("Version", version), ("Website", WEBSITE)):
+    for tag, text in (("Name", MODULE), ("Author", AUTHOR), ("Version", version)):
         node(root, tag, text)
     return serialize(root)
 
@@ -88,7 +90,9 @@ def patch_option(parent, patch):
     plugin = option(parent, patch.label, patch.text)
     node(node(plugin, "files"), "file", source=f"patches/{patch.plugin}", destination=patch.plugin)
     choice = node(node(plugin, "typeDescriptor"), "dependencyType")
-    node(choice, "defaultType", name="Optional")
-    pattern = node(node(choice, "patterns"), "pattern")
-    node(node(pattern, "dependencies", operator="And"), "fileDependency", file=patch.target, state="Active")
-    node(pattern, "type", name="Recommended")
+    node(choice, "defaultType", name=CHOICE_WITHOUT_TARGET)
+    patterns = node(choice, "patterns")
+    for state, kind in CHOICE_BY_TARGET_STATE.items():
+        pattern = node(patterns, "pattern")
+        node(node(pattern, "dependencies", operator="And"), "fileDependency", file=patch.target, state=state)
+        node(pattern, "type", name=kind)
