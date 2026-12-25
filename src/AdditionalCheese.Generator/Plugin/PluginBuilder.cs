@@ -9,6 +9,12 @@ namespace AdditionalCheese.Generator.Plugin;
 
 internal static class PluginBuilder
 {
+    /// <summary>
+    /// Version d'en-tête que lisent toutes les éditions SE et AE. La 1.71 n'apporte que des FormID sous 0x800, inutiles ici, et
+    /// demande le jeu 1.6.1130 ou un correctif.
+    /// </summary>
+    private const float HeaderVersion = 1.70f;
+
     private static readonly Dictionary<string, Func<IPluginModule>> Modules = new()
     {
         ["items"] = () => new ItemsModule(),
@@ -25,10 +31,13 @@ internal static class PluginBuilder
             (Modules.GetValueOrDefault(name) ?? throw new GeneratorException($"Module inconnu : {name}"))().Apply(context);
         }
 
+        CheckLightRange(context.Mod);
+
         // ESM : chargé tôt, donc les mods d'intérieur gardent la main sur les cellules partagées. ESL : aucun emplacement consommé.
         context.Mod.IsMaster = context.Target.IsMaster;
         context.Mod.IsSmallMaster = true;
         context.Mod.ModHeader.Author = "HexAnti";
+        context.Mod.ModHeader.Stats.Version = HeaderVersion;
         Directory.CreateDirectory(Path.GetDirectoryName(output)!);
         context.Mod.WriteToBinary(output, new BinaryWriteParameters
         {
@@ -46,6 +55,19 @@ internal static class PluginBuilder
         if (context.Registry.Used > 0)
         {
             context.Registry.Save();
+        }
+    }
+
+    /// <summary>Un FormID propre hors de la plage légère en désigne un autre une fois le plugin chargé, ou aucun.</summary>
+    internal static void CheckLightRange(ISkyrimModGetter mod)
+    {
+        var strays = mod.EnumerateMajorRecords()
+            .Where(r => r.FormKey.ModKey == mod.ModKey && r.FormKey.ID is < FormKeyRegistry.First or > FormKeyRegistry.LastLight)
+            .Select(r => $"{r.FormKey} {r.EditorID}")
+            .ToList();
+        if (strays.Count > 0)
+        {
+            throw new GeneratorException($"FormID hors de 0x{FormKeyRegistry.First:X}-0x{FormKeyRegistry.LastLight:X} : {string.Join(", ", strays)}");
         }
     }
 }
