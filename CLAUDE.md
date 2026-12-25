@@ -5,7 +5,7 @@
 | `catalog/effets.json`, `src/**/Modules/Items/**`, `tools/effets/**` | `effets` |
 | `catalog/marchands.json`, `src/**/Modules/Merchants/**`, `papyrus/**`, `interface/**` | `marchands` |
 | `catalog/placements.json`, `src/**/Modules/Placement/**`, `src/AdditionalCheese.Placement/**` | `placement` |
-| `catalog/formids.json`, `src/**` (reste), `tests/**`, `tools/package.py` | `plugin` |
+| `catalog/formids.json`, `src/**` (reste), `tests/**`, `tools/package.py`, `tools/fomod.py` | `plugin` |
 | `catalog/**` (reste), `tools/fetch_refs.py` | `catalog` |
 | `tools/cheesegen/**` | `cheesegen` |
 | `tools/board/**`, `tools/make_board.py` | `planche` |
