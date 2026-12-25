@@ -7,6 +7,8 @@ internal sealed record CheeseCatalog(IReadOnlyList<Cheese> Cheeses, IReadOnlyDic
 {
     public Cheese this[string id] => Cheeses.FirstOrDefault(c => c.Id == id) ?? throw new GeneratorException($"Fromage inconnu : {id}");
 
+    public bool Contains(string id) => Cheeses.Any(c => c.Id == id);
+
     public static CheeseCatalog Load(RepoPaths paths)
     {
         using var sheets = Read(paths, "cheeses.json");

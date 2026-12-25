@@ -8,5 +8,6 @@
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="AdditionalCheese.Generator.Tests" />
+    <InternalsVisibleTo Include="AdditionalCheese.Placement" />
   </ItemGroup>
 </Project>

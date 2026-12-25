@@ -40,6 +40,8 @@ internal sealed class FormKeyRegistry
         return new FormKeyRegistry(path, mod, new SortedDictionary<string, uint>(ids, StringComparer.Ordinal));
     }
 
+    public bool Contains(string key) => _ids.ContainsKey(key);
+
     /// <summary>FormKey d'une clé stable (EditorID, ou <c>ref/...</c> pour un objet posé).</summary>
     public FormKey For(string key)
     {

@@ -13,10 +13,10 @@ internal static class PluginBuilder
     {
         ["items"] = () => new ItemsModule(),
         ["merchants"] = () => new MerchantsModule(),
-        ["placement"] = () => new PlacementModule(),
+        ["placement"] = () => new PlacementModule("placements.json"),
+        ["placement-jk"] = () => new PlacementModule("placements-jk.json"),
+        ["ussep-parents"] = () => new UssepParentsModule(),
     };
-
-    public static IEnumerable<string> ModuleNames => Modules.Keys;
 
     public static void Build(PluginContext context, IEnumerable<string> modules, string output)
     {
@@ -26,22 +26,26 @@ internal static class PluginBuilder
         }
 
         // ESM : chargé tôt, donc les mods d'intérieur gardent la main sur les cellules partagées. ESL : aucun emplacement consommé.
-        context.Mod.IsMaster = true;
+        context.Mod.IsMaster = context.Target.IsMaster;
         context.Mod.IsSmallMaster = true;
         context.Mod.ModHeader.Author = "HexAnti";
         Directory.CreateDirectory(Path.GetDirectoryName(output)!);
         context.Mod.WriteToBinary(output, new BinaryWriteParameters
         {
-            MastersListOrdering = new MastersListOrderingByLoadOrder(PluginContext.OfficialMasters),
+            MastersContentCustomOverride = used => [.. used.Union(context.Target.LoadsAfter)],
+            MastersListOrdering = new MastersListOrderingByLoadOrder(context.Target.AllowedMasters),
         });
 
         using var written = SkyrimMod.CreateFromBinaryOverlay(output, SkyrimRelease.SkyrimSE);
-        var foreign = written.ModHeader.MasterReferences.Select(m => m.Master).Except(PluginContext.OfficialMasters).ToList();
+        var foreign = written.ModHeader.MasterReferences.Select(m => m.Master).Except(context.Target.AllowedMasters).ToList();
         if (foreign.Count > 0)
         {
             throw new GeneratorException($"Masters interdits : {string.Join(", ", foreign)}");
         }
 
-        context.Registry.Save();
+        if (context.Registry.Used > 0)
+        {
+            context.Registry.Save();
+        }
     }
 }
