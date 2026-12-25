@@ -1,0 +1,612 @@
+{
+ "holds": {
+  "whiterun": {
+   "nom": "Blancherive",
+   "terroir": "plaine tempérée, grands troupeaux de vaches",
+   "climat": "tempere",
+   "voisins": [
+    "falkreath",
+    "reach",
+    "pale",
+    "hjaalmarch",
+    "eastmarch"
+   ]
+  },
+  "rift": {
+   "nom": "La Brèche",
+   "terroir": "forêts d'automne, vergers, miel et houblon",
+   "climat": "tempere",
+   "voisins": [
+    "eastmarch",
+    "falkreath"
+   ]
+  },
+  "falkreath": {
+   "nom": "Épervine",
+   "terroir": "pinèdes humides, fumoirs et étuis d'écorce",
+   "climat": "tempere",
+   "voisins": [
+    "whiterun",
+    "rift",
+    "reach"
+   ]
+  },
+  "reach": {
+   "nom": "La Crevasse",
+   "terroir": "montagnes sèches à genévriers, brebis et chèvres",
+   "climat": "montagne",
+   "voisins": [
+    "whiterun",
+    "falkreath",
+    "haafingar"
+   ]
+  },
+  "haafingar": {
+   "nom": "Haafingar",
+   "terroir": "côte et port impérial, tables de cour et importations",
+   "climat": "cotier",
+   "voisins": [
+    "reach",
+    "hjaalmarch"
+   ]
+  },
+  "hjaalmarch": {
+   "nom": "Hjaalmarch",
+   "terroir": "marais salants, herbes, brumes et caves humides",
+   "climat": "humide",
+   "voisins": [
+    "haafingar",
+    "pale",
+    "whiterun"
+   ]
+  },
+  "pale": {
+   "nom": "Clos-au-Vent",
+   "terroir": "côte glacée et mines, laitages de garde",
+   "climat": "froid",
+   "voisins": [
+    "hjaalmarch",
+    "whiterun",
+    "winterhold",
+    "eastmarch"
+   ]
+  },
+  "winterhold": {
+   "nom": "Fort-d'Hiver",
+   "terroir": "neige toute l'année, lait rare, fromages très secs",
+   "climat": "froid",
+   "voisins": [
+    "pale",
+    "eastmarch"
+   ]
+  },
+  "eastmarch": {
+   "nom": "Estemarche",
+   "terroir": "toundra volcanique et grands halls nordiques",
+   "climat": "froid",
+   "voisins": [
+    "winterhold",
+    "pale",
+    "whiterun",
+    "rift",
+    "solstheim"
+   ]
+  },
+  "solstheim": {
+   "nom": "Solstheim",
+   "terroir": "cendre du Mont Écarlate et neige des Skaals",
+   "climat": "froid",
+   "voisins": [
+    "eastmarch"
+   ]
+  },
+  "caravane": {
+   "nom": "Caravanes khajiits",
+   "terroir": "fromages de pays chauds, jamais produits en Bordeciel",
+   "climat": "chaud",
+   "voisins": []
+  }
+ },
+ "cheeses": {
+  "neufchatel": {
+   "hold": "rift",
+   "rarete": "commun",
+   "raison": "Offert au temple de Mara, à Faillaise"
+  },
+  "livarot": {
+   "hold": "haafingar",
+   "rarete": "commun",
+   "raison": "Ration des légions de Solitude, cinq bandes comme un légat"
+  },
+  "pont_leveque": {
+   "hold": "falkreath",
+   "rarete": "commun",
+   "raison": "Carré d'abbaye affiné près des tombes d'Épervine"
+  },
+  "maroilles": {
+   "hold": "eastmarch",
+   "rarete": "commun",
+   "raison": "Couleur de brique, fait pour les maçons de Vendeaume"
+  },
+  "boulette_avesnes": {
+   "hold": "eastmarch",
+   "rarete": "peu_commun",
+   "raison": "Recette dunmer du Quartier Gris, en hommage au Mont Écarlate"
+  },
+  "langres": {
+   "hold": "eastmarch",
+   "rarete": "commun",
+   "raison": "Cuvette remplie d'hydromel à Bosquet de Kyne"
+  },
+  "chaource": {
+   "hold": "pale",
+   "rarete": "commun",
+   "raison": "Croûte blanche comme l'ours des neiges"
+  },
+  "reblochon": {
+   "hold": "rift",
+   "rarete": "commun",
+   "raison": "Seconde traite cachée au percepteur de Faillaise"
+  },
+  "beaufort": {
+   "hold": "reach",
+   "rarete": "rare",
+   "raison": "Meule d'alpage, produite l'été au-dessus de Markarth"
+  },
+  "saint_nectaire": {
+   "hold": "whiterun",
+   "rarete": "commun",
+   "raison": "Affiné sur la paille des fermes de Blancherive"
+  },
+  "tomme_savoie": {
+   "hold": "rift",
+   "rarete": "commun",
+   "raison": "Montée aux Grises-Barbes par les marches d'Ivarstead"
+  },
+  "salers": {
+   "hold": "whiterun",
+   "rarete": "rare",
+   "raison": "Fût géant des plaines à mammouths"
+  },
+  "fourme_ambert": {
+   "hold": "falkreath",
+   "rarete": "peu_commun",
+   "raison": "Bleu affiné dans un tertre"
+  },
+  "mont_dor": {
+   "hold": "falkreath",
+   "rarete": "peu_commun",
+   "raison": "Sanglé dans l'épicéa des pinèdes"
+  },
+  "saint_marcellin": {
+   "hold": "whiterun",
+   "rarete": "commun",
+   "raison": "Palet de ferme, en coupelle"
+  },
+  "crottin": {
+   "hold": "rift",
+   "rarete": "commun",
+   "raison": "Petit et ridé, il se vend jusque dans la Souricière"
+  },
+  "rocamadour": {
+   "hold": "rift",
+   "rarete": "commun",
+   "raison": "Pièces du pèlerin vers le Haut-Hrothgar"
+  },
+  "selles_sur_cher": {
+   "hold": "solstheim",
+   "rarete": "commun",
+   "raison": "Cendré à la cendre de Corberoc"
+  },
+  "ossau_iraty": {
+   "hold": "reach",
+   "rarete": "commun",
+   "raison": "Brebis des bords de la Karth"
+  },
+  "gaperon": {
+   "hold": "whiterun",
+   "rarete": "commun",
+   "raison": "Ail et poivre, nommé par les bergers des géants"
+  },
+  "trappe_echourgnac": {
+   "hold": "rift",
+   "rarete": "peu_commun",
+   "raison": "Lavé à la liqueur de noix de la Brèche"
+  },
+  "brique_forez": {
+   "hold": "pale",
+   "rarete": "commun",
+   "raison": "Sillons de neige du Clos-au-Vent"
+  },
+  "figue": {
+   "hold": "solstheim",
+   "rarete": "peu_commun",
+   "raison": "Cendrée, moulée à la forme d'un fruit introuvable ici"
+  },
+  "murol": {
+   "hold": "whiterun",
+   "rarete": "commun",
+   "raison": "Percé comme un moyeu, souvenir des charrons"
+  },
+  "couronne_lochoise": {
+   "hold": "haafingar",
+   "rarete": "rare",
+   "raison": "Couronne dentelée servie au palais Bleu"
+  },
+  "olivet_foin": {
+   "hold": "whiterun",
+   "rarete": "commun",
+   "raison": "Affiné dans le foin des plaines"
+  },
+  "tomme_marc": {
+   "hold": "rift",
+   "rarete": "peu_commun",
+   "raison": "Marc de raisin des vignes de la Brèche"
+  },
+  "mothais": {
+   "hold": "falkreath",
+   "rarete": "commun",
+   "raison": "Posé sur une feuille des sous-bois"
+  },
+  "clochette": {
+   "hold": "whiterun",
+   "rarete": "commun",
+   "raison": "Cloche des vaches de Rorikbourg"
+  },
+  "brin_amour": {
+   "hold": "reach",
+   "rarete": "peu_commun",
+   "raison": "Couvert de genévrier de la Crevasse"
+  },
+  "caciocavallo": {
+   "hold": "caravane",
+   "rarete": "peu_commun",
+   "raison": "Voyage à cheval sur la selle"
+  },
+  "burrata": {
+   "hold": "haafingar",
+   "rarete": "rare",
+   "raison": "Fraîche du jour, réservée à la cour de Solitude"
+  },
+  "pecorino_romano": {
+   "hold": "haafingar",
+   "rarete": "peu_commun",
+   "raison": "Importé de Colovie par le port"
+  },
+  "taleggio": {
+   "hold": "rift",
+   "rarete": "commun",
+   "raison": "Mûri dans les caves humides de Faillaise"
+  },
+  "castelmagno": {
+   "hold": "hjaalmarch",
+   "rarete": "peu_commun",
+   "raison": "Croûte de mousse des marais"
+  },
+  "ragusano": {
+   "hold": "haafingar",
+   "rarete": "peu_commun",
+   "raison": "Poutre des chantiers navals de Solitude"
+  },
+  "montebore": {
+   "hold": "reach",
+   "rarete": "rare",
+   "raison": "Trois étages, comme les terrasses de Markarth"
+  },
+  "formaggio_fossa": {
+   "hold": "reach",
+   "rarete": "rare",
+   "raison": "Enterré trois mois, à la manière des Parjures"
+  },
+  "canestrato": {
+   "hold": "haafingar",
+   "rarete": "commun",
+   "raison": "Moulé dans les paniers de jonc du port"
+  },
+  "fiore_sardo": {
+   "hold": "reach",
+   "rarete": "peu_commun",
+   "raison": "Double tronc de cône fumé des bergers"
+  },
+  "asiago": {
+   "hold": "rift",
+   "rarete": "commun",
+   "raison": "Meule des vergers de la Brèche"
+  },
+  "tete_de_moine": {
+   "hold": "haafingar",
+   "rarete": "rare",
+   "raison": "Corolles du temple des Divins"
+  },
+  "schabziger": {
+   "hold": "hjaalmarch",
+   "rarete": "commun",
+   "raison": "Vert de mélilot cueilli au bord du marais"
+  },
+  "raclette": {
+   "hold": "eastmarch",
+   "rarete": "peu_commun",
+   "raison": "Fondue devant l'âtre de Candelâtre"
+  },
+  "harzer": {
+   "hold": "haafingar",
+   "rarete": "commun",
+   "raison": "Disques dorés de la taille d'un septim"
+  },
+  "milbenkase": {
+   "hold": "solstheim",
+   "rarete": "rare",
+   "raison": "Affiné par des acariens de cendre"
+  },
+  "weisslacker": {
+   "hold": "winterhold",
+   "rarete": "peu_commun",
+   "raison": "Cube laqué, goûté par l'Académie"
+  },
+  "tilsiter": {
+   "hold": "solstheim",
+   "rarete": "commun",
+   "raison": "Pain du village skaal"
+  },
+  "graukase": {
+   "hold": "hjaalmarch",
+   "rarete": "commun",
+   "raison": "Gris comme l'eau de Morthal"
+  },
+  "belper_knolle": {
+   "hold": "hjaalmarch",
+   "rarete": "commun",
+   "raison": "Boule poivrée du pays des trolls"
+  },
+  "double_gloucester": {
+   "hold": "whiterun",
+   "rarete": "commun",
+   "raison": "On la fait dévaler des collines"
+  },
+  "caerphilly": {
+   "hold": "pale",
+   "rarete": "commun",
+   "raison": "Repas des mineurs d'Aubétoile"
+  },
+  "shropshire_blue": {
+   "hold": "falkreath",
+   "rarete": "peu_commun",
+   "raison": "Orange veiné de bleu, comme le soir sur le lac Ilinalta"
+  },
+  "lancashire": {
+   "hold": "whiterun",
+   "rarete": "peu_commun",
+   "raison": "Entoilé pour tenir l'hiver des forts"
+  },
+  "caboc": {
+   "hold": "whiterun",
+   "rarete": "commun",
+   "raison": "Crème roulée dans l'avoine des plaines"
+  },
+  "hereford_hop": {
+   "hold": "rift",
+   "rarete": "commun",
+   "raison": "Croûte du houblon des brasseries"
+  },
+  "brunost": {
+   "hold": "winterhold",
+   "rarete": "commun",
+   "raison": "Petit-lait caramélisé qui ne gèle pas"
+  },
+  "gamalost": {
+   "hold": "winterhold",
+   "rarete": "peu_commun",
+   "raison": "Si vieux qu'on le dit tiré d'un tombeau"
+  },
+  "vasterbotten": {
+   "hold": "eastmarch",
+   "rarete": "peu_commun",
+   "raison": "Longue garde des celliers de Vendeaume"
+  },
+  "jani_cheese": {
+   "hold": "eastmarch",
+   "rarete": "commun",
+   "raison": "Carvi du solstice"
+  },
+  "varskes_suris": {
+   "hold": "hjaalmarch",
+   "rarete": "commun",
+   "raison": "Caillé pressé au linge, bu avec la brume"
+  },
+  "danablu": {
+   "hold": "pale",
+   "rarete": "peu_commun",
+   "raison": "Bleu de givre du Clos-au-Vent"
+  },
+  "gouda": {
+   "hold": "whiterun",
+   "rarete": "commun",
+   "raison": "Meule d'or de Rorikbourg"
+  },
+  "leyden": {
+   "hold": "caravane",
+   "rarete": "commun",
+   "raison": "Cumin des caravanes"
+  },
+  "herve": {
+   "hold": "reach",
+   "rarete": "peu_commun",
+   "raison": "Cube orange, clin d'œil aux lexiques dwemers"
+  },
+  "passendale": {
+   "hold": "whiterun",
+   "rarete": "commun",
+   "raison": "Miche des boulangers de Blancherive"
+  },
+  "pesto_gouda": {
+   "hold": "hjaalmarch",
+   "rarete": "rare",
+   "raison": "Vert de nirnroot"
+  },
+  "tetilla": {
+   "hold": "reach",
+   "rarete": "peu_commun",
+   "raison": "Offrande au temple de Dibella"
+  },
+  "san_simon": {
+   "hold": "rift",
+   "rarete": "peu_commun",
+   "raison": "Fumé au bouleau de la Brèche"
+  },
+  "cabrales": {
+   "hold": "reach",
+   "rarete": "rare",
+   "raison": "Bleu des grottes de Griffenoire"
+  },
+  "mahon": {
+   "hold": "haafingar",
+   "rarete": "commun",
+   "raison": "Coussin de la Compagnie de l'Empire oriental"
+  },
+  "torta_casar": {
+   "hold": "haafingar",
+   "rarete": "rare",
+   "raison": "Se mange à la cuillère, à la table du thane"
+  },
+  "afuegal_pitu": {
+   "hold": "eastmarch",
+   "rarete": "commun",
+   "raison": "Piment qui serre la gorge"
+  },
+  "majorero": {
+   "hold": "caravane",
+   "rarete": "peu_commun",
+   "raison": "Motif de palme du désert Alik'r"
+  },
+  "valdeon": {
+   "hold": "rift",
+   "rarete": "peu_commun",
+   "raison": "Enveloppé des feuilles rouges de la Brèche"
+  },
+  "idiazabal": {
+   "hold": "reach",
+   "rarete": "commun",
+   "raison": "Fumé dans les cabanes de bergers"
+  },
+  "garrotxa": {
+   "hold": "falkreath",
+   "rarete": "commun",
+   "raison": "Velours gris de loup"
+  },
+  "serra_estrela": {
+   "hold": "reach",
+   "rarete": "peu_commun",
+   "raison": "Caillé à la fleur de chardon"
+  },
+  "oscypek": {
+   "hold": "eastmarch",
+   "rarete": "peu_commun",
+   "raison": "Fuseau ciselé pour les scaldes"
+  },
+  "parenica": {
+   "hold": "haafingar",
+   "rarete": "rare",
+   "raison": "Rouleau des prêtres de la Phalène"
+  },
+  "korbacik": {
+   "hold": "pale",
+   "rarete": "commun",
+   "raison": "Tresse salée des dockers d'Aubétoile"
+  },
+  "branza_brad": {
+   "hold": "falkreath",
+   "rarete": "peu_commun",
+   "raison": "Tassé dans l'écorce de pin"
+  },
+  "kashkaval": {
+   "hold": "haafingar",
+   "rarete": "commun",
+   "raison": "Réserve jaune du Mont-Lugubre"
+  },
+  "mizithra": {
+   "hold": "reach",
+   "rarete": "commun",
+   "raison": "Boule de petit-lait pendue aux poutres"
+  },
+  "metsovone": {
+   "hold": "pale",
+   "rarete": "commun",
+   "raison": "Suspendu aux poutres des longères"
+  },
+  "chechil": {
+   "hold": "pale",
+   "rarete": "commun",
+   "raison": "Torsadé comme les cordes de chasse au morse"
+  },
+  "tulum": {
+   "hold": "caravane",
+   "rarete": "peu_commun",
+   "raison": "Tassé dans une outre de chèvre"
+  },
+  "orgu": {
+   "hold": "eastmarch",
+   "rarete": "commun",
+   "raison": "Tresse de jeune fille nordique"
+  },
+  "van_otlu": {
+   "hold": "hjaalmarch",
+   "rarete": "peu_commun",
+   "raison": "Criblé d'herbes de guérisseuse"
+  },
+  "shanklish": {
+   "hold": "solstheim",
+   "rarete": "peu_commun",
+   "raison": "Boules épicées des Cendrais"
+  },
+  "labneh": {
+   "hold": "caravane",
+   "rarete": "commun",
+   "raison": "Perles conservées dans l'huile"
+  },
+  "jameed": {
+   "hold": "caravane",
+   "rarete": "commun",
+   "raison": "Pierre de caillé qui traverse les déserts"
+  },
+  "rushan": {
+   "hold": "caravane",
+   "rarete": "rare",
+   "raison": "Éventail de lait d'Akavir, dit-on"
+  },
+  "chhurpi": {
+   "hold": "winterhold",
+   "rarete": "commun",
+   "raison": "Cubes si durs qu'on les suce des heures"
+  },
+  "aarul": {
+   "hold": "winterhold",
+   "rarete": "commun",
+   "raison": "Caillé séché des pisteurs"
+  },
+  "sakura": {
+   "hold": "whiterun",
+   "rarete": "rare",
+   "raison": "Fleur du Vermidor, à Blancherive"
+  },
+  "oaxaca": {
+   "hold": "caravane",
+   "rarete": "commun",
+   "raison": "Pelote de ruban pour jeune Khajiit"
+  },
+  "cotija": {
+   "hold": "caravane",
+   "rarete": "peu_commun",
+   "raison": "Croûte de piment, en souvenir d'Elsweyr"
+  },
+  "coalho": {
+   "hold": "caravane",
+   "rarete": "commun",
+   "raison": "Brochette grillée au feu de camp"
+  },
+  "wagasi": {
+   "hold": "caravane",
+   "rarete": "peu_commun",
+   "raison": "Teint au sorgho rouge"
+  }
+ }
+}
