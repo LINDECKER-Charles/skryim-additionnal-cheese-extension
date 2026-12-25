@@ -76,8 +76,15 @@ class PackageTest(unittest.TestCase):
         self.write(data / "textures/additionalcheese/cheese.dds")
         self.write(data / "scripts/cheese.pex")
         self.write("papyrus/source/cheese.psc")
+        self.localized(package.PLUGIN)
         for patch in fomod.PATCHES:
             self.write(data / patch.plugin)
+            self.localized(patch.plugin)
+
+    def localized(self, plugin):
+        for language in range(package.STRING_FILES // 3):
+            for kind in ("STRINGS", "DLSTRINGS", "ILSTRINGS"):
+                self.write(package.DATA / "Strings" / f"{pathlib.PurePath(plugin).stem}_{language}.{kind}")
 
     def write(self, path, content=b"x"):
         target = self.root / path
@@ -99,6 +106,16 @@ class PackageTest(unittest.TestCase):
         for entry in entries:
             if not entry.startswith("fomod/"):
                 self.assertTrue(entry in files or entry.startswith(folders), entry)
+
+    def test_strings_follow_their_plugin(self):
+        self.write(package.BANNER)
+        summary = package.package(self.root, VERSION)
+        with zipfile.ZipFile(self.root / "dist" / summary["archive"]) as archive:
+            names = [pathlib.PurePosixPath(name) for name in archive.namelist() if name.endswith("STRINGS")]
+        owners = {"Strings": package.PLUGIN} | {f"{patch.folder}/Strings": patch.plugin for patch in fomod.PATCHES}
+        self.assertEqual(package.STRING_FILES * len(owners), len(names))
+        for name in names:
+            self.assertEqual(pathlib.PurePath(owners[str(name.parent)]).stem, name.stem.rsplit("_", 1)[0])
 
     def test_missing_banner_fails_before_writing_the_archive(self):
         with self.assertRaises(SystemExit) as failure:

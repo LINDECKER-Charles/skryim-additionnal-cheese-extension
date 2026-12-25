@@ -14,7 +14,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = pathlib.PurePath("dist", "Data")
 PLUGIN = "AdditionalCheese.esp"
 BANNER = pathlib.PurePath("docs", "images", "banniere.jpg")
-FOLDERS = ("meshes", "textures", "scripts", "interface")
+FOLDERS = ("meshes", "textures", "scripts", "interface", "strings")
+STRING_FILES = 30      # dix langues, trois fichiers chacune (StringTables.cs)
 STORED = {".dds"}      # BC7 : la compression coûte des minutes pour quelques pour cent
 MODEL, TEXTURE = (re.compile(rb"%s[\\/][ -~]+?\.%s" % (prefix, suffix), re.I) for prefix, suffix in ((b"additionalcheese", b"nif"), (b"textures", b"dds")))
 
@@ -33,6 +34,15 @@ def missing_scripts(root):
     return [f"scripts/{name}.pex" for name in sorted(sources - {p.stem.lower() for p in (root / DATA).glob("[sS]cripts/*.pex")})]
 
 
+def strings(data, plugin):
+    """Fichiers de langue d'un plugin : sans eux, le jeu affiche une erreur à la place de chaque nom."""
+    return sorted((data / "Strings").glob(f"{pathlib.PurePath(plugin).stem}_*.*STRINGS", case_sensitive=False))
+
+
+def missing_strings(data, plugins):
+    return [f"Strings/{plugin} : {found} fichiers sur {STRING_FILES}" for plugin in plugins if (found := len(strings(data, plugin))) != STRING_FILES]
+
+
 def missing_banner(root):
     return [] if (root / BANNER).is_file() else [BANNER.as_posix()]
 
@@ -42,17 +52,19 @@ def package(root, version):
     data = root / DATA
     if not (data / PLUGIN).exists():
         sys.exit(f"dist/Data/{PLUGIN} absent : lancer le générateur.")
-    if faults := missing_assets(data) + missing_scripts(root) + missing_banner(root):
-        sys.exit("Fichiers manquants :\n" + "\n".join(faults))
-    files = [data / PLUGIN] + sorted(p for folder in data.iterdir() if folder.name.lower() in FOLDERS for p in folder.rglob("*") if p.is_file())
     patches = [p for p in fomod.PATCHES if (data / p.plugin).exists()]
+    if faults := missing_assets(data) + missing_scripts(root) + missing_strings(data, [PLUGIN, *(p.plugin for p in patches)]) + missing_banner(root):
+        sys.exit("Fichiers manquants :\n" + "\n".join(faults))
+    optional = {file for patch in fomod.PATCHES for file in strings(data, patch.plugin)}
+    files = [data / PLUGIN] + sorted(p for folder in data.iterdir() if folder.name.lower() in FOLDERS for p in folder.rglob("*") if p.is_file() and p not in optional)
     common = [(name, (data / name).is_dir()) for name in dict.fromkeys(f.relative_to(data).parts[0] for f in files)]
     target = root / "dist" / f"AdditionalCheese-{version}.zip"
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
         for file in files:
             archive.write(file, file.relative_to(data), zipfile.ZIP_STORED if file.suffix.lower() in STORED else None)
         for patch in patches:
-            archive.write(data / patch.plugin, f"patches/{patch.plugin}")
+            for file in (data / patch.plugin, *strings(data, patch.plugin)):
+                archive.write(file, f"{patch.folder}/{file.relative_to(data).as_posix()}")
         archive.write(root / BANNER, fomod.IMAGE)
         archive.writestr("fomod/info.xml", fomod.info(version))
         archive.writestr("fomod/ModuleConfig.xml", fomod.module_config(common, patches, version))

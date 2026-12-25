@@ -18,6 +18,11 @@ class Patch:
     label: str
     text: str
 
+    @property
+    def folder(self):
+        """Dossier du patch dans l'archive : le plugin et ses fichiers de langue."""
+        return f"patches/{self.plugin.removesuffix('.esp')}"
+
 
 PATCHES = (
     Patch("AdditionalCheese - USSEP.esp", "unofficial skyrim special edition patch.esp", "Unofficial Skyrim Special Edition Patch",
@@ -88,7 +93,7 @@ def thanks_option(parent, version):
 
 def patch_option(parent, patch):
     plugin = option(parent, patch.label, patch.text)
-    node(node(plugin, "files"), "file", source=f"patches/{patch.plugin}", destination=patch.plugin)
+    node(node(plugin, "files"), "folder", source=patch.folder, destination="")
     choice = node(node(plugin, "typeDescriptor"), "dependencyType")
     node(choice, "defaultType", name=CHOICE_WITHOUT_TARGET)
     patterns = node(choice, "patterns")
