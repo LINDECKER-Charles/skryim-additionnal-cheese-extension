@@ -1,0 +1,4 @@
+# Photos de tiers, fichiers intermédiaires et sorties générées : jamais versionnés
+work/
+dist/
+__pycache__/
