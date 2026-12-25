@@ -9,8 +9,8 @@ namespace AdditionalCheese.Generator.Modules.Merchants;
 internal sealed record MerchantIndexes(FormList ByHold, FormList ByType, IReadOnlyDictionary<string, FormList> ByPlace, FormList Foreign);
 
 /// <summary>
-/// Une même liste mêle factions et coffres : la faction identifie le marchand ouvert, le coffre sert au repli sans SKSE. Un marchand
-/// d'un autre mod y est représenté par un jeton nommé d'après son plugin, dont la valeur est le FormID local de sa faction.
+/// Un marchand est classé par sa faction, seule chose que le script connaît de lui à l'ouverture du troc. Celle d'un autre mod est
+/// représentée par un jeton nommé d'après son plugin, dont la valeur est son FormID local.
 /// </summary>
 internal sealed class MerchantLists(PluginContext context, MerchantCatalog catalog)
 {
@@ -27,9 +27,9 @@ internal sealed class MerchantLists(PluginContext context, MerchantCatalog catal
             _records.FormList("ACE_MerchantsForeign", tokens.Values));
 
         FormList Group(string editorId, Func<Merchant, bool> belongs) =>
-            _records.FormList(editorId, catalog.Merchants.Where(belongs).SelectMany(Forms).Distinct());
+            _records.FormList(editorId, catalog.Merchants.Where(belongs).Select(Form).Distinct());
 
-        IEnumerable<FormKey> Forms(Merchant merchant) => merchant.IsForeign ? [tokens[merchant.Faction]] : [merchant.Faction, .. merchant.Chests];
+        FormKey Form(Merchant merchant) => merchant.IsForeign ? tokens[merchant.Faction] : merchant.Faction;
     }
 
     private FormKey Token(Merchant merchant)
