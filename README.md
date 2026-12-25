@@ -1,0 +1,43 @@
+# Additional Cheese
+
+Cent vrais fromages pour Skyrim Special Edition, du crottin à la meule de beaufort, chacun avec son modèle 3D, son terroir et ses effets.
+
+## En jeu
+
+- **100 fromages, 269 objets** : entiers, entamés ou en parts.
+- **40 effets**, et aucun fromage n'a la même combinaison qu'un autre. Certains ont une contrepartie.
+- **75 marchands** en vendent : auberges, étals, bazars, apothicaires et caravanes khajiites. Chacun met en avant les fromages de sa région.
+- **1 000 fromages posés** dans les maisons, auberges, boutiques, palais et marchés, surtout dans leur région d'origine.
+- **Un menu de réglages** : quantité en vente, part de fromages venus d'ailleurs, part de fromages rares, types de marchands. En « Cave
+  d'affineur », une courte tournée des marchands suffit pour réunir la collection.
+
+## Installation
+
+1. Installer l'archive avec Mod Organizer 2 ou Vortex.
+2. Laisser les cases de compatibilité proposées : elles se cochent seules quand le mod visé est actif.
+
+| Mod | Rôle |
+|---|---|
+| [SKSE64](https://skse.silverlock.org/) | nécessaire pour que les marchands se garnissent au bon moment |
+| [SkyUI](https://www.nexusmods.com/skyrimspecialedition/mods/12604) | nécessaire pour le menu de réglages |
+| USSEP | compatible, patch dans l'installateur |
+| JK's Skyrim | compatible, patch dans l'installateur : 140 fromages de plus sur ses étals |
+
+Le plugin est léger (ESL) et ne modifie aucun coffre ni aucune liste d'objets du jeu.
+
+**À savoir** : un marchand renouvelle ses fromages avec son stock. Ceux de ce mod que vous lui avez vendus partent avec l'ancien stock.
+
+## Construire le mod
+
+Il faut le jeu, le SDK .NET, Python et Blender avec PyNifly. Le plugin, les scripts et l'archive se régénèrent depuis `catalog/` :
+
+```
+dotnet run --project src/AdditionalCheese.Generator
+python tools/papyrus/compile.py
+dotnet test --solution AdditionalCheese.slnx
+python tools/package.py 1.0.0
+```
+
+Les données, les règles de compatibilité et les patchs sont décrits dans [docs/architecture.md](docs/architecture.md).
+
+Aucun fichier du jeu ni d'un autre mod n'est présent dans ce dépôt.

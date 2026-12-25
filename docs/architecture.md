@@ -16,9 +16,25 @@ dotnet run --project src/AdditionalCheese.Generator            # écrit dist/Dat
 dotnet test --solution AdditionalCheese.slnx
 ```
 
+## Plugins produits
+
+| Cible | Plugin | Contenu | Registre |
+|---|---|---|---|
+| `main` (défaut) | `AdditionalCheese.esp` | consommables, effets, marchands, fromages posés | `catalog/formids.json` |
+| `jk` | `AdditionalCheese - JKs Skyrim.esp` | fromages sur les étals et tables ajoutés par JK's Skyrim (`catalog/placements-jk.json`) | `catalog/formids-jk.json` |
+| `ussep` | `AdditionalCheese - USSEP.esp` | corrections d'USSEP sur les cellules que le plugin principal recopie | aucun FormID propre |
+
+Les patchs reprennent les FormID des consommables : générer `main` d'abord. Le plugin tiers se passe en option, il n'est jamais versionné.
+
+```
+dotnet run --project src/AdditionalCheese.Generator -- --target jk    --third-party "<JKs Skyrim.esp>"
+dotnet run --project src/AdditionalCheese.Generator -- --target ussep --third-party "<unofficial skyrim special edition patch.esp>"
+```
+
 ## Règles
 
-- **Masters** : Skyrim, Update, Dawnguard, HearthFires et Dragonborn, rien d'autre. Le générateur échoue sinon.
+- **Masters** du plugin principal : Skyrim, Update, Dawnguard, HearthFires et Dragonborn, rien d'autre. Un patch y ajoute le plugin
+  principal et sa cible. Le générateur échoue sinon.
 - **Aucun override de coffre marchand (CONT) ni de liste vanilla (LVLI).** Ces enregistrements sont réécrits par la plupart des mods
   de cuisine et de commerce : un override effacerait leur travail. Le réassort passe par un script, sur les coffres placés.
 - **Seuls overrides admis** : les CELL et WRLD parents d'un fromage posé, copiés à l'identique du dernier master officiel.
@@ -34,3 +50,35 @@ dotnet test --solution AdditionalCheese.slnx
 `catalog/terroir.json` donne à chaque fromage sa châtellerie, sa rareté et la raison du choix ; à chaque châtellerie son climat et ses
 voisines. Effets, marchands et placements lisent cette table, donc un fromage de neige se trouve, se vend et agit comme tel.
 `caravane` regroupe les fromages de pays chauds : jamais produits en Bordeciel, vendus par les Khajiits et les ports.
+
+## Marchands
+
+`catalog/marchands.json` donne à chaque marchand son type, son terroir, sa faction et ses coffres. Le module en tire les listes régionales ;
+les scripts de `papyrus/source` garnissent les coffres.
+
+- Le moteur vide un coffre marchand à l'ouverture du troc. `ACE_MerchantController` le garnit donc à ce moment, puis fait redessiner la
+  liste ; si elle ne bouge pas, il ferme et rouvre le troc une seule fois.
+- Un jeton non jouable, posé avec les fromages, disparaît avec eux : son absence demande un réassort, sa présence l'interdit.
+- Les marchands de JK's Skyrim sont résolus en jeu par `Game.GetFormFromFile`, sans master ni patch.
+- Le menu SkyUI (`ACE_ConfigMenu`) est à part : sans SkyUI, les réglages par défaut s'appliquent.
+
+`python tools/papyrus/compile.py` écrit `ACE_Assortment.psc` depuis le catalogue, compile, puis range scripts et traductions dans
+`dist/Data`. À relancer après toute modification de `marchands.json`.
+
+## Placement
+
+`catalog/placements.json` et `placements-jk.json` sont calculés par `src/AdditionalCheese.Placement`, puis versionnés.
+
+1. `prepare` lit une configuration de jeu (vanilla, avec USSEP, avec USSEP et JK's Skyrim, ou un profil MO2 en lecture seule), cellule par
+   cellule, et range la géométrie utile dans un dossier de travail. Elle rend le code 2 tant qu'il en reste.
+2. `solve` choisit les poses. Un fromage n'est gardé que s'il repose à plat, sans rien traverser, dans toutes les configurations. Même
+   graine, même résultat.
+
+Le dossier de travail contient de la géométrie du jeu : il reste hors de git. Une pose reprend le propriétaire de l'objet voisin, pour que
+voler un fromage soit un vol là où voler l'assiette d'à côté en est un. Les cellules dont USSEP change les règles (propriétaire, serrure,
+zone de rencontre) sont évitées.
+
+## Installateur
+
+`python tools/package.py <version>` contrôle `dist/Data`, puis produit l'archive et son installateur FOMOD (`tools/fomod.py`). Les patchs
+présents dans `dist/Data` y deviennent des cases, cochées d'office quand le mod visé est actif.
