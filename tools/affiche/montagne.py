@@ -28,13 +28,13 @@ def candles(stage):
         maker.add(x * U, y * U, 0, radius * U, height * U)
 
 
-def build(layout, stage):
+def build(platforms, stage):
     bpy.context.scene.world = matieres.night_sky(SKY)
     core = matieres.stone("coeur", (0.012, 0.01, 0.009), (0.03, 0.025, 0.02))
     below = -0.5
-    for z, radius in layout["platforms"][1:]:      # l'intérieur du tas : invisible, il bouche le jour entre les meules
+    for z, radius, y in platforms[1:]:      # l'intérieur du tas : invisible, il bouche le jour entre les meules
         half = max(0.1, radius * U - 1.7)
-        decor.lathe("coeur", [(half, below), (half, z * U - 0.06), (0, z * U - 0.06)], core)
+        decor.lathe("coeur", [(half, below), (half, z * U - 0.06), (0, z * U - 0.06)], core).location.y = y * U
         below = z * U - 0.5
     decor.snow_ledge(matieres.snow())
     landscape()
@@ -47,6 +47,9 @@ def build(layout, stage):
     decor.light("AREA", "lune", (24, 22, 26), 17000, (0.42, 0.62, 1.0), (0, 0, 8), size=6)
     decor.light("AREA", "contre", (-26, 20, 16), 6500, (0.5, 0.6, 1.0), (0, 0, 8), size=6)
     decor.light("AREA", "appoint", (26, -44, 12), 2800, (1.0, 0.86, 0.74), (0, 0, 6), size=14)
+    if "portrait" in stage:
+        x, y, z = (v * U for v in stage["portrait"])
+        decor.light("AREA", "portrait", (x - 6, y - 14, z + 8), 1500, (1.0, 0.8, 0.6), (x, y, z), size=3)
     decor.snowfall(450, (-18, -38, 0), (18, 30, 30))
     view = bpy.context.scene.view_settings
     view.view_transform, view.look = "AgX", "AgX - Medium High Contrast"

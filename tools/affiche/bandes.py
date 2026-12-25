@@ -14,8 +14,8 @@ def signature(name, samples):
     here = commun.LAYOUTS.parent
     parts = [here / f for f in ("scene.py", "montagne.py", "decor.py", "matieres.py")] + [commun.LAYOUTS / f"{name}.json"]
     plan = commun.composition(name)
-    text = repr((plan["frame"], plan["stage"], samples)).encode() + b"".join(p.read_bytes() for p in parts)
-    return hashlib.sha256(text + str(commun.LIBRARY.stat().st_mtime_ns).encode()).hexdigest()[:12]
+    text = repr((plan["frame"], plan["stage"], plan.get("character"), samples)).encode() + b"".join(p.read_bytes() for p in parts)
+    return hashlib.sha256(text + str((commun.LIBRARY.stat().st_mtime_ns, commun.CHARACTER.stat().st_mtime_ns)).encode()).hexdigest()[:12]
 
 
 def spans(height, count):

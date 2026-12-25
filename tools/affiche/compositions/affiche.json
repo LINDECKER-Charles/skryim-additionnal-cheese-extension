@@ -1,17 +1,25 @@
 {
- "frame": {"size": [2400, 3600], "eye": [0, -490, 116], "target": [0, 0, 102], "lens": 51, "focus": 395, "fstop": 0.5, "min_pixels": 4800},
- "stage": {"deck": 132, "frost": [135, 230], "candles": [[-72, -146, 3, 15], [-64, -153, 2.4, 8], [-80, -138, 2.6, 21], [73, -146, 3, 17], [65, -153, 2.4, 9], [81, -138, 2.6, 11], [12, -156, 2.4, 7]]},
- "title": {"x": 0.5, "y": 0.125, "width": 0.86},
- "platforms": [[0, 400], [8, 97], [36, 75], [60, 59], [84, 43], [108, 29], [132, 15]],
+ "frame": {"size": [2400, 3600], "eye": [0, -490, 118], "target": [0, 0, 104], "lens": 49, "focus": 400, "fstop": 0.5, "min_pixels": 4800},
+ "stage": {"deck": 132, "frost": [140, 235], "candles": [[-79, -150, 3, 15], [-72, -158, 2.4, 8], [-85, -141, 2.6, 21], [80, -154, 3, 17], [73, -161, 2.4, 9], [87, -145, 2.6, 11]], "portrait": [0, -104, 112]},
+ "title": {"x": 0.5, "y": 0.105, "width": 0.84},
+ "character": {"at": [0, -86, 46.4], "scale": 1.0},
+ "throne": {"at": [0, -84], "from": 8, "to": 44, "stack": "salers beaufort"},
+ "platforms": [[0, 400], [8, 106, 4], [36, 94, 22], [60, 84, 40], [84, 73, 56], [108, 60, 70], [132, 45, 82], [156, 28, 92]],
  "tiers": [
-  {"z": 0, "inner": 121, "spread": 40, "stacks": ["coalho", "aarul", "shanklish", "/sakura", "korbacik", "orgu_cut", "parenica", "chhurpi", "jameed_cut"]},
-  {"z": 0, "inner": 100, "spread": 50, "stacks": ["/majorero", "harzer", "/couronne_lochoise", "torta_casar_cut", "/olivet_foin", "brique_forez_cut caboc_cut", "wagasi_cut", "/neufchatel@0", "serra_estrela_cut", "/murol", "metsovone_cut"]},
-  {"z": 8, "inner": 75, "spread": 74, "stacks": ["salers_cut crottin_cut", "gouda_cut livarot_cut burrata", "graukase_cut pont_leveque_cut", "branza_brad_cut trappe_echourgnac_cut belper_knolle", "beaufort_cut vasterbotten_cut reblochon_cut", "caciocavallo", "jani_cheese saint_nectaire_cut montebore", "tulum", "ragusano oaxaca", "kashkaval_cut tomme_savoie mizithra"]},
-  {"z": 36, "inner": 59, "spread": 74, "stacks": ["lancashire_cut saint_marcellin", "ossau_iraty_cut clochette", "formaggio_fossa_cut mothais", "pecorino_romano_cut mont_dor_cut", "caerphilly_cut taleggio_cut brunost", "raclette rocamadour_cut", "tilsiter van_otlu_cut", "asiago_cut tomme_marc_cut langres"]},
-  {"z": 60, "inner": 43, "spread": 74, "stacks": ["leyden_cut hereford_hop_cut labneh", "idiazabal_cut san_simon", "/mahon", "double_gloucester fiore_sardo_cut milbenkase", "fourme_ambert_cut", "pesto_gouda_cut maroilles_cut herve_cut"]},
-  {"z": 84, "inner": 29, "spread": 74, "stacks": ["passendale_cut weisslacker_cut", "cabrales_cut afuegal_pitu", "cotija_cut tetilla", "valdeon_cut brin_amour", "gamalost selles_sur_cher schabziger"]},
-  {"z": 108, "inner": 15, "spread": 74, "stacks": ["castelmagno_cut figue", "danablu_cut tete_de_moine", "canestrato_cut gaperon", "garrotxa_cut"]},
-  {"z": 132, "inner": 0, "spread": 0, "stacks": ["shropshire_blue_cut chaource_cut boulette_avesnes"]}
+  {"z": 0, "inner": 112, "arc": [-40, 40], "stacks": ["/majorero", "harzer", "/couronne_lochoise", "/olivet_foin", "/mahon@0", "selles_sur_cher", "serra_estrela_cut", "/murol", "metsovone_cut"]},
+  {"z": 8, "inner": 84, "arc": [-86, -30], "stacks": ["salers_cut labneh", "gouda_cut livarot_cut burrata", "+tomme_savoie branza_brad_cut trappe_echourgnac_cut belper_knolle", "vasterbotten_cut reblochon_cut mont_dor_cut"]},
+  {"z": 8, "inner": 84, "arc": [32, 84], "stacks": ["beaufort_cut jani_cheese saint_nectaire_cut montebore", "kashkaval_cut tomme_savoie mizithra", "ragusano raclette oaxaca"]},
+  {"z": 36, "inner": 72, "arc": [-86, -36], "stacks": ["lancashire_cut saint_marcellin", "ossau_iraty_cut clochette", "formaggio_fossa_cut pont_leveque_cut rocamadour_cut"]},
+  {"z": 36, "inner": 72, "arc": [36, 86], "stacks": ["caerphilly_cut taleggio_cut brunost", "tilsiter van_otlu_cut crottin_cut", "asiago_cut tomme_marc_cut langres"]},
+  {"z": 60, "inner": 66, "arc": [-76, -48], "stacks": ["leyden_cut hereford_hop_cut cabrales_cut milbenkase", "+kashkaval idiazabal_cut"]},
+  {"z": 60, "inner": 66, "arc": [44, 74], "stacks": ["double_gloucester fiore_sardo_cut", "pesto_gouda_cut maroilles_cut herve_cut"]},
+  {"z": 84, "inner": 56, "arc": [-70, -38], "stacks": ["passendale_cut weisslacker_cut garrotxa_cut", "+tomme_savoie afuegal_pitu"]},
+  {"z": 84, "inner": 56, "arc": [42, 76], "stacks": ["+raclette wagasi_cut", "gamalost"]},
+  {"z": 108, "inner": 42, "arc": [-72, -34], "stacks": ["pecorino_romano_cut", "castelmagno_cut figue"]},
+  {"z": 108, "inner": 42, "arc": [34, 72], "stacks": ["cotija_cut tetilla", "valdeon_cut brin_amour schabziger"]},
+  {"z": 132, "inner": 26, "arc": [-78, -36], "stacks": ["fourme_ambert_cut san_simon", "danablu_cut tete_de_moine"]},
+  {"z": 132, "inner": 26, "arc": [54, 54], "stacks": ["canestrato_cut gaperon"]},
+  {"z": 156, "inner": 0, "arc": [0, 0], "stacks": ["shropshire_blue_cut chaource_cut boulette_avesnes"]}
  ],
  "walls": [
   ["beaufort", "beaufort", "asiago"],
@@ -19,7 +27,8 @@
   ["vasterbotten kashkaval", "castelmagno tomme_savoie", "beaufort asiago tomme_savoie", "canestrato passendale", "pecorino_romano"],
   ["castelmagno tomme_savoie", "vasterbotten kashkaval", "shropshire_blue", "canestrato passendale"],
   ["gamalost double_gloucester", "castelmagno tomme_savoie", "idiazabal cabrales"],
+  ["vasterbotten kashkaval", "castelmagno tomme_savoie"],
   ["vasterbotten kashkaval"]
  ],
- "free": [["rushan", -66, -126], ["varskes_suris", 66, -124], ["chechil", 40, -142], ["/oscypek@85", -22, -152]]
+ "free": [["caciocavallo", -19, 86, 156], ["graukase_cut tulum", 20, 86, 156], ["rushan", -62, -146], ["shanklish", -41, -147], ["torta_casar_cut", -19, -146], ["jameed_cut", -1, -146], ["/sakura", 16, -148], ["orgu_cut", 34, -150], ["parenica", 52, -146], ["varskes_suris", 73, -142], ["aarul", -56, -167], ["mothais", -36, -168], ["/oscypek@85", -13, -168], ["korbacik", 14, -168], ["chhurpi", 36, -168], ["chechil", 58, -164], ["coalho", -72, -128], ["brique_forez_cut caboc_cut", 27, -131], ["neufchatel@0", 3, -130]]
 }

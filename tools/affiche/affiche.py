@@ -1,10 +1,10 @@
 """Chaîne de l'affiche, étape par étape ou d'un bloc.
 
-python tools/affiche/affiche.py modeles
+python tools/affiche/affiche.py modeles|fromager
 python tools/affiche/affiche.py disposition|physique|visibilite|rendu|titre|tout [affiche|banniere]
 python tools/affiche/affiche.py essai affiche --largeur 800 --echantillons 48
 
-« modeles » relit les NIF de dist/Data et ne se relance que s'ils changent ; « tout » enchaîne disposition, physique, visibilite, rendu et titre.
+« modeles » relit les NIF de dist/Data, « fromager » sculpte le personnage : à relancer seulement quand ils changent ; « tout » enchaîne disposition, physique, visibilite, rendu et titre.
 Le rendu final se fait par bandes et reprend où il s'était arrêté.
 """
 import argparse
@@ -42,7 +42,7 @@ class Blender:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("etape", choices=["modeles", "disposition", "physique", "visibilite", "essai", "rendu", "titre", "tout"])
+    parser.add_argument("etape", choices=["modeles", "fromager", "disposition", "physique", "visibilite", "essai", "rendu", "titre", "tout"])
     parser.add_argument("nom", nargs="?", default="affiche", choices=["affiche", "banniere"])
     parser.add_argument("--echantillons", type=int, default=384)
     parser.add_argument("--largeur", type=int, default=800, help="largeur d'un essai")
@@ -54,6 +54,7 @@ def main():
     blender, rendered = Blender(args.lanceur, args.fils), commun.WORK / f"{args.nom}.png"
     steps = {
         "modeles": lambda: blender.run("modeles.py"),
+        "fromager": lambda: blender.run("fromager.py"),
         "disposition": lambda: blender.run("tas.py", args.nom),
         "physique": lambda: blender.run("physique.py", args.nom),
         "visibilite": lambda: blender.run("visibilite.py", args.nom),

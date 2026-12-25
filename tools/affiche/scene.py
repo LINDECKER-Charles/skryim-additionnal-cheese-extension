@@ -12,6 +12,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import commun  # noqa: E402
 import controle  # noqa: E402
+import fromager  # noqa: E402
 import montagne  # noqa: E402
 
 U = commun.UNIT
@@ -28,7 +29,7 @@ def smoothed(model):
 
 
 def load_pile(name):
-    """Ouvre la bibliothèque et n'y laisse que le tas ; rend la disposition et les objets posés, qui se partagent un maillage par modèle."""
+    """Ouvre la bibliothèque et n'y laisse que le tas ; rend les objets posés, qui se partagent un maillage par modèle."""
     bpy.ops.wm.open_mainfile(filepath=str(commun.LIBRARY))
     scene, layout = bpy.context.scene, commun.read_json(commun.LAYOUTS / f"{name}.json")
     if scene.rigidbody_world:
@@ -41,7 +42,7 @@ def load_pile(name):
         obj.matrix_world = Matrix((m[:4], m[4:8], m[8:], (0, 0, 0, 1)))
         scene.collection.objects.link(obj)
         placed.append(obj)
-    return layout, placed
+    return placed
 
 
 def use_gpu(scene):
@@ -99,8 +100,10 @@ def main():
     parser.add_argument("--region", type=float, nargs=4)
     args = parser.parse_args(commun.script_args())
     plan = commun.composition(args.name)
-    layout, _ = load_pile(args.name)
-    montagne.build(layout, plan["stage"])
+    load_pile(args.name)
+    for part in fromager.load(plan, envelopes=False):
+        bpy.context.scene.collection.objects.link(part)
+    montagne.build(plan["platforms"], plan["stage"])
     frame(plan["frame"], args.largeur or plan["frame"]["size"][0])
     quality(args.echantillons)
     render = bpy.context.scene.render

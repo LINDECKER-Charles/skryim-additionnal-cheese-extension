@@ -107,12 +107,12 @@ def stone(name="pierre", dark=(0.035, 0.036, 0.042), light=(0.16, 0.155, 0.15), 
 def snow():
     t = Tree("neige")
     fine, soft = noise(t, 9, 8, 0.7), noise(t, 0.35, 4)
-    t.shade(Base_Color=(0.8, 0.86, 0.95, 1), Roughness=0.62, Subsurface_Weight=0.35, Subsurface_Radius=(0.5, 0.7, 1.0), Subsurface_Scale=0.12,
+    t.shade(Base_Color=(0.34, 0.38, 0.46, 1), Roughness=0.62, Subsurface_Weight=0.35, Subsurface_Radius=(0.5, 0.7, 1.0), Subsurface_Scale=0.12,
             Normal=bump(t, math_node(t, "ADD", math_node(t, "MULTIPLY", fine, 0.25), soft), 0.5, 0.15))
     return t.material
 
 
-def wood(name="bois", dark=(0.018, 0.009, 0.005), light=(0.13, 0.062, 0.028), axis=0, scale=1.0, frost=None):
+def wood(name="bois", dark=(0.018, 0.009, 0.005), light=(0.13, 0.062, 0.028), axis=0, scale=1.0, frost=None, relief=0.6):
     """Vieux bois : fil étiré le long d'un axe, veines et usure ; frost = (rayon intérieur, rayon extérieur) d'une neige qui gagne le bord."""
     t = Tree(name)
     stretch = [6.0 * scale] * 3
@@ -129,7 +129,7 @@ def wood(name="bois", dark=(0.018, 0.009, 0.005), light=(0.13, 0.062, 0.028), ax
         edge = t.node("ShaderNodeMapRange", {"Value": away, "From Min": frost[0], "From Max": frost[1], "To Min": -0.35, "To Max": 0.6}).outputs[0]
         cover = math_node(t, "ADD", edge, math_node(t, "ADD", math_node(t, "MULTIPLY", noise(t, 0.5, 6, 0.6, place), 0.9), math_node(t, "MULTIPLY", fibre, -0.35)))
         color = mix(t, ramp(t, cover, (0.42, (0, 0, 0)), (0.56, (1, 1, 1))), color, (0.78, 0.84, 0.94))
-    t.shade(Base_Color=color, Roughness=ramp(t, fibre, (0.3, (0.38,) * 3), (0.8, (0.7,) * 3)), Normal=bump(t, tone, 0.6, 0.06))
+    t.shade(Base_Color=color, Roughness=ramp(t, fibre, (0.3, (0.38,) * 3), (0.8, (0.7,) * 3)), Normal=bump(t, tone, relief, 0.06))
     return t.material
 
 

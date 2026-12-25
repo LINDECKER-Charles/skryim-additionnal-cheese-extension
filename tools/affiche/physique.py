@@ -67,9 +67,9 @@ class Contacts:
 
     def ground(self, points):
         """Vide sous l'objet jusqu'au gradin qui le porte."""
-        radius, gap = np.hypot(points[:, 0], points[:, 1]), 99.0
-        for z, reach in self.platforms:
-            above = points[(radius <= reach * U) & (points[:, 2] > z * U - 0.1), 2] - z * U
+        gap = 99.0
+        for z, radius, y in self.platforms:
+            above = points[(np.hypot(points[:, 0], points[:, 1] - y * U) <= radius * U) & (points[:, 2] > z * U - 0.1), 2] - z * U
             if len(above):
                 gap = min(gap, max(0.0, float(above.min())))
         return gap
@@ -78,7 +78,7 @@ class Contacts:
 def main():
     name = commun.script_args()[0]
     pile = controle.Pile(name)
-    contacts, rows = Contacts(pile, pile.layout["platforms"]), []
+    contacts, rows = Contacts(pile, commun.composition(name)["platforms"]), []
     for i in pile.main:
         depth, partner, gap = contacts.measure(i)
         faults = [label for label, bad in (("interpénétré", depth > MAX_DEPTH), ("flotte", gap > MAX_GAP)) if bad]

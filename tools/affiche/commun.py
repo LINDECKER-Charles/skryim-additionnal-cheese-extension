@@ -2,13 +2,21 @@
 import json
 import pathlib
 import sys
+import typing
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 CATALOG, MESHES, BUILD = ROOT / "catalog", ROOT / "dist" / "Data" / "meshes" / "additionalcheese", ROOT / "work" / "build"
 WORK = ROOT / "dist" / "affiche" / "intermediaires"
 LAYOUTS = pathlib.Path(__file__).resolve().parent / "dispositions"
-LIBRARY = WORK / "fromages.blend"
+LIBRARY, CHARACTER = WORK / "fromages.blend", WORK / "barnabe.blend"
 UNIT = 0.1                   # une unité de jeu (1,43 cm) en unités Blender : des fromages de 1 à 4, l'échelle que Bullet préfère
+
+
+class Platform(typing.NamedTuple):
+    """Gradin circulaire, en unités de jeu : cote du dessus, rayon, et recul de son centre vers le fond."""
+    z: float
+    radius: float
+    y: float = 0.0
 
 
 def cheese_ids():
@@ -26,4 +34,6 @@ def read_json(path):
 
 def composition(name):
     """Partition d'une image : cadre, scène, titre, gradins et place de chaque fromage."""
-    return read_json(pathlib.Path(__file__).resolve().parent / "compositions" / f"{name}.json")
+    plan = read_json(pathlib.Path(__file__).resolve().parent / "compositions" / f"{name}.json")
+    plan["platforms"] = [Platform(*p) for p in plan["platforms"]]
+    return plan
