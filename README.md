@@ -14,7 +14,7 @@ Cent vrais fromages pour Skyrim Special Edition, du crottin à la meule de beauf
 ## Installation
 
 1. Installer l'archive avec Mod Organizer 2 ou Vortex.
-2. Laisser les cases de compatibilité proposées : elles se cochent seules quand le mod visé est actif.
+2. Laisser les cases de compatibilité proposées : elles se cochent seules quand le mod visé est actif, et sont grisées quand il manque.
 
 | Mod | Rôle |
 |---|---|
