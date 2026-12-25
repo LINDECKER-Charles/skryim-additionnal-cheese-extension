@@ -1,0 +1,221 @@
+using System.Text.RegularExpressions;
+using AdditionalCheese.Generator.Catalog;
+using AdditionalCheese.Generator.Modules.Placement;
+using AdditionalCheese.Placement.World;
+using Mutagen.Bethesda.Plugins;
+
+namespace AdditionalCheese.Placement.Solving;
+
+/// <summary>
+/// Répartit les fromages en trois temps : les lieux évoqués par leur nom, un minimum d'endroits pour chacun, puis le
+/// remplissage tour par tour, une composition par cellule et par tour, pour s'étendre avant de s'entasser.
+/// </summary>
+internal sealed class Solver
+{
+    private readonly IReadOnlyList<Cheese> _cheeses;
+    private readonly Taste _taste;
+    private readonly Planter _planter;
+    private readonly Random _random;
+    private readonly List<(Site Site, List<Stage> Stages, int Cap)> _sites;
+    private readonly Dictionary<string, HashSet<FormKey>> _places = [];
+    private readonly Dictionary<string, int> _used = [];
+    private readonly Dictionary<Surface, int> _onSurface = [];
+
+    public Solver(CheeseCatalog catalog, Larder larder, IReadOnlyList<Stage> stages, Random random, IReadOnlyList<CheesePlacement> occupied)
+    {
+        _cheeses = catalog.Cheeses;
+        _taste = new Taste(catalog.Holds);
+        _random = random;
+        _planter = new Planter(larder, random, occupied);
+        _sites = [.. stages.GroupBy(s => s.Surface.Site).Select(g => (g.Key, g.ToList(), Math.Min(Taste.CellCap(g.Key.Kind), 1 + g.Sum(s => Taste.SurfaceCap(s.Surface.Kind)) / 2)))];
+    }
+
+    public Planter Planter => _planter;
+
+    public List<string> Warnings { get; } = [];
+
+    public int Places(Cheese cheese) => _places.GetValueOrDefault(cheese.Id)?.Count ?? 0;
+
+    public void PlantLandmarks(IReadOnlyDictionary<string, Regex[]> landmarks)
+    {
+        foreach (var cheese in _cheeses.Where(c => landmarks.ContainsKey(c.Id)))
+        {
+            var planted = landmarks[cheese.Id].SelectMany(p => _sites.Where(s => p.IsMatch(s.Site.Name))).Any(s => Compose(s.Site, s.Stages, Math.Max(1, s.Cap), cheese));
+            if (!planted)
+            {
+                Warnings.Add($"{cheese.Id} : aucun de ses lieux évoqués ne l'accueille");
+            }
+        }
+    }
+
+    /// <summary>Les plus rares d'abord, tant qu'il reste de la place là où on les attend.</summary>
+    public void PlantMinimum(int places)
+    {
+        for (var round = 0; round < places; round++)
+        {
+            foreach (var cheese in _cheeses.Where(c => Places(c) <= round).OrderByDescending(c => c.Rarity).ThenBy(c => c.Id, StringComparer.Ordinal))
+            {
+                var open = _sites.Where(s => _planter.In(s.Site.Cell).Count < s.Cap && !Holds(s.Site, cheese)).ToList();
+                while (Places(cheese) <= round && Draw(open, s => _taste.Appeal(cheese, s.Site) * Taste.Turn(s.Site.Kind)) is { Site: not null } site)
+                {
+                    open.Remove(site);
+                    Compose(site.Site, site.Stages, site.Cap, cheese);
+                }
+            }
+        }
+
+        Warnings.AddRange(_cheeses.Where(c => Places(c) < places).Select(c => $"{c.Id} : {Places(c)} endroits seulement"));
+    }
+
+    public void Fill(int target)
+    {
+        var open = _sites.ToList();
+        while (open.Count > 0 && _planter.All.Count() < target)
+        {
+            foreach (var site in Shuffled(open))
+            {
+                if (_planter.All.Count() >= target)
+                {
+                    return;
+                }
+
+                if (_random.NextDouble() > Taste.Turn(site.Site.Kind))
+                {
+                    continue;
+                }
+
+                var cheese = Draw(_cheeses, c => Holds(site.Site, c) ? 0 : _taste.Appeal(c, site.Site) * Demand(c));
+                if (_planter.In(site.Site.Cell).Count >= site.Cap || cheese is null || !Compose(site.Site, site.Stages, site.Cap, cheese))
+                {
+                    open.Remove(site);
+                }
+            }
+        }
+    }
+
+    private double Demand(Cheese cheese)
+    {
+        var filled = _used.GetValueOrDefault(cheese.Id) / (double)Taste.Goal(cheese.Rarity);
+        return 1 / (0.15 + (filled * filled));
+    }
+
+    private bool Holds(Site site, Cheese cheese) => _places.TryGetValue(cheese.Id, out var cells) && cells.Contains(site.Cell);
+
+    /// <summary>Pose un fromage sur une surface libre du lieu, puis de quoi l'accompagner.</summary>
+    private bool Compose(Site site, IReadOnlyList<Stage> stages, int cap, Cheese cheese)
+    {
+        foreach (var stage in Shuffled(stages).Where(s => Room(s) > 0))
+        {
+            var kind = stage.Surface.Kind;
+            foreach (var variant in Variants(cheese, kind))
+            {
+                if (Plant(stage, cheese, variant, null) is not { } first)
+                {
+                    continue;
+                }
+
+                Accompany(site, stage, first, cap);
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void Accompany(Site site, Stage stage, Planted first, int cap)
+    {
+        bool Full() => Room(stage) == 0 || _planter.In(site.Cell).Count >= cap;
+
+        switch (stage.Surface.Kind)
+        {
+            // Une meule entamée appelle sa part.
+            case SurfaceKind.Table when first.Variant == CheeseVariant.Cut && !Full() && _random.NextDouble() < 0.5:
+                Plant(stage, first.Cheese, CheeseVariant.Piece, first);
+                break;
+            case SurfaceKind.Table when !Full() && _random.NextDouble() < 0.12:
+            case SurfaceKind.Etagere when !Full() && _random.NextDouble() < 0.35:
+                Mate(site, stage, first);
+                break;
+            case SurfaceKind.Etal:
+                for (var last = first; last is not null && !Full() && _random.NextDouble() < 0.8;)
+                {
+                    last = Mate(site, stage, last);
+                }
+
+                break;
+            default:
+                break;
+        }
+    }
+
+    /// <summary>Un voisin du même terroir, ou un second exemplaire du même fromage en réserve.</summary>
+    private Planted? Mate(Site site, Stage stage, Planted partner)
+    {
+        var twin = stage.Surface.Kind == SurfaceKind.Etagere && _random.NextDouble() < 0.4;
+        var cheese = twin
+            ? partner.Cheese
+            : Draw(_cheeses, c => c.Hold.Id != partner.Cheese.Hold.Id || Holds(site, c) ? 0 : _taste.Appeal(c, site) * Demand(c));
+        return cheese is null ? null : Variants(cheese, stage.Surface.Kind).Take(1).Select(v => Plant(stage, cheese, v, partner)).FirstOrDefault();
+    }
+
+    private Planted? Plant(Stage stage, Cheese cheese, CheeseVariant variant, Planted? partner)
+    {
+        if (_planter.TryPlant(stage, cheese, variant, partner) is not { } planted)
+        {
+            return null;
+        }
+
+        _used[cheese.Id] = _used.GetValueOrDefault(cheese.Id) + 1;
+        _onSurface[stage.Surface] = _onSurface.GetValueOrDefault(stage.Surface) + 1;
+        (_places.TryGetValue(cheese.Id, out var cells) ? cells : _places[cheese.Id] = []).Add(planted.Site.Cell);
+        return planted;
+    }
+
+    private int Room(Stage stage) => Taste.SurfaceCap(stage.Surface.Kind) - _onSurface.GetValueOrDefault(stage.Surface);
+
+    /// <summary>Formes possibles, tirées sans remise selon le goût du lieu.</summary>
+    private IEnumerable<CheeseVariant> Variants(Cheese cheese, SurfaceKind surface)
+    {
+        var left = cheese.Variants.Where(v => _planter.Allows(cheese, v, surface)).ToList();
+        while (left.Count > 0)
+        {
+            var weights = left.Select(v => Taste.Weight(v, surface)).ToList();
+            var index = Index(weights);
+            if (index < 0)
+            {
+                yield break;
+            }
+
+            yield return left[index];
+            left.RemoveAt(index);
+        }
+    }
+
+    private T? Draw<T>(IReadOnlyList<T> items, Func<T, double> weight)
+    {
+        var index = Index([.. items.Select(weight)]);
+        return index < 0 ? default : items[index];
+    }
+
+    private int Index(IReadOnlyList<double> weights)
+    {
+        var target = _random.NextDouble() * weights.Sum();
+        for (var i = 0; i < weights.Count; i++)
+        {
+            target -= weights[i];
+            if (target < 0 && weights[i] > 0)
+            {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    private T[] Shuffled<T>(IReadOnlyList<T> items)
+    {
+        T[] copy = [.. items];
+        _random.Shuffle(copy);
+        return copy;
+    }
+}

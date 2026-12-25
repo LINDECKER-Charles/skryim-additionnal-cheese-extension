@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>AdditionalCheese.Placement</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Mutagen.Bethesda.Skyrim" />
+    <EmbeddedResource Include="Data/lieux.json" LogicalName="lieux.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AdditionalCheese.Generator\AdditionalCheese.Generator.csproj" />
+    <InternalsVisibleTo Include="AdditionalCheese.Generator.Tests" />
+  </ItemGroup>
+</Project>
