@@ -39,6 +39,10 @@ dotnet run --project src/AdditionalCheese.Generator -- --target ussep --third-pa
   de cuisine et de commerce : un override effacerait leur travail. Le réassort passe par un script, sur les coffres placés.
 - **Seuls overrides admis** : les CELL et WRLD parents d'un fromage posé, copiés à l'identique du dernier master officiel.
 - **ESM + ESL** : chargé tôt, le plugin laisse les mods d'intérieur gagner sur les cellules partagées, et n'occupe pas d'emplacement.
+- **Langues** : plugins localisés, textes dans `dist/Data/Strings`. Un lieu recopié garde son nom dans chaque langue du jeu ; toute
+  chaîne sans traduction est écrite en anglais, car le jeu affiche une erreur à la place d'une clé absente. Le générateur lit les
+  langues installées sur le poste.
+- **En-tête 1.70** : lisible par toutes les versions SE et AE. Le générateur échoue si un FormID propre sort de 0x800-0xFFF.
 - **FormID** : `PluginContext.Registry.For(clé)`, jamais `AddNew()`. Clé = EditorID, ou `ref/<id du placement>` pour un objet posé.
   Le registre `catalog/formids.json` est la mémoire des FormID publiés. Budget de 2048 : 269 consommables, 60 effets, 170 marchands,
   1500 fromages posés.
@@ -57,7 +61,7 @@ voisines. Effets, marchands et placements lisent cette table, donc un fromage de
 les scripts de `papyrus/source` garnissent les coffres.
 
 - Le moteur vide un coffre marchand à l'ouverture du troc. `ACE_MerchantController` le garnit donc à ce moment, puis fait redessiner la
-  liste ; si elle ne bouge pas, il ferme et rouvre le troc une seule fois.
+  liste ; si elle est illisible ou ne bouge pas, il ferme et rouvre le troc une seule fois. Sans SKSE, il reste inactif.
 - Un jeton non jouable, posé avec les fromages, disparaît avec eux : son absence demande un réassort, sa présence l'interdit.
 - Les marchands de JK's Skyrim sont résolus en jeu par `Game.GetFormFromFile`, sans master ni patch.
 - Le menu SkyUI (`ACE_ConfigMenu`) est à part : sans SkyUI, les réglages par défaut s'appliquent.
@@ -81,4 +85,5 @@ zone de rencontre) sont évitées.
 ## Installateur
 
 `python tools/package.py <version>` contrôle `dist/Data`, puis produit l'archive et son installateur FOMOD (`tools/fomod.py`). Les patchs
-présents dans `dist/Data` y deviennent des cases, cochées d'office quand le mod visé est actif.
+présents dans `dist/Data` y deviennent des cases, chacune avec ses fichiers de langue : cochées d'office quand le mod visé est actif,
+grisées quand il manque.
