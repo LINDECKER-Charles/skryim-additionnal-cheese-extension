@@ -1,4 +1,4 @@
-"""Installateur FOMOD (MO2, Vortex) : fichiers communs, plus une case par patch, cochée d'office si le mod visé est actif."""
+"""Installateur FOMOD (MO2, Vortex) : fichiers communs, page de remerciement, une case par patch, cochée d'office si le mod visé est actif."""
 from dataclasses import dataclass
 from xml.etree import ElementTree as ET
 
@@ -43,27 +43,49 @@ def info(version):
     return serialize(root)
 
 
-def module_config(common, patches, has_image):
+def module_config(common, patches, version):
     """common : entrées racine (nom, est_un_dossier) toujours installées ; patches : ceux que l'archive contient."""
     root = ET.Element("config", {"xmlns:xsi": XSI, "xsi:noNamespaceSchemaLocation": "http://qconsulting.ca/fo3/ModConfig5.0.xsd"})
     node(root, "moduleName", MODULE)
-    if has_image:
-        node(root, "moduleImage", path=IMAGE)
+    node(root, "moduleImage", path=IMAGE)
     required = node(root, "requiredInstallFiles")
     for name, is_folder in common:
         node(required, "folder" if is_folder else "file", source=name, destination=name)
+    steps = ordered(root, "installSteps")
+    thanks_option(step_options(steps, "Thanks", "Thanks", "SelectAll"), version)
     if patches:
-        step = node(node(root, "installSteps", order="Explicit"), "installStep", name="Compatibility")
-        group = node(node(step, "optionalFileGroups", order="Explicit"), "group", name="Tick the mods you use", type="SelectAny")
-        options = node(group, "plugins", order="Explicit")
+        options = step_options(steps, "Compatibility", "Tick the mods you use", "SelectAny")
         for patch in patches:
-            option(options, patch)
+            patch_option(options, patch)
     return serialize(root)
 
 
-def option(parent, patch):
-    plugin = node(parent, "plugin", name=patch.label)
-    node(plugin, "description", patch.text)
+def ordered(parent, tag):
+    return node(parent, tag, order="Explicit")
+
+
+def step_options(steps, step_name, group_name, group_type):
+    """Ajoute une étape à un seul groupe et rend la liste d'options de ce groupe."""
+    step = node(steps, "installStep", name=step_name)
+    group = node(ordered(step, "optionalFileGroups"), "group", name=group_name, type=group_type)
+    return ordered(group, "plugins")
+
+
+def option(parent, label, text):
+    plugin = node(parent, "plugin", name=label)
+    node(plugin, "description", text)
+    return plugin
+
+
+def thanks_option(parent, version):
+    """Case cochée et grisée (Required), qui n'installe rien."""
+    plugin = option(parent, "Thanks", f"Thank you for installing {MODULE} {version}: 100 real cheeses for your Skyrim. Enjoy your meal!")
+    node(plugin, "image", path=IMAGE)
+    node(node(plugin, "typeDescriptor"), "type", name="Required")
+
+
+def patch_option(parent, patch):
+    plugin = option(parent, patch.label, patch.text)
     node(node(plugin, "files"), "file", source=f"patches/{patch.plugin}", destination=patch.plugin)
     choice = node(node(plugin, "typeDescriptor"), "dependencyType")
     node(choice, "defaultType", name="Optional")

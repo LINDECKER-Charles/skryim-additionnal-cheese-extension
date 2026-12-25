@@ -11,48 +11,57 @@ import zipfile
 import fomod
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-DATA = ROOT / "dist" / "Data"
-PLUGIN = DATA / "AdditionalCheese.esp"
-BANNER = ROOT / "docs" / "images" / "banniere.jpg"
+DATA = pathlib.PurePath("dist", "Data")
+PLUGIN = "AdditionalCheese.esp"
+BANNER = pathlib.PurePath("docs", "images", "banniere.jpg")
 FOLDERS = ("meshes", "textures", "scripts", "interface")
 STORED = {".dds"}      # BC7 : la compression coûte des minutes pour quelques pour cent
 MODEL, TEXTURE = (re.compile(rb"%s[\\/][ -~]+?\.%s" % (prefix, suffix), re.I) for prefix, suffix in ((b"additionalcheese", b"nif"), (b"textures", b"dds")))
 
 
-def missing_assets():
+def missing_assets(data):
     """Modèles cités par le plugin et textures citées par ces modèles, absents de dist/Data."""
-    models = {DATA / "meshes" / m.decode().replace("\\", "/") for m in MODEL.findall(PLUGIN.read_bytes())}
+    models = {data / "meshes" / m.decode().replace("\\", "/") for m in MODEL.findall((data / PLUGIN).read_bytes())}
     if not models:
         return ["aucun modèle cité par le plugin"]
-    textures = {DATA / t.decode().replace("\\", "/") for m in models if m.exists() for t in TEXTURE.findall(m.read_bytes())}
-    return [str(p.relative_to(DATA)) for p in sorted(models | textures) if not p.exists()]
+    textures = {data / t.decode().replace("\\", "/") for m in models if m.exists() for t in TEXTURE.findall(m.read_bytes())}
+    return [str(p.relative_to(data)) for p in sorted(models | textures) if not p.exists()]
 
 
-def missing_scripts():
-    sources = {p.stem.lower() for p in (ROOT / "papyrus" / "source").glob("*.psc")}
-    return [f"scripts/{name}.pex" for name in sorted(sources - {p.stem.lower() for p in DATA.glob("[sS]cripts/*.pex")})]
+def missing_scripts(root):
+    sources = {p.stem.lower() for p in (root / "papyrus" / "source").glob("*.psc")}
+    return [f"scripts/{name}.pex" for name in sorted(sources - {p.stem.lower() for p in (root / DATA).glob("[sS]cripts/*.pex")})]
+
+
+def missing_banner(root):
+    return [] if (root / BANNER).is_file() else [BANNER.as_posix()]
+
+
+def package(root, version):
+    """Emballe l'arborescence du dépôt `root` dans root/dist et rend le résumé de l'archive."""
+    data = root / DATA
+    if not (data / PLUGIN).exists():
+        sys.exit(f"dist/Data/{PLUGIN} absent : lancer le générateur.")
+    if faults := missing_assets(data) + missing_scripts(root) + missing_banner(root):
+        sys.exit("Fichiers manquants :\n" + "\n".join(faults))
+    files = [data / PLUGIN] + sorted(p for folder in data.iterdir() if folder.name.lower() in FOLDERS for p in folder.rglob("*") if p.is_file())
+    patches = [p for p in fomod.PATCHES if (data / p.plugin).exists()]
+    common = [(name, (data / name).is_dir()) for name in dict.fromkeys(f.relative_to(data).parts[0] for f in files)]
+    target = root / "dist" / f"AdditionalCheese-{version}.zip"
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
+        for file in files:
+            archive.write(file, file.relative_to(data), zipfile.ZIP_STORED if file.suffix.lower() in STORED else None)
+        for patch in patches:
+            archive.write(data / patch.plugin, f"patches/{patch.plugin}")
+        archive.write(root / BANNER, fomod.IMAGE)
+        archive.writestr("fomod/info.xml", fomod.info(version))
+        archive.writestr("fomod/ModuleConfig.xml", fomod.module_config(common, patches, version))
+    return {"archive": target.name, "fichiers": len(files), "patchs": [p.label for p in patches], "Mo": round(target.stat().st_size / 1e6, 1)}
 
 
 def main():
     version = sys.argv[1] if len(sys.argv) > 1 else "1.0.0"
-    if not PLUGIN.exists():
-        sys.exit("dist/Data/AdditionalCheese.esp absent : lancer le générateur.")
-    if faults := missing_assets() + missing_scripts():
-        sys.exit("Fichiers manquants :\n" + "\n".join(faults))
-    files = [PLUGIN] + sorted(p for folder in DATA.iterdir() if folder.name.lower() in FOLDERS for p in folder.rglob("*") if p.is_file())
-    patches = [p for p in fomod.PATCHES if (DATA / p.plugin).exists()]
-    common = [(name, (DATA / name).is_dir()) for name in dict.fromkeys(f.relative_to(DATA).parts[0] for f in files)]
-    target = ROOT / "dist" / f"AdditionalCheese-{version}.zip"
-    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
-        for file in files:
-            archive.write(file, file.relative_to(DATA), zipfile.ZIP_STORED if file.suffix.lower() in STORED else None)
-        for patch in patches:
-            archive.write(DATA / patch.plugin, f"patches/{patch.plugin}")
-        if BANNER.exists():
-            archive.write(BANNER, fomod.IMAGE)
-        archive.writestr("fomod/info.xml", fomod.info(version))
-        archive.writestr("fomod/ModuleConfig.xml", fomod.module_config(common, patches, BANNER.exists()))
-    print(json.dumps({"archive": target.name, "fichiers": len(files), "patchs": [p.label for p in patches], "Mo": round(target.stat().st_size / 1e6, 1)}, ensure_ascii=False))
+    print(json.dumps(package(ROOT, version), ensure_ascii=False))
 
 
 if __name__ == "__main__":
