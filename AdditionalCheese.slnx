@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/AdditionalCheese.Generator/AdditionalCheese.Generator.csproj" />
+  <Project Path="tests/AdditionalCheese.Generator.Tests/AdditionalCheese.Generator.Tests.csproj" />
+</Solution>
