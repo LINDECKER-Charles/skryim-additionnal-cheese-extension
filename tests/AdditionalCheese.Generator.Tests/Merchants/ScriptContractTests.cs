@@ -55,6 +55,15 @@ public sealed partial class ScriptContractTests(MerchantFixture fixture)
     }
 
     [Fact]
+    public void Chaque_marchand_est_classe_une_seule_fois_par_type_et_par_terroir() => Assert.All((string[])["ACE_MerchantsByType", "ACE_MerchantsByHold"], index =>
+    {
+        var classed = fixture.List(index).SelectMany(g => fixture.Context.Mod.FormLists[g].Items.Select(i => i.FormKey)).ToList();
+
+        Assert.Equal(classed.Distinct(), classed);
+        Assert.Equal(fixture.Catalog.Merchants.Select(m => m.Faction).Distinct().Count(), classed.Count);
+    });
+
+    [Fact]
     public void Un_marchand_d_un_autre_mod_se_retrouve_par_son_jeton()
     {
         var foreign = fixture.Catalog.Merchants.Where(m => m.IsForeign).ToList();

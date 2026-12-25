@@ -3,7 +3,7 @@ Scriptname ACE_MerchantController extends Quest
 
 Le moteur vide le coffre d'un marchand à l'ouverture du troc, au plus tôt tous les iDaysToRespawnVendor jours et au premier troc de
 chaque session de jeu. Un jeton invisible posé avec les fromages disparaît donc avec eux : son absence demande un réassort, sa
-présence l'interdit. Son nombre d'exemplaires dit sous quels réglages le coffre a été garni.}
+présence l'interdit. Son nombre d'exemplaires dit sous quels réglages le coffre a été garni. Sans SKSE, le script reste inactif.}
 
 FormList Property StockLocal Auto
 {Index des listes de tirage : terroir × 4 + palier. De même pour StockNear et, sans terroir, StockFar.}
@@ -39,7 +39,6 @@ Int Property VERSION = 1 AutoReadOnly
 {À augmenter quand les coffres déjà garnis doivent être repris après une mise à jour.}
 
 Int _version
-Bool _hasSkse
 Faction[] _foreign
 Bool _reopening
 
@@ -49,9 +48,8 @@ EndEvent
 
 Function Refresh()
 {À chaque chargement : l'ordre de chargement a pu changer.}
-	_hasSkse = SKSE.GetVersion() > 0
 	_reopening = False
-	If _hasSkse
+	If SKSE.GetVersion() > 0
 		RegisterForMenu(ACE_BarterMenu.Name())
 		ResolveForeignMerchants()
 	EndIf
@@ -73,7 +71,6 @@ Event OnMenuOpen(String asMenuName)
 	If asMenuName != ACE_BarterMenu.Name() || !trader
 		Return
 	EndIf
-	Int size = ACE_BarterMenu.ListSize()
 	Faction[] factions = trader.GetFactions(-128, 127)
 	Int i = 0
 	While i < factions.Length
@@ -83,45 +80,12 @@ Event OnMenuOpen(String asMenuName)
 			chest = factions[i].GetMerchantContainer()
 		EndIf
 		If chest
-			If Restock(chest, merchant, CurrentHold())
-				String outcome = ShowStock(trader, size, !reopened)
-				Debug.Trace("[ACE] " + trader + " : " + chest.GetItemCount(AllCheeses) + " fromages, " + outcome)
-			EndIf
+			Restock(trader, chest, merchant, !reopened)
 			Return
 		EndIf
 		i += 1
 	EndWhile
 EndEvent
-
-String Function ShowStock(Actor akTrader, Int aiFormerSize, Bool abMayReopen)
-{Fait apparaître dans le troc ouvert les fromages tout juste posés ; rend la voie suivie, pour la trace.}
-	If ACE_BarterMenu.Redraw(Nothing, aiFormerSize)
-		Return "redessin direct"
-	EndIf
-	If !UI.IsMenuOpen(ACE_BarterMenu.Name())
-		Return "troc quitte avant le redessin"
-	EndIf
-	; Une seule réouverture, même si un mod fait vider le coffre à chaque troc (iDaysToRespawnVendor à 0).
-	If !abMayReopen || !ACE_BarterMenu.Close()
-		Return "redessin non confirme"
-	EndIf
-	_reopening = True
-	akTrader.ShowBarterMenu()
-	Return "reouverture"
-EndFunction
-
-Function OnPlayerTravel()
-{Repli sans SKSE : garnit les coffres de la châtellerie et des itinérants à l'arrivée.}
-	If _hasSkse
-		Return
-	EndIf
-	Int hold = CurrentHold()
-	If hold < 0
-		Return
-	EndIf
-	RestockAll(MerchantsByHold.GetAt(hold) as FormList, hold)
-	RestockAll(MerchantsByHold.GetAt(HoldLocations.GetSize()) as FormList, hold)
-EndFunction
 
 Int Function CurrentHold()
 {Rang de la châtellerie du joueur, ou -1.}
@@ -189,45 +153,63 @@ Int Function IndexOfGroup(FormList akGroups, Form akMember)
 	Return i
 EndFunction
 
-Function RestockAll(FormList akMerchants, Int aiHold)
-	Int i = 0
-	While i < akMerchants.GetSize()
-		ObjectReference chest = akMerchants.GetAt(i) as ObjectReference
-		If chest
-			Restock(chest, chest, aiHold)
-		EndIf
-		i += 1
-	EndWhile
-EndFunction
-
-Bool Function Restock(ObjectReference akChest, Form akMerchant, Int aiPlayerHold)
-{Remet le coffre à jour si besoin ; vrai si son contenu a changé.}
+Function Restock(Actor akTrader, ObjectReference akChest, Form akMerchant, Bool abMayReopen)
+{Remet le coffre à jour si besoin et montre son contenu dans le troc ouvert.}
 	Int current = Revision.GetValueInt() + (Utility.GetCurrentGameTime() / SHELF_DAYS) as Int
 	Int held = akChest.GetItemCount(Stamp)
 	Int type = IndexOfGroup(MerchantsByType, akMerchant)
 	Bool open = Quantity.GetValueInt() > 0 && IsOpen(type)
 	If (open && held == current) || (!open && held == 0)
-		Return False
+		Return
 	EndIf
+	; Le jeton d'abord : un second troc ouvert pendant le garnissage s'arrête là.
 	If open
-		; Le jeton d'abord : un second appel pendant le garnissage s'arrête là.
 		akChest.AddItem(Stamp, current, True)
 	EndIf
 	If held > 0
 		akChest.RemoveItem(Stamp, held, True)
+	EndIf
+
+	; Retrait et ajout se montrent l'un après l'autre : remplacés d'un coup, autant de fromages laisseraient la liste à la même taille.
+	Int settled = ACE_BarterMenu.SettledSize()
+	Int size = settled
+	Bool shown = True
+	If held > 0 && akChest.GetItemCount(AllCheeses) > 0
 		akChest.RemoveItem(AllCheeses, EVERY, True)
+		shown = ACE_BarterMenu.Redraw(Nothing, size, False)
+		size = ACE_BarterMenu.ListSize()
 	EndIf
 	If open
-		Fill(akChest, akMerchant, type, aiPlayerHold)
+		Fill(akChest, akMerchant, type)
+		Bool longer = ACE_BarterMenu.Redraw(Nothing, size, True)
+		shown = longer || (shown && akChest.GetItemCount(AllCheeses) == 0)
 	EndIf
-	Return True
+	String outcome = "redessin direct"
+	If !shown
+		outcome = Reopen(akTrader, abMayReopen)
+	EndIf
+	Debug.Trace("[ACE] " + akTrader + " : " + akChest.GetItemCount(AllCheeses) + " fromages, liste de " + settled + ", " + outcome)
 EndFunction
 
-Function Fill(ObjectReference akChest, Form akMerchant, Int aiType, Int aiPlayerHold)
+String Function Reopen(Actor akTrader, Bool abMayReopen)
+{Repli quand la liste n'a pas suivi : ferme et rouvre le troc. Rend l'issue, pour la trace.}
+	If !ACE_BarterMenu.IsOpenWith(akTrader)
+		Return "troc quitte avant le redessin"
+	EndIf
+	; Une seule réouverture, même si un mod fait vider le coffre à chaque troc (iDaysToRespawnVendor à 0).
+	If !abMayReopen || !ACE_BarterMenu.Close()
+		Return "redessin non confirme"
+	EndIf
+	_reopening = True
+	akTrader.ShowBarterMenu()
+	Return "reouverture"
+EndFunction
+
+Function Fill(ObjectReference akChest, Form akMerchant, Int aiType)
 	Int level = Quantity.GetValueInt()
 	Int home = IndexOfGroup(MerchantsByHold, akMerchant)
 	If home == HoldLocations.GetSize()
-		home = aiPlayerHold
+		home = CurrentHold()
 	EndIf
 	Int outside = ImportShare(akMerchant, aiType)
 	Int farShare = outside * outside / 100
