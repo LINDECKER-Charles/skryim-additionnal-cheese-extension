@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Tri des fromages</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;600;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1916);--ink:light-dark(#1f1a12,#f2ede2);--soft:light-dark(#6a6255,#b0a696);--card:light-dark(#f4f1ea,#292621);--line:light-dark(#d8d1c2,#443e35);--top:light-dark(#f6cf4a,#8a6410);--topink:light-dark(#1f1a12,#fff6dc);--no:light-dark(#b3261e,#ff8a7d);--mid:light-dark(#2c5f7c,#8fc3e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Chivo,"Segoe UI",sans-serif;overflow-x:clip}
+header,main{padding-inline:max(3vw,16px)}
+header{background:var(--top);color:var(--topink);padding-block:28px 20px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:900;margin:0 0 8px}
+header p{margin:0;max-width:68ch}
+nav{position:sticky;top:0;z-index:2;background:var(--top);color:var(--topink);display:flex;flex-wrap:wrap;gap:8px;padding:10px max(3vw,16px);border-bottom:2px solid var(--ink)}
+button,input{font:inherit;min-height:44px;border-radius:6px;border:2px solid currentColor;background:transparent;color:inherit;padding:6px 12px}
+button{cursor:pointer;font-weight:600}
+:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+nav button[aria-pressed=true],#copy{background:var(--topink);color:var(--top);border-color:var(--topink)}
+nav input{flex:1 1 160px}
+#copy{margin-inline-start:auto}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:22px 18px;padding-block:22px 60px}
+article{background:var(--card);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;border:3px solid transparent}
+article[data-v=ok]{border-color:var(--top)}article[data-v=retouche]{border-color:var(--mid)}article[data-v=non]{border-color:var(--no)}
+article[data-v=non] img{opacity:.45}
+article>button{all:unset;cursor:zoom-in;display:block}article>button:focus-visible{outline:3px solid var(--mid);outline-offset:-3px}
+img{display:block;width:100%;height:auto}
+.vrai{height:120px;object-fit:cover;background:var(--line)}
+.vide{height:120px;display:grid;place-items:center;color:var(--soft);background:var(--line);font-size:14px}
+.txt{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+h2{font-size:20px;line-height:1.2;margin:0;font-weight:900}
+.txt p{margin:0;font-size:15px}.txt .soft,details{color:var(--soft);font-size:13px}
+details a,.soft a{color:inherit}
+.choix{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto;padding-top:6px}
+.choix button{padding:6px 4px;border-color:var(--line)}
+.choix [data-c=ok][aria-pressed=true]{background:var(--top);color:var(--topink);border-color:var(--top)}
+.choix [data-c=retouche][aria-pressed=true]{background:var(--mid);color:var(--bg);border-color:var(--mid)}
+.choix [data-c=non][aria-pressed=true]{background:var(--no);color:var(--bg);border-color:var(--no)}
+.txt input{width:100%;border-color:var(--line)}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(1200px,96vw);border-radius:8px}dialog::backdrop{background:#000b}
+dialog button{margin:10px}
+</style></head><body>
+<header><h1>Tri des fromages</h1><p id="bilan"></p></header>
+<nav aria-label="Filtres"><span id="filtres" style="display:contents"></span><input id="cherche" type="search" placeholder="Nom, pays, forme" aria-label="Chercher un fromage"><button id="copy">Copier mes choix</button></nav>
+<main id="grille"></main>
+<dialog id="zoom"><img alt=""><button id="ferme">Fermer</button></dialog>
+<script>{
+const D=/*DATA*/[];
+const KEY='tri-fromages-v1',$=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const plat=s=>s.toLowerCase().replace(/œ/g,'oe').normalize('NFD').replace(/\p{M}/gu,'');
+let S={},vue='tous';try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const V={ok:'Valider',retouche:'Retoucher',non:'Refuser'},F={tous:'Tous',reste:'À trier',ok:'Validés',retouche:'À retoucher',non:'Refusés'};
+const de=id=>S[id]?.v||'',nb=v=>D.filter(d=>v==='tous'||(v==='reste'?!de(d.id):de(d.id)===v)).length;
+$('grille').innerHTML=D.map(d=>`<article id="${d.id}"><button data-z="rendu/${d.id}.jpg" aria-label="Agrandir le rendu de ${esc(d.reel)}"><img loading="lazy" width="880" height="520" src="rendu/${d.id}.jpg" alt="Rendu 3D : ${esc(d.reel)}"></button>${d.photos.length?`<button data-z="photo/${d.id}.jpg" aria-label="Agrandir les photos de ${esc(d.reel)}"><img class="vrai" loading="lazy" src="photo/${d.id}.jpg" alt="Photos réelles : ${esc(d.reel)}"></button>`:'<div class="vide">Pas de photo libre trouvée</div>'}
+<div class="txt"><h2>${esc(d.reel)}</h2><p>${esc(d.nom_jeu)}</p><p class="soft">${esc(d.pays)}, ${esc(d.lait)}. ${esc(d.silhouette)}, ${esc(d.dimensions_cm)} cm. ${d.tris} triangles.</p>${d.remarque?`<p class="note">${esc(d.remarque)}</p>`:''}${d.lien?`<p class="soft"><a href="${esc(d.lien)}" target="_blank" rel="noopener">Voir le vrai sur ${esc(new URL(d.lien).hostname.replace('www.',''))}</a></p>`:''}
+${d.photos.length?`<details><summary>Crédits photo</summary>${d.photos.map(p=>`<div><a href="${esc(p.page)}">${esc(p.titre)}</a>, ${esc(p.auteur||'auteur sur la page')}, ${esc(p.licence||'licence sur la page')}</div>`).join('')}</details>`:''}
+<div class="choix">${Object.entries(V).map(([k,t])=>`<button data-c="${k}">${t}</button>`).join('')}</div><input id="note-${d.id}" placeholder="Note" aria-label="Note sur ${esc(d.reel)}"></div></article>`).join('');
+const peint=()=>{const q=plat($('cherche').value);
+ for(const d of D){const a=$(d.id),v=de(d.id);a.dataset.v=v;for(const b of a.querySelectorAll('[data-c]'))b.setAttribute('aria-pressed',b.dataset.c===v);
+  a.hidden=!((vue==='tous'||(vue==='reste'?!v:v===vue))&&(!q||plat([d.reel,d.nom_jeu,d.pays,d.lait,d.silhouette].join(' ')).includes(q)));a.style.display=a.hidden?'none':''}
+ $('filtres').innerHTML=Object.entries(F).map(([k,t])=>`<button data-f="${k}" aria-pressed="${k===vue}">${t} ${nb(k)}</button>`).join('');
+ $('bilan').textContent=`${D.length-nb('reste')} fromages triés sur ${D.length}. Chaque rendu montre l’entier, l’entamé et la part, à partir des fichiers du mod ; dessous, le vrai fromage.`};
+for(const d of D)$('note-'+d.id).value=S[d.id]?.n||'';
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.c){const id=b.closest('article').id;S[id]={...S[id],v:de(id)===b.dataset.c?'':b.dataset.c};save();peint()}
+ else if(b.dataset.f){vue=b.dataset.f;peint()}
+ else if(b.dataset.z){$('zoom').firstChild.src=b.dataset.z;$('zoom').showModal()}
+ else if(b.id==='ferme')$('zoom').close()});
+$('zoom').addEventListener('click',e=>{if(e.target===$('zoom'))$('zoom').close()});
+document.addEventListener('input',e=>{if(e.target.id==='cherche')peint();else if(e.target.id.startsWith('note-')){const id=e.target.id.slice(5);S[id]={...S[id],n:e.target.value};save()}});
+$('copy').addEventListener('click',async()=>{const t=Object.entries({ok:'Validés',retouche:'À retoucher',non:'Refusés'}).map(([k,n])=>`${n} : `+(D.filter(d=>de(d.id)===k).map(d=>d.id+(S[d.id].n?` (${S[d.id].n})`:'')).join(', ')||'aucun')).join('\n')+'\nNon triés : '+(D.filter(d=>!de(d.id)).map(d=>d.id+(S[d.id]?.n?` (${S[d.id].n})`:'')).join(', ')||'aucun');
+ try{await navigator.clipboard.writeText(t);$('copy').textContent='Choix copiés'}catch{$('copy').textContent='Copie refusée par le navigateur'}setTimeout(()=>$('copy').textContent='Copier mes choix',2500)});
+peint();
+}</script></body></html>
