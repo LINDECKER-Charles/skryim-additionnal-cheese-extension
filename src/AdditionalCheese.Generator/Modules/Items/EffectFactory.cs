@@ -41,12 +41,18 @@ internal sealed class EffectFactory(PluginContext context, FoodCatalog catalog)
             Flags = MagicEffect.Flag.Recover | MagicEffect.Flag.NoArea,
         };
         effect.MenuDisplayObject.SetTo(MenuObject);
-        var keyword = Keyword(sheet.Keyword ?? throw new GeneratorException($"L'effet {id} n'a pas de mot-clé."));
-        effect.Keywords = [keyword.ToLink<IKeywordGetter>()];
+        if (sheet.Keyword is { } keyword)
+        {
+            effect.Keywords = [Keyword(keyword).ToLink<IKeywordGetter>()];
+        }
 
         if (sheet.ActorValue is { } value)
         {
-            ModifyValue(effect, Enum.Parse<ActorValue>(value), keyword, sheet.Detrimental);
+            ModifyValue(effect, Enum.Parse<ActorValue>(value), sheet.Detrimental);
+        }
+        else if (sheet.Vision is { } vision)
+        {
+            NightVision.Attach(context, effect, vision);
         }
         else if (sheet.Perk is { } perk)
         {
@@ -75,10 +81,10 @@ internal sealed class EffectFactory(PluginContext context, FoodCatalog catalog)
     /// Entre effets de même mot-clé, seul le plus fort agit : remanger, ou mêler entier, entamé et part, ne cumule rien.
     /// Les mots-clés <c>MagicAlch*</c> vanilla étendent la règle aux potions du même genre.
     /// </summary>
-    private static void ModifyValue(MagicEffect effect, ActorValue value, FormKey keyword, bool detrimental)
+    private static void ModifyValue(MagicEffect effect, ActorValue value, bool detrimental)
     {
         var archetype = new MagicEffectPeakValueModArchetype { ActorValue = value };
-        archetype.Association.SetTo(keyword);
+        archetype.Association.SetTo(effect.Keywords!.Single());
         effect.Archetype = archetype;
         effect.Flags |= MagicEffect.Flag.PowerAffectsMagnitude;
         if (detrimental)

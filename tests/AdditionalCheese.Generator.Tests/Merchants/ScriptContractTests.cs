@@ -20,7 +20,7 @@ public sealed partial class ScriptContractTests(MerchantFixture fixture)
     {
         var quest = fixture.Record<IQuestGetter>(questId);
         var bound = quest.VirtualMachineAdapter!.Scripts.Single(s => s.Name == script).Properties;
-        var declared = Property().Matches(Source(script)).ToDictionary(m => m.Groups["name"].Value, m => m.Groups["type"].Value);
+        var declared = PapyrusScript.Properties(script);
 
         Assert.Equal(declared.Keys.Order(), bound.Select(p => p.Name).Where(n => n != "ModName").Order());
         Assert.All(bound.OfType<IScriptObjectPropertyGetter>(), p => Assert.Equal(declared[p.Name], PapyrusType(p, script)));
@@ -81,7 +81,7 @@ public sealed partial class ScriptContractTests(MerchantFixture fixture)
     [Fact]
     public void Les_constantes_du_script_sont_celles_du_catalogue()
     {
-        var source = Source("ACE_Assortment");
+        var source = PapyrusScript.Source("ACE_Assortment");
         var types = fixture.Catalog.Types;
 
         Assert.Equal(types.Select(t => $"\"{t.Id}\""), Table(source, "TypeId"));
@@ -105,7 +105,7 @@ public sealed partial class ScriptContractTests(MerchantFixture fixture)
         var file = Path.Combine(Root, "interface", "translations", $"AdditionalCheese_{language}.txt");
         Assert.Equal([0xFF, 0xFE], File.ReadAllBytes(file).Take(2));
         var translated = File.ReadAllLines(file, Encoding.Unicode).Select(l => l.Split('\t')).ToDictionary(p => p[0], p => p[1]);
-        var used = TranslationKey().Matches(Source(MerchantsModule.MenuScript)).Select(m => m.Value).Where(k => !k.EndsWith('_'))
+        var used = TranslationKey().Matches(PapyrusScript.Source(MerchantsModule.MenuScript)).Select(m => m.Value).Where(k => !k.EndsWith('_'))
             .Concat(fixture.Catalog.Types.Select(t => $"$ACE_Type_{t.Id}"))
             .Concat(fixture.Catalog.Types[0].Draws.Select((_, level) => $"$ACE_Quantity_{level}"));
 
@@ -116,8 +116,6 @@ public sealed partial class ScriptContractTests(MerchantFixture fixture)
     [Fact]
     public void Le_module_tient_dans_son_budget_de_FormID() =>
         Assert.InRange(fixture.Context.Mod.EnumerateMajorRecords().Count(), 1, Budget);
-
-    private static string Source(string script) => File.ReadAllText(Path.Combine(Root, "papyrus", "source", $"{script}.psc")).ReplaceLineEndings("\n");
 
     private static IEnumerable<string> Table(string source, string function)
     {
@@ -134,9 +132,6 @@ public sealed partial class ScriptContractTests(MerchantFixture fixture)
             IQuestGetter when owner == MerchantsModule.MenuScript => MerchantsModule.ControllerScript,
             var other => other.Registration.Name,
         };
-
-    [GeneratedRegex(@"^(?<type>\w+) Property (?<name>\w+) Auto\s*$", RegexOptions.Multiline)]
-    private static partial Regex Property();
 
     [GeneratedRegex(@"\$ACE_\w+")]
     private static partial Regex TranslationKey();
