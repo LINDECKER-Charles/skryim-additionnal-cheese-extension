@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<!-- Polices Grenze Gotisch et Alegreya Sans, réduites aux glyphes utiles, sous licence SIL Open Font License 1.1 (openfontlicense.org). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les effets des fromages</title>
+<style>
+@font-face { font-family: Titre; src: url(/*titre*/) format("woff2"); }
+@font-face { font-family: Texte; font-weight: 500; src: url(/*texte*/) format("woff2"); }
+@font-face { font-family: Texte; font-weight: 800; src: url(/*texte-gras*/) format("woff2"); }
+:root {
+  --mur: #36424a; --creux: #28323a; --niche: rgb(122 118 117); --chene: #69432a; --chene-clair: #8d5f3b;
+  --ivoire: #f4ebd9; --craie: #c3c9c8; --beurre: #f5c451; --encre: #1b2227;
+  --vitalite: #f08a78; --abri: #93c5ea; --combat: #f2a24e; --ruse: #bda8f2; --savoir: #f1d568; --arcanes: #f09ad2;
+  --voyage: #93d398; --contrepartie: #d5d8d6;
+  --bois: repeating-linear-gradient(91deg, #0000 0 38px, #0002 39px 40px, #0000 41px 97px, #fff1 98px 99px), linear-gradient(var(--chene-clair), var(--chene) 45%, #573620);
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { font: 500 17px/1.3 Texte, "Trebuchet MS", sans-serif; font-variant-numeric: lining-nums; color: var(--ivoire);
+  background: radial-gradient(120% 60rem at 50% -10rem, #4b5a62, var(--mur)) no-repeat var(--mur); }
+main, header, .barre > div { width: min(1500px, 100% - 48px); margin-inline: auto; }
+h1, h2 { font-family: Titre, serif; font-weight: 400; line-height: 1; }
+h1 span { white-space: nowrap; }
+h1 { font-size: clamp(3rem, 7vw, 5.6rem); color: var(--beurre); text-wrap: balance; }
+header { padding: 40px 0 24px; }
+header p { font-size: 1.25rem; margin-top: 10px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--beurre); outline-offset: 3px; border-radius: 6px; }
+svg.i { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.p { fill: currentColor; }
+
+/* Écu : un disque plein par bienfait, un anneau tireté par contrepartie. */
+.ecu { --c: var(--contrepartie); display: grid; place-items: center; width: var(--t, 40px); height: var(--t, 40px); border-radius: 50%; flex: none;
+  background: var(--c); color: var(--encre); box-shadow: inset 0 0 0 2px #0003, inset 0 2px 0 2px #fff6; }
+.ecu svg.i { width: 64%; height: 64%; }
+[data-f=vitalite] .ecu { --c: var(--vitalite); } [data-f=abri] .ecu { --c: var(--abri); } [data-f=combat] .ecu { --c: var(--combat); }
+[data-f=ruse] .ecu { --c: var(--ruse); } [data-f=savoir] .ecu { --c: var(--savoir); } [data-f=arcanes] .ecu { --c: var(--arcanes); }
+[data-f=voyage] .ecu { --c: var(--voyage); }
+[data-f=contrepartie] .ecu { background: none; color: var(--c); box-shadow: none; border: 2px dashed var(--c); }
+
+/* Râtelier : légende et filtre à la fois. */
+.ratelier { display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: 28px; }
+.famille { flex: 1 1 auto; background: var(--creux); border-radius: 14px; padding: 12px 10px 10px; }
+.famille > h2 { font-size: 1.5rem; padding: 0 8px 8px; }
+.famille > div { display: flex; flex-wrap: wrap; }
+.effet { --t: 50px; width: 88px; padding: 6px 2px; display: grid; justify-items: center; align-content: start; gap: 5px; font-size: .92rem; line-height: 1.08; text-align: center; border-radius: 10px; }
+.effet:hover { background: #ffffff14; }
+.effet[aria-pressed=true] { background: var(--beurre); color: var(--encre); font-weight: 800; }
+[data-f=contrepartie] .effet[aria-pressed=true] .ecu { --c: var(--encre); }
+
+.barre { position: sticky; top: 0; z-index: 5; background: var(--bois); box-shadow: 0 6px 14px #0006; }
+.barre > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 8px 0; }
+.groupe { display: flex; gap: 2px; background: #0005; border-radius: 10px; padding: 3px; }
+.groupe button { display: flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 10px; border-radius: 8px; white-space: nowrap; }
+.groupe button:hover { background: #ffffff1c; }
+.groupe button[aria-pressed=true] { background: var(--beurre); color: var(--encre); font-weight: 800; }
+.regions button { padding: 0 8px; font-size: 1.1rem; }
+.regions span { display: none; }
+.regions button[aria-pressed=true] span { display: inline; font-size: 1rem; }
+.cherche { display: flex; align-items: center; gap: 8px; background: var(--ivoire); color: var(--encre); border-radius: 10px; padding: 0 10px; flex: 1 1 170px; max-width: 280px; }
+.cherche:focus-within { outline: 3px solid var(--beurre); outline-offset: 2px; }
+.cherche input { font: inherit; color: inherit; background: none; border: 0; outline: 0; height: 44px; width: 100%; min-width: 0; }
+.trous { display: inline-flex; gap: 3px; }
+.trous b { width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+.bilan { display: flex; align-items: center; gap: 12px; padding: 20px 0 0; min-height: 64px; font-size: 1.2rem; }
+.bilan button { display: flex; align-items: center; gap: 6px; background: var(--beurre); color: var(--encre); font-weight: 800; font-size: 1rem; padding: 7px 14px; border-radius: 10px; }
+
+.region { padding-top: 28px; }
+.region > h2 { display: flex; align-items: center; gap: 12px; font-size: 2.3rem; margin-bottom: 14px; }
+.region > h2 svg.i { color: var(--beurre); stroke-width: 1.6; }
+.etagere { display: grid; grid-template-columns: repeat(auto-fill, minmax(228px, 1fr)); gap: 22px 16px; }
+.fromage { display: flex; flex-direction: column; background: var(--creux); border-radius: 100px 100px 12px 12px; }
+.niche { position: relative; display: grid; place-items: end center; height: 178px; padding: 18px 22px 0; border-radius: 100px 100px 0 0; overflow: hidden; background: var(--niche); width: 100%; }
+.niche::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 14px 28px #0006; pointer-events: none; }
+.niche img { max-width: 100%; max-height: 156px; min-height: 0; object-fit: contain; }
+.niche em { font-style: normal; position: absolute; inset: 0; display: grid; place-items: center; padding: 34px 26px 14px; background: #28323af2; font-size: 1.15rem; text-align: center; opacity: 0; }
+.niche[aria-expanded=true] em { opacity: 1; }
+.planche { background: var(--bois); margin-inline: -5px; padding: 8px 14px 9px; border-radius: 4px; box-shadow: 0 5px 9px #0006; position: relative; min-height: 66px; }
+.planche h3 { font-size: 1.16rem; font-weight: 800; line-height: 1.12; text-wrap: balance; }
+.planche p { font-size: .95rem; color: #f3dfc4; }
+.planche .trous { position: absolute; right: 12px; bottom: 13px; color: var(--beurre); }
+.planche .trous b { width: 8px; height: 8px; }
+.dons { list-style: none; padding: 12px 10px 6px; display: grid; gap: 2px; flex: 1; align-content: start; }
+.dons button { --t: 40px; display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 4px; border-radius: 10px; line-height: 1.08; }
+.dons button:hover { background: #ffffff14; }
+.dons strong { display: block; font-size: 1.3rem; font-weight: 800; white-space: nowrap; }
+.dons small { font-size: .95rem; color: var(--craie); }
+.dons strong + small { display: block; }
+.dons [data-vise] { background: #f5c45133; }
+.dons .bref { margin-left: auto; display: flex; align-items: center; gap: 3px; color: var(--craie); font-size: .95rem; white-space: nowrap; }
+.chiffres { display: flex; justify-content: space-between; padding: 8px 14px 12px; font-weight: 800; }
+.chiffres span { display: flex; align-items: center; gap: 4px; }
+.chiffres svg.i { width: 1.05em; height: 1.05em; }
+.chiffres .coeur { color: var(--vitalite); }
+#cave { scroll-margin-top: 60px; min-height: 100vh; }
+footer { height: 60px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  main, header, .barre > div { width: calc(100% - 24px); }
+  header { padding: 24px 0 16px; }
+  /* Une seule grille : la couleur suffit à dire la famille. */
+  .ratelier { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px 0; background: var(--creux); border-radius: 14px; padding: 8px 4px; margin-bottom: 16px; }
+  .famille, .famille > div { display: contents; }
+  .famille > h2 { display: none; }
+  .effet { --t: 46px; width: auto; }
+  .barre { position: static; }
+  #cave { scroll-margin-top: 0; }
+  .barre .groupe { width: 100%; }
+  .barre .groupe:not(.regions) button { flex: 1; justify-content: center; }
+  .regions { flex-wrap: wrap; }
+  .cherche { max-width: none; flex-basis: 100%; }
+  .bilan { position: sticky; top: 0; z-index: 5; background: var(--mur); padding: 10px 0; min-height: 0; }
+  .etagere { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+  .niche { height: 128px; padding: 14px 12px 0; }
+  .niche img { max-height: 108px; }
+  .niche em { font-style: normal; padding: 24px 10px 8px; font-size: 1rem; }
+  .planche { margin-inline: -3px; padding: 7px 9px 18px; min-height: 80px; }
+  .planche h3 { font-size: 1.02rem; }
+  .planche p { font-size: .88rem; }
+  .planche .trous { right: 9px; bottom: 7px; }
+  .dons { padding: 10px 4px 4px; }
+  .dons button { --t: 34px; gap: 7px; padding: 4px 3px; }
+  .dons strong { font-size: 1.12rem; }
+  .dons small { font-size: .85rem; }
+  .chiffres { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; padding: 6px 10px 12px; }
+  .region > h2 { font-size: 1.9rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .niche em { font-style: normal; transition: opacity .15s; }
+  html { scroll-behavior: smooth; }
+}
+</style>
+</head>
+<body>
+<!--ICONES-->
+<header>
+  <h1>Que <span>mange-t-on</span> ce soir ?</h1>
+  <p>Touchez une icône : seuls les fromages qui la donnent restent.</p>
+</header>
+<main>
+  <div class="ratelier" id="ratelier" role="group" aria-label="Effets"></div>
+</main>
+<div class="barre"><div>
+  <div class="groupe" id="parts" role="group" aria-label="Portion"></div>
+  <div class="groupe" id="raretes" role="group" aria-label="Rareté"></div>
+  <div class="groupe regions" id="regions" role="group" aria-label="Région"></div>
+  <label class="cherche"><svg class="i" aria-hidden="true"><use href="#ui-loupe"/></svg><span class="vh">Chercher un fromage</span><input id="cherche" type="search" placeholder="Chercher un fromage"></label>
+</div></div>
+<main id="cave">
+  <div class="bilan"><span id="bilan" role="status"></span><button id="efface" type="button"><svg class="i" aria-hidden="true"><use href="#ui-croix"/></svg>Tout afficher</button></div>
+  <div id="etageres"></div>
+</main>
+<footer></footer>
+<script>
+const DATA = /*DATA*/{};
+const PORTIONS = { whole: "Entier", cut: "Entamé", piece: "Part" };
+const RARETES = { commun: "Commun", peu_commun: "Peu commun", rare: "Rare" };
+const etat = { effet: null, region: null, rarete: null, portion: "whole", texte: "" };
+
+const $ = id => document.getElementById(id);
+const icone = id => `<svg class="i" aria-hidden="true"><use href="#${id}"/></svg>`;
+const texte = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const plat = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+const nombre = n => n.toLocaleString("fr-FR");
+const duree = s => s < 60 ? `${s} s` : s % 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : `${s / 60} min`;
+const trous = r => `<span class="trous" role="img" aria-label="${RARETES[r]}">${"<b></b>".repeat(Object.keys(RARETES).indexOf(r) + 1)}</span>`;
+const compte = id => DATA.fromages.filter(f => f.variantes.whole.effets.some(e => e.effet === id)).length;
+
+function don(dose, commune) {
+  const e = DATA.effets[dose.effet], valeur = e.affichage.replace("{}", dose.magnitude);
+  const nom = `<small>${texte(e.libelle)}</small>`;
+  const bref = dose.duree && dose.duree !== commune ? `<span class="bref">${icone("ui-duree")}${duree(dose.duree)}</span>` : "";
+  return `<li data-f="${e.famille}"><button type="button" data-effet="${dose.effet}"${etat.effet === dose.effet ? " data-vise" : ""}>
+    <span class="ecu">${icone(dose.effet)}</span><span>${valeur ? `<strong>${valeur}</strong>` : ""}${nom}</span>${bref}</button></li>`;
+}
+
+function carte(f) {
+  const v = f.variantes[etat.portion], commune = Math.max(...v.effets.map(e => e.duree ?? 0));
+  return `<article class="fromage"><button class="niche" type="button" aria-expanded="false" aria-label="${texte(f.reel)} : le clin d'œil">
+      <img src="${v.image}" alt=""><em>${texte(f.clin)}</em></button>
+    <div class="planche"><h3 lang="en">${texte(v.nom)}</h3><p>${texte(f.reel)}</p>${trous(f.rarete)}</div>
+    <ul class="dons">${v.effets.map(e => don(e, commune)).join("")}</ul>
+    <div class="chiffres">
+      <span class="coeur" title="Santé rendue">${icone("ui-coeur")}<i class="vh">Santé rendue</i>${v.sante}</span>
+      ${commune ? `<span title="Durée">${icone("ui-duree")}<i class="vh">Durée</i>${duree(commune)}</span>` : ""}
+      <span title="Prix">${icone("ui-prix")}<i class="vh">Prix</i>${v.prix}</span>
+      <span title="Poids">${icone("ui-poids")}<i class="vh">Poids</i>${nombre(v.poids)}</span></div></article>`;
+}
+
+const visible = f => f.variantes[etat.portion]
+  && (!etat.effet || f.variantes[etat.portion].effets.some(e => e.effet === etat.effet))
+  && (!etat.region || f.region === etat.region) && (!etat.rarete || f.rarete === etat.rarete)
+  && (!etat.texte || plat(`${f.reel} ${f.variantes.whole.nom}`).includes(etat.texte));
+
+function affiche() {
+  const retenus = DATA.fromages.filter(visible), rang = f => Object.keys(RARETES).indexOf(f.rarete);
+  $("etageres").innerHTML = Object.entries(DATA.regions).map(([id, nom]) => {
+    const ici = retenus.filter(f => f.region === id).sort((a, b) => rang(b) - rang(a));
+    return ici.length ? `<section class="region"><h2>${icone(`r-${id}`)}${texte(nom)}</h2><div class="etagere">${ici.map(carte).join("")}</div></section>` : "";
+  }).join("");
+  $("bilan").textContent = !retenus.length ? "Aucun fromage ici. Retirez un filtre."
+    : `${retenus.length} fromage${retenus.length > 1 ? "s" : ""}${etat.effet ? ` : ${DATA.effets[etat.effet].libelle}` : ""}`;
+  $("efface").hidden = !(etat.effet || etat.region || etat.rarete || etat.texte);
+  for (const b of document.querySelectorAll("[data-cle]")) b.setAttribute("aria-pressed", etat[b.dataset.cle] === b.dataset.valeur);
+}
+
+const bouton = (cle, valeur, contenu, extra = "") => `<button type="button" data-cle="${cle}" data-valeur="${valeur}" ${extra}>${contenu}</button>`;
+$("ratelier").innerHTML = Object.entries(DATA.familles).map(([f, nom]) => `<section class="famille" data-f="${f}"><h2>${texte(nom)}</h2><div>${
+  Object.entries(DATA.effets).filter(([, e]) => e.famille === f).map(([id, e]) =>
+    bouton("effet", id, `<span class="ecu">${icone(id)}</span>${texte(e.libelle)}`, `class="effet" title="${compte(id)} fromages"`)).join("")}</div></section>`).join("");
+$("parts").innerHTML = Object.entries(PORTIONS).map(([k, n]) => bouton("portion", k, icone(`ui-${k}`) + n)).join("");
+$("raretes").innerHTML = Object.entries(RARETES).map(([k, n]) => bouton("rarete", k, trous(k) + n)).join("");
+$("regions").innerHTML = Object.entries(DATA.regions).map(([k, n]) => bouton("region", k, `${icone(`r-${k}`)}<span>${texte(n)}</span>`, `title="${texte(n)}" aria-label="${texte(n)}"`)).join("");
+
+document.addEventListener("click", ({ target }) => {
+  const filtre = target.closest("[data-cle]"), don = target.closest("[data-effet]"), niche = target.closest(".niche");
+  if (niche) return niche.setAttribute("aria-expanded", niche.getAttribute("aria-expanded") !== "true");
+  if (filtre) {
+    const { cle, valeur } = filtre.dataset;
+    etat[cle] = etat[cle] === valeur && cle !== "portion" ? null : valeur;
+  } else if (don) etat.effet = etat.effet === don.dataset.effet ? null : don.dataset.effet;
+  else return;
+  affiche();
+  if (etat.effet && (don || filtre.dataset.cle === "effet")) $("cave").scrollIntoView();
+  if (don) $("efface").focus({ preventScroll: true });
+});
+$("cherche").addEventListener("input", e => { etat.texte = plat(e.target.value.trim()); affiche(); });
+$("efface").addEventListener("click", () => {
+  Object.assign(etat, { effet: null, region: null, rarete: null, texte: "" });
+  $("cherche").value = "";
+  affiche();
+  $("cherche").focus({ preventScroll: true });
+});
+affiche();
+</script>
+</body>
+</html>
