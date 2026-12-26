@@ -40,7 +40,7 @@ def walls(plan):
 
 
 def throne(plan):
-    """Piles fixes qui portent le personnage : son siège et son accoudoir, chacune étirée de moins de 12 % jusqu'à sa cote."""
+    """Piles fixes qui portent le personnage, chacune étirée de moins de 12 % jusqu'à sa cote."""
     placed = []
     for pile in plan.get("throne", []):
         models, low = pile["stack"].split(), pile["from"] * U

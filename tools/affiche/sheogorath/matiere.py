@@ -62,11 +62,12 @@ def cloth(name, texture, gain, thread=90.0, sheen=0.35, rough=(0.86, 0.56)):
     return t.material
 
 
-def eye(name, texture, gain):
+def eye(name, texture, tone):
     """Œil du jeu, sous un film humide ; la transparence de sa texture porte l'ombre des paupières."""
     t = Tree(name)
-    drawn = picture(t, texture)
-    t.shade(Base_Color=scaled(t, drawn.outputs["Color"], gain), Alpha=drawn.outputs["Alpha"], Roughness=0.28, Coat_Weight=1.0, Coat_Roughness=0.03, Subsurface_Weight=0.12, Subsurface_Scale=0.02)
+    drawn, (contrast, gain) = picture(t, texture), tone
+    color = scaled(t, t.node("ShaderNodeGamma", {"Color": drawn.outputs["Color"], "Gamma": contrast}).outputs[0], gain)
+    t.shade(Base_Color=color, Alpha=drawn.outputs["Alpha"], Roughness=0.4, Coat_Weight=0.6, Coat_Roughness=0.03, Subsurface_Weight=0.12, Subsurface_Scale=0.02)
     return t.material
 
 
@@ -74,7 +75,8 @@ def undercoat(name, texture, color, depth=0.9):
     """Dessous des poils : la plaque du jeu, assombrie, bouche les jours entre les brins."""
     t = Tree(name)
     drawn = picture(t, texture)
-    t.shade(Base_Color=mix(t, depth, drawn.outputs["Color"], color), Roughness=0.75, Alpha=math_node(t, "GREATER_THAN", drawn.outputs["Alpha"], 0.45))
+    grey = t.node("ShaderNodeHueSaturation", {"Color": drawn.outputs["Color"], "Saturation": 0.3, "Value": 1.35}).outputs[0]
+    t.shade(Base_Color=mix(t, depth, grey, color), Roughness=0.75, Alpha=math_node(t, "GREATER_THAN", drawn.outputs["Alpha"], 0.45))
     return t.material
 
 

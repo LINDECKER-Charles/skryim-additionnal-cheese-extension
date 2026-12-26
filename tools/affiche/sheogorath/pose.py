@@ -44,10 +44,6 @@ class Pose:
         rotation, shift = self.placed(bone)
         return rotation @ self.rest(bone) + shift
 
-    def borrow_arm(self, other, side):
-        """Reprend à une autre pose tout un bras, de la clavicule aux doigts."""
-        self.local.update({b: r for b, r in other.local.items() if b.endswith(f".{side}") and any(s in b for s in ("Clavicle", "pperArm", "pperarm", "orearm", "Hand", "Finger"))})
-
     def rotate(self, bone, axis, degrees):
         """Tourne un os autour d'un axe de la scène."""
         self.turned(bone, turn(axis, degrees))

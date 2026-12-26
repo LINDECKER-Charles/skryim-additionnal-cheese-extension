@@ -1,18 +1,23 @@
-"""Shéogorath avachi sur son trône de fromages, une part à la main. Pose, prise et sourire viennent du jeu ; la part vient du mod."""
+"""Shéogorath assis sur son trône de fromages, une part à la main. Pose, prise et sourire viennent du jeu ; la part vient du mod."""
 import bmesh
 import bpy
 import numpy as np
+from mathutils import Matrix, Quaternion
 
 from . import bouchee, chevelure, matiere, modele
-from .pose import from_game, unit
+from .pose import from_game, turn, unit
 
 HEAD, EYES, BROWS = "MaleHeadBreton", "MaleEyesHumanBlind", "BrowsMaleHumanoid08"
 HAIR, HAIRLINE, BEARD, STUBBLE = "HairMaleNord14", "HairLineMaleNord14", "HumanBeard41", "HumanBeardMedium01_1bit"
-SMILE = {"MoodHappy": 1.0}                               # expression « Happy » du jeu, à la valeur que le moteur applique
-THRONE, EATING = ("special_jarlchairidlewr", 0.5), ("male/animobjectchaireatingidlevar2", 0.35)      # jarl affalé sur son trône ; homme assis qui porte sa nourriture à la bouche
-MOUTH = np.array((0.0, 9.6, 117.4))                      # entre les lèvres, tête au repos
-ALONG, UP = (-0.80, -0.28, 0.45), (0.45, 0.10, 0.90)       # la part, dans le repère du jeu : vers la bouche, et son épaisseur
-GAP, HOLD, ELBOW = 2.0, 8.5, -25                         # pointe devant les lèvres ; doigts en retrait de la pointe ; coude écarté du corps
+FACE = {"MoodHappy": 1.0, "MoodSurprise": 0.9, "BrowUpLeft": 0.4, "BlinkLeft": -0.25, "BlinkRight": -0.25}      # expressions du jeu, dosées pour sourire les yeux ouverts
+SEATED = ("male/animobjectchaireatingidlebase", 0.5)      # homme assis, buste droit, sa nourriture à la main
+TURN, NOD, TILT = 16, 3, 7                               # le corps de trois quarts ; la tête vers l'objectif, à peine baissée et penchée
+IRIS = (2.3, 4.7)                                        # contraste puis gain du dessin de l'œil : ses yeux d'aveugle ont un iris gris pâle, qui doit se lire de loin
+UNDER = -0.06                                            # dessous des cheveux, posé juste sur la peau : plus bas, le front lissé le recouvre
+BROW = (0, -12, 5)                                       # entre les sourcils, d'où les cheveux partent vers l'arrière
+CHEST = (6.0, 12.5, -11.5)                               # pointe de la part, depuis le milieu de la tête : devant le haut du torse, sous la barbe
+ALONG, UP = (-0.86, 0.10, 0.50), (0.48, 0.12, 0.87)        # la part, dans le repère du jeu : vers la pointe, et son épaisseur
+HOLD = 8.5                                               # doigts en retrait de la pointe
 CLEAR = 4.7                                              # hauteur des phalanges au-dessus du milieu de la part : demi-épaisseur et rayon d'un doigt
 HAND, FACES = "HandMaleBig3rd", "actors/character"
 HAIR_MAP, BEARD_MAP, BROW_MAP = f"{FACES}/hair/hairlong", f"{FACES}/beards/beardshort06", f"{FACES}/malebrows/malebrow_8"
@@ -20,11 +25,10 @@ OUTFIT_MAP, BOOTS_MAP = "clothes/sheogorath/sheogorath_outfit", "clothes/sheogor
 
 
 def seated(joints):
-    """La pose du jarl sur son trône, avec le bras droit de l'homme qui mange, tourné pour que la part reste visible."""
-    pose = from_game(joints, *THRONE)
-    pose.borrow_arm(from_game(joints, *EATING), "R")
+    """La pose de l'homme assis qui mange, telle quelle ; seuls changent le regard, tourné vers l'objectif, et la prise de la part."""
+    pose = from_game(joints, *SEATED)
+    look(pose)
     axes, tip = portion_frame(pose)
-    pose.rotate("NPC UpperArm.R", (0, 1, 0), ELBOW)
     for _ in range(4):
         held, _ = grip(pose)
         pose.turned("NPC Hand.R", axes @ held.T)
@@ -38,6 +42,14 @@ def seated(joints):
     return pose
 
 
+def look(pose):
+    """Tourne la tête vers l'objectif, pour moitié par le cou."""
+    wanted = turn((0, 0, 1), -TURN) @ turn((1, 0, 0), -NOD) @ turn((0, 1, 0), TILT)
+    for bone, share in (("NPC Neck", 0.5), ("NPC Head", 1.0)):
+        gap = Matrix((wanted @ pose.placed("NPC Head")[0].T).tolist()).to_quaternion()
+        pose.turned(bone, np.array(Quaternion().slerp(gap, share).to_matrix()))
+
+
 def phalanges(pose, finger):
     """Dernière articulation d'un doigt et son extrémité."""
     before, last = f"NPC Finger{finger}1.R", f"NPC Finger{finger}2.R"
@@ -46,16 +58,11 @@ def phalanges(pose, finger):
     return pose.position(last), rotation @ end + shift
 
 
-def mouth(pose):
-    rotation, shift = pose.placed("NPC Head")
-    return rotation @ MOUTH + shift
-
-
 def portion_frame(pose):
     """Axes de la part, de la croûte vers la pointe puis l'épaisseur en dernier, et place de sa pointe entamée."""
     along = unit(ALONG)
     up = unit(np.array(UP) - along * np.dot(UP, along))
-    return np.stack([along, np.cross(up, along), up], 1), mouth(pose) - along * GAP
+    return np.stack([along, np.cross(up, along), up], 1), pose.position("NPC Head") + CHEST
 
 
 def grip(pose):
@@ -68,7 +75,7 @@ def grip(pose):
 
 
 def carried(part, face, moved):
-    """Fait suivre à la barbe ou aux sourcils la peau qui les porte."""
+    """Fait suivre à la barbe, aux sourcils ou aux cheveux la peau qui les porte."""
     away = np.linalg.norm(part.points[:, None] - face[None], axis=2)
     near = np.argsort(away, 1)[:, :5]
     weights = 1 / (np.take_along_axis(away, near, 1) + 0.05) ** 2
@@ -160,12 +167,11 @@ class Figure:
             (HEAD, f"{FACES}/bretonmale/malehead_msn"), (HAND, f"{FACES}/male/malehands_1_msn"))}
         face = self.parts[HEAD].points.copy()
         for name, path in ((HEAD, modele.FACE_MORPHS), (EYES, modele.EYE_MORPHS)):
-            modele.expression(self.parts[name], path, SMILE)
-        for name in (BEARD, STUBBLE, BROWS):
+            modele.expression(self.parts[name], path, FACE)
+        for name in (BEARD, STUBBLE, BROWS, HAIR, HAIRLINE):
             carried(self.parts[name], face, self.parts[HEAD].points - face)
         self.pose = seated(joints)
         self.points = {name: facing(self.pose.deform(part)) for name, part in self.parts.items()}
-        self.head = facing(self.pose.position("NPC Head")[None])[0]
         self.portion = bouchee.portion()
         axes, tip = portion_frame(self.pose)
         self.points["portion"] = facing(modele.coordinates(self.portion.data) @ axes.T + tip)
@@ -173,10 +179,15 @@ class Figure:
     def mesh(self, name):
         return self.parts[name].object.data
 
+    def by_head(self, offset):
+        """Point attaché à la tête, donné tête droite face à la caméra : x vers la droite de l'image, -y vers l'avant."""
+        rotation = self.pose.placed("NPC Head")[0]
+        return facing((self.pose.position("NPC Head") + rotation @ (np.array(offset) * (-1, -1, 1)))[None])[0]
+
 
 def facing(points):
     """Le modèle du jeu regarde vers +Y, la caméra de l'affiche est du côté -Y ; l'origine passe sous le bassin."""
-    return np.asarray(points) * (-1, -1, 1) - (0, 0, 69.0)
+    return np.asarray(points) @ turn((0, 0, 1), 180 + TURN).T - (0, 0, 69.0)
 
 
 def build(scale):
@@ -185,7 +196,7 @@ def build(scale):
     cloth, boots = matiere.cloth("costume", OUTFIT_MAP, 2.7), matiere.cloth("bottes", BOOTS_MAP, 1.6, sheen=0.05, rough=(0.62, 0.3))
     face = matiere.skin("visage", f"{FACES}/male/malehead", figure.relief[HEAD], 19.0, f"{FACES}/male/maleheaddetail_age40")
     hands = matiere.skin("mains", f"{FACES}/male/malehands_1", figure.relief[HAND], 15.0)
-    for name, material, levels in (("Outfit", cloth, 2), ("Boots", boots, 2), (HEAD, face, 3), (HAND, hands, 2), (EYES, matiere.eye("yeux", f"{FACES}/eyes/eyeblind", 3.0), 2)):
+    for name, material, levels in (("Outfit", cloth, 2), ("Boots", boots, 2), (HEAD, face, 3), (HAND, hands, 2), (EYES, matiere.eye("yeux", f"{FACES}/eyes/eyeblind", IRIS), 2)):
         made.append(solid(name, figure.mesh(name), figure.points[name], material, scale, levels))
     modele.write(figure.portion.data, figure.points["portion"] * scale)
     return [*made, figure.portion, *hairs(figure, scale)]
@@ -193,10 +204,10 @@ def build(scale):
 
 def hairs(figure, scale):
     """Cheveux gris clair, barbe et sourcils : brins par-dessus, plaques du jeu dessous."""
-    crown, chin = figure.head + (0, -7, 11), figure.head + (0, -4, -2)
-    swept, grown = lambda p: p - crown, lambda p: p - chin + (0, -2, -5)
-    away = lambda p: p - (figure.head + (0, 1, 2))
-    sideways = lambda p: np.stack([np.sign(p[:, 0] - figure.head[0]), np.zeros(len(p)), np.full(len(p), 0.3)], 1)
+    head, brow, chin, skull = (figure.by_head(offset) for offset in ((0, 0, 0), BROW, (0, -4, -2), (0, 1, 2)))
+    swept, grown = lambda p: p - brow, lambda p: p - chin + (0, -2, -5)
+    away = lambda p: p - skull
+    sideways = lambda p: np.stack([np.sign(p[:, 0] - head[0]), np.zeros(len(p)), np.full(len(p), 0.3)], 1)
     grey = matiere.hair("cheveux", (0.20, 0.19, 0.18), (0.50, 0.48, 0.45), (0.80, 0.78, 0.74))
     white = matiere.hair("barbe", (0.24, 0.22, 0.20), (0.56, 0.53, 0.49), (0.84, 0.81, 0.76))
     made = []
@@ -208,8 +219,8 @@ def hairs(figure, scale):
         curves = chevelure.strands(card, count, length, away, seed=len(made) + 3, lift=lift)
         made.append(chevelure.hair_object(f"poils {name}", curves, material, scale, thickness))
         if name in (HAIR, HAIRLINE):
-            inner = figure.points[name] - 0.2 * np.stack([unit(v) for v in away(figure.points[name])])
-            made.append(solid(f"dessous {name}", figure.mesh(name), inner, matiere.undercoat(f"dessous {name}", texture, (0.10, 0.095, 0.09)), scale, 0))
+            inner = figure.points[name] - UNDER * np.stack([unit(v) for v in away(figure.points[name])])
+            made.append(solid(f"dessous {name}", figure.mesh(name), inner, matiere.undercoat(f"dessous {name}", texture, (0.10, 0.095, 0.09), 0.5), scale, 0))
     return made
 
 
