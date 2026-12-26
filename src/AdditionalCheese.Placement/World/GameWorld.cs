@@ -23,7 +23,8 @@ internal sealed class GameWorld
 
     /// <summary>Copie ce qui sert et referme chaque plugin aussitôt : une liste de 400 mods ne tient pas ouverte en mémoire.</summary>
     /// <param name="wanted">Cellules à lire ; les autres gardent leur fiche mais aucune référence.</param>
-    public GameWorld(LoadOrder order, Func<CellInfo, bool>? wanted = null)
+    /// <param name="ownersFrom">Correctif dont seuls les propriétaires rendus aux objets du jeu sont repris.</param>
+    public GameWorld(LoadOrder order, Func<CellInfo, bool>? wanted = null, string? ownersFrom = null)
     {
         _wanted = wanted ?? (_ => true);
         foreach (var plugin in order.Plugins)
@@ -49,6 +50,11 @@ internal sealed class GameWorld
                     Read(top, world.FormKey);
                 }
             }
+        }
+
+        if (ownersFrom is not null)
+        {
+            ReadOwners(ownersFrom);
         }
 
         foreach (var thing in _things.Values.OrderBy(t => t.Key.ModKey.FileName.String, StringComparer.Ordinal).ThenBy(t => t.Key.ID))
@@ -100,6 +106,18 @@ internal sealed class GameWorld
             var model = (record as IModeledGetter)?.Model?.File.GivenPath ?? (record as IArmorGetter)?.WorldModel?.Male?.Model?.File.GivenPath;
             var marker = record is not IIngestibleGetter and not IMiscItemGetter && (((ISkyrimMajorRecordGetter)record).MajorRecordFlagsRaw & 0x0080_0000) != 0;
             Bases[record.FormKey] = new BaseObject(record.FormKey, Signature(record), record.EditorID ?? "", marker ? null : model);
+        }
+    }
+
+    private void ReadOwners(string plugin)
+    {
+        using var mod = SkyrimMod.CreateFromBinaryOverlay(plugin, SkyrimRelease.SkyrimSE, English);
+        foreach (var placed in mod.EnumerateMajorRecords<IPlacedObjectGetter>())
+        {
+            if (Link(placed.Owner) is { } owner && owner.ModKey != mod.ModKey && _things.TryGetValue(placed.FormKey, out var thing))
+            {
+                _things[placed.FormKey] = thing with { Owner = owner, OwnerRank = placed.FactionRank };
+            }
         }
     }
 

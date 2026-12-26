@@ -24,7 +24,7 @@ internal sealed class Planter(Larder larder, Random random, IReadOnlyList<Cheese
     private readonly ILookup<FormKey, (Vector3 Origin, Pose Pose)> _occupied = occupied.ToLookup(p => p.CellKey, p =>
     {
         var origin = new Vector3(p.Position[0], p.Position[1], p.Position[2]);
-        return (origin, larder.PoseOf(p));
+        return (origin, larder.PoseOf(p, origin));
     });
 
     public Dictionary<Verdict, int> Verdicts { get; } = [];
@@ -68,8 +68,26 @@ internal sealed class Planter(Larder larder, Random random, IReadOnlyList<Cheese
             return null;
         }
 
-        var planted = new Planted(cheese, variant, new RestPoseAt(rest, found.Pose), stage.Surface, found.Anchor);
-        (_cells.TryGetValue(stage.Surface.Site.Cell, out var list) ? list : _cells[stage.Surface.Site.Cell] = []).Add(planted);
+        return Add(new Planted(cheese, variant, new RestPoseAt(rest, found.Pose), stage.Surface, found.Anchor));
+    }
+
+    /// <summary>Reprend un placement déjà figé s'il tient toujours sur cette surface.</summary>
+    public Planted? TryKeep(Stage stage, Cheese cheese, Anchor anchor, CheesePlacement placement)
+    {
+        if (!Allows(cheese, placement.Variant, stage.Surface.Kind))
+        {
+            return null;
+        }
+
+        var pose = larder.PoseOf(placement, stage.Surface.Origin);
+        return Judge(stage, pose) == Verdict.Accepte
+            ? Add(new Planted(cheese, placement.Variant, new RestPoseAt(larder[cheese, placement.Variant], pose), stage.Surface, anchor, placement))
+            : null;
+    }
+
+    private Planted Add(Planted planted)
+    {
+        (_cells.TryGetValue(planted.Site.Cell, out var list) ? list : _cells[planted.Site.Cell] = []).Add(planted);
         return planted;
     }
 

@@ -64,7 +64,7 @@ internal sealed class Pocket
             if (!solids.TryGetValue(t.Solid, out var index))
             {
                 solids[t.Solid] = index = carries.Count;
-                carries.Add(AnchorFinder.Carries(scene.Solids[t.Solid]));
+                carries.Add(Supports.Carries(scene.Solids[t.Solid], surface.Kind));
             }
 
             return new Triangle(t.A + shift, t.B + shift, t.C + shift, index);

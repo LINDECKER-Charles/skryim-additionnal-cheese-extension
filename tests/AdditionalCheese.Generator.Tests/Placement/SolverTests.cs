@@ -45,7 +45,7 @@ public sealed class SolverTests
         Assert.NotEmpty(added);
         Assert.All(added, p => Assert.DoesNotContain(
             occupied.Where(o => o.CellKey == p.Site.Cell),
-            o => p.Place.Pose.Clashes(At(o, p.Surface.Origin), 0)));
+            o => p.Place.Pose.Clashes(Larder.PoseOf(o, p.Surface.Origin), 0)));
     }
 
     [Fact]
@@ -55,12 +55,26 @@ public sealed class SolverTests
         Assert.Equal((p.Anchor.Owner, p.Anchor.OwnerRank), (placement.OwnerKey, placement.OwnerRank));
     });
 
+    [Fact]
+    public void Un_placement_fige_qui_tient_toujours_garde_sa_pose_et_son_identifiant()
+    {
+        List<CheesePlacement> frozen = [.. Solve(Seed, []).Select((p, i) => p.ToPlacement(i))];
+        var moved = frozen[0] with { Position = [frozen[0].Position[0] + 500, frozen[0].Position[1], frozen[0].Position[2]] };
+        var solver = Prepare(Seed + 1, []);
+
+        Assert.Equal([moved], solver.Keep([moved, .. frozen.Skip(1)]));
+        Assert.Equal(frozen.Skip(1).ToHashSet(), solver.Planter.All.Select(p => p.ToPlacement(0)).ToHashSet());
+    }
+
     private static List<Planted> Solve(int seed, IReadOnlyList<CheesePlacement> occupied)
     {
-        var solver = new Solver(Catalog, Larder, [.. Enumerable.Range(0, SiteCount).Select(Stage)], new Random(seed), occupied);
+        var solver = Prepare(seed, occupied);
         solver.Fill(Target);
         return [.. solver.Planter.All];
     }
+
+    private static Solver Prepare(int seed, IReadOnlyList<CheesePlacement> occupied) =>
+        new(Catalog, Larder, [.. Enumerable.Range(0, SiteCount).Select(Stage)], new Random(seed), occupied);
 
     /// <summary>Un étal de 120 unités au milieu de Blancherive, avec deux ancres dont une appartient à quelqu'un.</summary>
     private static Stage Stage(int index)
@@ -73,13 +87,7 @@ public sealed class SolverTests
             new(new FormKey(site.Cell.ModKey, (uint)(0x2001 + (2 * index))), origin + new Vector3(20, 0, 0), null, null),
         ];
         Pocket[] pockets = [new([.. Triangles(Block(new Vector3(0, 0, -4), new Vector3(120, 120, 4)), 0)], [true])];
-        return new Stage(new Surface(site, SurfaceKind.Etal, "Etal", 0, anchors), () => pockets);
-    }
-
-    private static Pose At(CheesePlacement placement, Vector3 origin)
-    {
-        var pose = Larder.PoseOf(placement);
-        return pose with { Contact = pose.Contact + new Vector3(placement.Position[0], placement.Position[1], placement.Position[2]) - origin };
+        return new Stage(new Surface(site, SurfaceKind.Etal, "SMarketStall01", 0, anchors), () => pockets);
     }
 
     private static IEnumerable<(Pose A, Pose B)> Pairs(List<Planted> planted) =>

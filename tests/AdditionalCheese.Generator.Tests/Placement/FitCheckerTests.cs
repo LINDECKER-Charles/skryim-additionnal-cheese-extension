@@ -35,6 +35,17 @@ public sealed class FitCheckerTests
     public void Un_objet_qui_ne_porte_pas_ne_sert_pas_de_support() =>
         Assert.Equal(Verdict.SurfaceInegale, Check(0, 0, Block(Vector3.Zero, new Vector3(40, 40, 0.2f))));
 
+    /// <summary>Même paroi à trois côtés : vue de face c'est une niche, vue de dos c'est l'intérieur d'un rocher ou d'une arche.</summary>
+    [Theory]
+    [InlineData(true, Verdict.Enferme)]
+    [InlineData(false, Verdict.Accepte)]
+    public void Un_fromage_pris_dans_un_decor_creux_est_refuse(bool fromBehind, object expected)
+    {
+        var walls = Block(new Vector3(0, 0, -2), new Vector3(44, 44, 44)).Corners.Chunk(3).Where(c => c.Any(p => p.X < 0) && c.Any(p => p.Z > 0));
+        var mesh = new TriangleMesh([.. walls.SelectMany(c => fromBehind ? c : c.Reverse())]);
+        Assert.Equal((Verdict)expected, Check(0, 0, mesh));
+    }
+
     [Fact]
     public void Un_volume_se_relit_tel_qu_il_a_ete_ecrit()
     {

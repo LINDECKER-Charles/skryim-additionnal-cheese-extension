@@ -8,9 +8,10 @@ namespace AdditionalCheese.Generator.Modules.Placement;
 
 /// <summary>Un fromage posé dans le monde. Position en unités de jeu, rotation en radians, comme dans une référence.</summary>
 /// <param name="Id">Clé stable du registre de FormID : cellule, objet voisin qui a servi de repère, rang autour de lui.</param>
-/// <param name="Owner">Propriétaire repris de l'objet voisin ; nul quand la cellule décide.</param>
+/// <param name="Owner">Propriétaire repris des objets voisins ; nul quand la cellule décide.</param>
 /// <param name="Hold">Châtellerie où le fromage est posé.</param>
 /// <param name="Place">Type de lieu : auberge, ferme, palais…</param>
+/// <param name="Support">EditorID du meuble qui porte le fromage.</param>
 internal sealed record CheesePlacement(
     string Id,
     string Cheese,
@@ -21,7 +22,8 @@ internal sealed record CheesePlacement(
     string? Owner,
     int? OwnerRank,
     string Hold,
-    string Place)
+    string Place,
+    string Support)
 {
     [JsonIgnore]
     public FormKey CellKey => FormKey.Factory(Cell);

@@ -42,12 +42,13 @@ internal sealed class Larder
 
     public RestPose this[Cheese cheese, CheeseVariant variant] => _poses[(cheese.Id, variant)];
 
-    /// <summary>Pose d'un placement déjà figé, relative à la position écrite dans le fichier.</summary>
-    public Pose PoseOf(CheesePlacement placement)
+    /// <summary>Pose d'un placement déjà figé, relative à une origine en repère monde.</summary>
+    public Pose PoseOf(CheesePlacement placement, Vector3 origin)
     {
         var rest = _poses[(placement.Cheese, placement.Variant)];
+        var at = new Vector3(placement.Position[0], placement.Position[1], placement.Position[2]);
         var turn = Matrix4x4.Transpose(rest.Tilt) * Convention.ToWorld(new Vector3(placement.Rotation[0], placement.Rotation[1], placement.Rotation[2]), 1, Vector3.Zero);
-        return new Pose(rest.Shape, new Vector3(0, 0, rest.Shape.Bottom - Pose.Clearance), MathF.Atan2(turn.M12, turn.M11));
+        return new Pose(rest.Shape, at - origin + new Vector3(0, 0, rest.Shape.Bottom - Pose.Clearance), MathF.Atan2(turn.M12, turn.M11));
     }
 
     /// <summary>Faux pour un modèle absent, ou trop instable pour être posé à la main.</summary>

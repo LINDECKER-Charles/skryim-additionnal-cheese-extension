@@ -14,6 +14,7 @@ public sealed class PlacementFilesTests
     private const string Jks = "placements-jk.json";
     private const int MinPlaces = 5;
     private const int LightBudget = 1500;
+    private const double MaxFloorShare = 0.01;
 
     private static readonly RepoPaths Paths = RepoPaths.Locate();
     private static readonly CheeseCatalog Catalog = CheeseCatalog.Load(Paths);
@@ -57,6 +58,17 @@ public sealed class PlacementFilesTests
     public void Aucune_cellule_n_est_surchargee(string file) => Assert.All(
         Read(file).GroupBy(p => p.Cell),
         g => Assert.True(g.Count() <= Math.Max(1, Taste.CellCap(Enum.Parse<PlaceKind>(g.First().Place, ignoreCase: true))), $"{g.Key} : {g.Count()}"));
+
+    /// <summary>Une table, un étal, une étagère, une caisse ; le sol seulement dans une ruine ou un repaire, et rarement.</summary>
+    [Theory]
+    [InlineData(Main)]
+    [InlineData(Jks)]
+    public void Chaque_fromage_est_pose_sur_un_support_admis(string file)
+    {
+        var placements = Read(file);
+        Assert.All(placements, p => Assert.True(Supports.KindOf(p.Support, Enum.Parse<PlaceKind>(p.Place, ignoreCase: true)) is not null, $"{p.Id} : {p.Support}"));
+        Assert.True(placements.Count(p => Supports.KindOf(p.Support) is null) <= placements.Count * MaxFloorShare);
+    }
 
     [Fact]
     public void Le_fichier_principal_ne_cite_que_les_masters_officiels() => Assert.All(

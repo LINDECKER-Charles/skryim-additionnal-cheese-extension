@@ -26,11 +26,12 @@ internal static class PrepareCommand
         var order = options.LoadOrder(configuration);
         var limit = TimeSpan.FromSeconds(options.Number("--seconds", 90));
 
+        // USSEP rend leur propriétaire à des vivres que le jeu a oubliés : un fromage libre au milieu serait à prendre sans vol.
         // La configuration source est lue en entier : il faut toutes les portes pour savoir quels lieux sont joignables.
         var source = options.Text("--source", Configurations.Vanilla);
         var first = configuration == source;
         var known = first ? null : ReadSites(folder);
-        var world = new GameWorld(order, known is null ? null : Neighbourhood(known));
+        var world = new GameWorld(order, known is null ? null : Neighbourhood(known), configuration == Configurations.Vanilla ? options["--ussep"] : null);
         var assets = new AssetLibrary(order, "meshes");
         log($"{configuration} lu : {order.Plugins.Count} plugins");
 
@@ -69,16 +70,16 @@ internal static class PrepareCommand
         return done == todo.Count ? Finished : Remaining;
     }
 
-    /// <summary>Lieux à vivres, relus d'une exécution à l'autre. Les cellules dont USSEP change les règles sont laissées de côté.</summary>
+    /// <summary>Lieux à vivres, relus d'une exécution à l'autre. Les cellules que disputent USSEP ou le Creation Club sont laissées de côté.</summary>
     private static List<Site> Sites(GameWorld world, AnchorFinder finder, string folder, CommandLine options, Action<string> log)
     {
         var classifier = new SiteClassifier(world);
         var sites = world.Cells.Values.Where(c => c.Things.Any(finder.Opens)).Select(classifier.Classify).OfType<Site>()
             .OrderBy(s => s.Cell.ToString(), StringComparer.Ordinal).ToList();
-        var disputed = options.Text("--source", Configurations.Vanilla) == Configurations.Vanilla ? Disputed(options) : [];
+        var disputed = options.Text("--source", Configurations.Vanilla) == Configurations.Vanilla ? Disputed(options, [.. sites.Select(s => s.Cell)]) : [];
         var found = sites.Count;
         sites.RemoveAll(s => disputed.Contains(s.Cell));
-        log($"{found} lieux avec vivres, {found - sites.Count} écartés : leur cellule est corrigée par USSEP");
+        log($"{found} lieux avec vivres, {found - sites.Count} écartés : USSEP ou le Creation Club corrige leur cellule");
         Directory.CreateDirectory(folder);
         File.WriteAllLines(Path.Combine(folder, SitesFile), sites.Select(s => world.Cells[s.Cell]).Select(c => $"{c.Key}\t{c.Worldspace}\t{c.Grid?.X}\t{c.Grid?.Y}"));
         return sites;
@@ -102,27 +103,35 @@ internal static class PrepareCommand
 
     /// <summary>
     /// Cellules dont USSEP corrige les règles de jeu : notre copie du parent, chargée après lui, annulerait la correction. Les
-    /// écarts d'ambiance restants sont rendus par le patch USSEP.
+    /// écarts d'ambiance restants sont rendus par le patch USSEP. Aucun patch ne rend ceux du Creation Club : la moindre différence écarte la cellule.
     /// </summary>
-    private static HashSet<FormKey> Disputed(CommandLine options)
+    private static HashSet<FormKey> Disputed(CommandLine options, HashSet<FormKey> sites)
     {
         var plugins = options.LoadOrder(Configurations.Ussep).Plugins;
+        var official = plugins.SkipLast(1).ToList();
+        var creations = Directory.EnumerateFiles(Path.GetDirectoryName(official[0])!, "cc*.es?").ToList();
         using var ussep = SkyrimMod.CreateFromBinaryOverlay(plugins[^1], SkyrimRelease.SkyrimSE);
-        var corrected = Cells(ussep).ToDictionary(c => c.FormKey);
-        var official = new Dictionary<FormKey, bool>();
-        foreach (var plugin in plugins.SkipLast(1))
+        var corrected = Cells(ussep).Where(c => sites.Contains(c.FormKey)).ToLookup(c => c.FormKey);
+        var overlays = creations.Select(c => SkyrimMod.CreateFromBinaryOverlay(c, SkyrimRelease.SkyrimSE)).ToList();
+        try
         {
-            using var mod = SkyrimMod.CreateFromBinaryOverlay(plugin, SkyrimRelease.SkyrimSE);
-            foreach (var cell in Cells(mod))
+            var extended = overlays.SelectMany(Cells).Where(c => sites.Contains(c.FormKey)).ToLookup(c => c.FormKey);
+            var agreed = new Dictionary<FormKey, bool>();
+            foreach (var master in official)
             {
-                if (corrected.TryGetValue(cell.FormKey, out var after))
+                using var mod = SkyrimMod.CreateFromBinaryOverlay(master, SkyrimRelease.SkyrimSE);
+                foreach (var cell in Cells(mod).Where(c => sites.Contains(c.FormKey)))
                 {
-                    official[cell.FormKey] = ParentComparer.SameRules(cell, after);
+                    agreed[cell.FormKey] = corrected[cell.FormKey].All(c => ParentComparer.SameRules(cell, c)) && extended[cell.FormKey].All(c => ParentComparer.Same(cell, c));
                 }
             }
-        }
 
-        return [.. official.Where(c => !c.Value).Select(c => c.Key)];
+            return [.. agreed.Where(c => !c.Value).Select(c => c.Key)];
+        }
+        finally
+        {
+            overlays.ForEach(o => o.Dispose());
+        }
     }
 
     private static IEnumerable<ICellGetter> Cells(ISkyrimModGetter mod) => mod.Cells.SelectMany(b => b.SubBlocks).SelectMany(s => s.Cells)

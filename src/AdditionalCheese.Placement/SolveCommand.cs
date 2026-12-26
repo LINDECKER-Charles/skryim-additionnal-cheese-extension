@@ -1,8 +1,8 @@
+using System.Globalization;
 using AdditionalCheese.Generator;
 using AdditionalCheese.Generator.Catalog;
 using AdditionalCheese.Generator.Modules.Placement;
 using AdditionalCheese.Placement.Solving;
-using Mutagen.Bethesda.Plugins;
 
 namespace AdditionalCheese.Placement;
 
@@ -18,6 +18,9 @@ internal static class SolveCommand
 
         var occupied = options.Text("--occupied", "") is { Length: > 0 } file ? PlacementFile.Read(file) : [];
         var solver = new Solver(catalog, larder, stages, new Random(options.Number("--seed", 1)), occupied);
+        var previous = options.Text("--keep", "") is { Length: > 0 } frozen ? PlacementFile.Read(frozen) : [];
+        var dropped = solver.Keep(previous);
+        log($"conservés : {previous.Count - dropped.Count}, à remplacer : {dropped.Count}");
         if (options.Number("--places", 5) is > 0 and var places)
         {
             solver.PlantLandmarks(Landmarks.Load());
@@ -25,23 +28,29 @@ internal static class SolveCommand
             solver.PlantMinimum(places);
             log($"minimum : {solver.Planter.All.Count()} fromages");
         }
+        else
+        {
+            solver.PlantEverySite();
+        }
 
         solver.Fill(options.Number("--count", 1000));
         log($"total : {solver.Planter.All.Count()} fromages");
         solver.Warnings.ForEach(log);
         log("essais : " + string.Join(", ", solver.Planter.Verdicts.OrderBy(v => v.Key).Select(v => $"{v.Key} {v.Value}")));
         Summary(solver.Planter.All.ToList(), log);
-        PlacementFile.Write(options["--out"], Export(solver.Planter.All));
+        PlacementFile.Write(options["--out"], Export(solver.Planter.All, previous));
         return 0;
     }
 
-    private static List<CheesePlacement> Export(IEnumerable<Planted> planted)
+    /// <param name="previous">Leurs identifiants ne sont jamais redonnés à un autre fromage.</param>
+    private static List<CheesePlacement> Export(IEnumerable<Planted> planted, IReadOnlyList<CheesePlacement> previous)
     {
-        var ranks = new Dictionary<(FormKey, FormKey), int>();
+        var ranks = previous.GroupBy(Planted.PrefixOf)
+            .ToDictionary(g => g.Key, g => g.Max(p => int.Parse(p.Id[g.Key.Length..], CultureInfo.InvariantCulture)));
         return [.. planted.Select(p =>
         {
-            var key = (p.Site.Cell, p.Anchor.Key);
-            return p.ToPlacement(ranks[key] = ranks.GetValueOrDefault(key) + 1);
+            var key = Planted.Prefix(p.Site.Cell, p.Anchor);
+            return p.ToPlacement(p.Kept is null ? ranks[key] = ranks.GetValueOrDefault(key) + 1 : 0);
         }).OrderBy(p => p.Id, StringComparer.Ordinal)];
     }
 

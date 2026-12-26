@@ -12,6 +12,8 @@ namespace AdditionalCheese.Placement.Solving;
 /// </summary>
 internal sealed class Solver
 {
+    private const int SiteAttempts = 40;
+
     private readonly IReadOnlyList<Cheese> _cheeses;
     private readonly Taste _taste;
     private readonly Planter _planter;
@@ -36,11 +38,36 @@ internal sealed class Solver
 
     public int Places(Cheese cheese) => _places.GetValueOrDefault(cheese.Id)?.Count ?? 0;
 
+    /// <summary>Repart de placements déjà figés : ceux qui tiennent toujours gardent leur place et leur identifiant.</summary>
+    /// <returns>Placements écartés, à remplacer.</returns>
+    public IReadOnlyList<CheesePlacement> Keep(IReadOnlyList<CheesePlacement> placements)
+    {
+        var cheeses = _cheeses.ToDictionary(c => c.Id);
+        var spots = _sites.SelectMany(s => s.Stages).SelectMany(s => s.Surface.Anchors.Select(a => (Stage: s, Anchor: a)))
+            .ToLookup(s => Planted.Prefix(s.Stage.Surface.Site.Cell, s.Anchor));
+        var dropped = new List<CheesePlacement>();
+        foreach (var placement in placements)
+        {
+            var kept = !cheeses.TryGetValue(placement.Cheese, out var cheese) ? default : spots[Planted.PrefixOf(placement)]
+                .Select(s => (s.Stage, Planted: _planter.TryKeep(s.Stage, cheese, s.Anchor, placement))).FirstOrDefault(k => k.Planted is not null);
+            if (kept.Planted is null)
+            {
+                dropped.Add(placement);
+                continue;
+            }
+
+            Count(kept.Stage, kept.Planted);
+        }
+
+        return dropped;
+    }
+
     public void PlantLandmarks(IReadOnlyDictionary<string, Regex[]> landmarks)
     {
         foreach (var cheese in _cheeses.Where(c => landmarks.ContainsKey(c.Id)))
         {
-            var planted = landmarks[cheese.Id].SelectMany(p => _sites.Where(s => p.IsMatch(s.Site.Name))).Any(s => Compose(s.Site, s.Stages, Math.Max(1, s.Cap), cheese));
+            var evoked = landmarks[cheese.Id].SelectMany(p => _sites.Where(s => p.IsMatch(s.Site.Name))).ToList();
+            var planted = evoked.Any(s => Holds(s.Site, cheese)) || evoked.Any(s => Compose(s.Site, s.Stages, Math.Max(1, s.Cap), cheese));
             if (!planted)
             {
                 Warnings.Add($"{cheese.Id} : aucun de ses lieux évoqués ne l'accueille");
@@ -65,6 +92,24 @@ internal sealed class Solver
         }
 
         Warnings.AddRange(_cheeses.Where(c => Places(c) < places).Select(c => $"{c.Id} : {Places(c)} endroits seulement"));
+    }
+
+    /// <summary>Une composition au moins par lieu : les petits étals se perdraient sinon au hasard du remplissage.</summary>
+    public void PlantEverySite()
+    {
+        foreach (var site in Shuffled([.. _sites.Where(s => _planter.In(s.Site.Cell).Count == 0)]))
+        {
+            var left = _cheeses.ToList();
+            for (var attempt = 0; attempt < SiteAttempts && Draw(left, c => _taste.Appeal(c, site.Site) * Demand(c)) is { } cheese; attempt++)
+            {
+                if (Compose(site.Site, site.Stages, site.Cap, cheese))
+                {
+                    break;
+                }
+
+                left.Remove(cheese);
+            }
+        }
     }
 
     public void Fill(int target)
@@ -165,10 +210,16 @@ internal sealed class Solver
             return null;
         }
 
-        _used[cheese.Id] = _used.GetValueOrDefault(cheese.Id) + 1;
-        _onSurface[stage.Surface] = _onSurface.GetValueOrDefault(stage.Surface) + 1;
-        (_places.TryGetValue(cheese.Id, out var cells) ? cells : _places[cheese.Id] = []).Add(planted.Site.Cell);
+        Count(stage, planted);
         return planted;
+    }
+
+    private void Count(Stage stage, Planted planted)
+    {
+        var id = planted.Cheese.Id;
+        _used[id] = _used.GetValueOrDefault(id) + 1;
+        _onSurface[stage.Surface] = _onSurface.GetValueOrDefault(stage.Surface) + 1;
+        (_places.TryGetValue(id, out var cells) ? cells : _places[id] = []).Add(planted.Site.Cell);
     }
 
     private int Room(Stage stage) => Taste.SurfaceCap(stage.Surface.Kind) - _onSurface.GetValueOrDefault(stage.Surface);

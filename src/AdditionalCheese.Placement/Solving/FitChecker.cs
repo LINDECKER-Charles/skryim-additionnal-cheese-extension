@@ -113,29 +113,32 @@ internal static class FitChecker
         return false;
     }
 
-    /// <summary>Au fond d'un meuble fermé ou sous un plancher, personne ne trouverait le fromage.</summary>
+    /// <summary>
+    /// Au fond d'un meuble fermé ou sous un plancher, personne ne trouverait le fromage ; pas plus qu'à l'intérieur d'un décor creux,
+    /// reconnu au dos de ses faces.
+    /// </summary>
     private static bool IsBuried(Pocket pocket, Pose pose)
     {
         var eye = new Vector3(pose.Center, pose.High + 1);
-        var open = 0;
+        var (open, inside) = (0, 0);
         for (var i = 0; i < SightRays; i++)
         {
             var (sin, cos) = MathF.SinCos(i * 2 * MathF.PI / SightRays);
             var direction = Vector3.Normalize(new Vector3(cos, sin, 0.25f));
-            var blocked = false;
+            var (nearest, back) = (SightDistance, false);
             foreach (var index in pocket.Within(Box.Around([eye, eye + (direction * SightDistance)])))
             {
-                if (Ray.Hits(eye, direction, pocket[index], out var distance) && distance < SightDistance)
+                if (Ray.Hits(eye, direction, pocket[index], out var distance) && distance < nearest)
                 {
-                    blocked = true;
-                    break;
+                    (nearest, back) = (distance, Vector3.Dot(pocket[index].Normal, direction) > 0);
                 }
             }
 
-            open += blocked ? 0 : 1;
+            open += nearest < SightDistance ? 0 : 1;
+            inside += back ? 1 : 0;
         }
 
-        return open < MinOpenRays;
+        return open < MinOpenRays || inside * 2 > SightRays;
     }
 
     private static bool Covers(in Triangle triangle, Vector2 at)
