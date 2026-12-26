@@ -18,7 +18,7 @@
   "cheeses": ["langres", "majorero", "valdeon"],
   "frame": {"eye": [0, -270, 36], "target": [0, 0, 36], "lens": 30, "shift": [0, -0.075], "focus": 188, "fstop": 0.3},
   "stage": {"deck": 180, "frost": [150, 260], "candles": [[-86, 8, 3.6, 25], [-74, 12, 3, 14], [33, 34, 3.6, 25], [20, 38, 3, 14]]},
-  "items": [["langres", -62, -78], ["langres_cut", -44, -72], ["langres_piece", -51, -95], ["majorero", -18, -66], ["majorero_cut", 9, -72], ["majorero_piece", -9, -95], ["valdeon", 36, -76], ["valdeon_cut", 60, -72], ["valdeon_piece", 48, -97]]
+  "items": [["langres", -62, -78], ["langres_cut", -44, -72], ["langres_piece", -51, -95], ["majorero", -18, -66], ["majorero_cut", 9, -72], ["majorero_piece", -9, -95], ["valdeon", 36, -76, -1], ["valdeon_cut", 60, -72, -0.5], ["valdeon_piece", 48, -97, -1]]
  },
  "effects": {
   "name": "7-effects", "title": "{effects} effects, {combinations} combinations", "columns": 7, "band": 0.61, "foot": 0.17,

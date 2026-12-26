@@ -160,16 +160,17 @@ def stand(plan, width):
 
 
 def table(plan, width):
-    """Fromages posés un à un sur les planches de l'affiche, au même sommet."""
+    """Fromages posés un à un sur les planches de l'affiche, au même sommet. Quatrième valeur facultative : la hauteur, négative quand une
+    feuille qui dépasse sous le fromage le soulève."""
     rng = random.Random(plan.get("seed", 4))
-    items = [(Item(text, -90, rng), x, y) for text, x, y in plan["items"]]
-    meshes = studio.take_models(i.model for i, _, _ in items)
+    items = [(Item(text, -90, rng), x, y, *(z or [0])) for text, x, y, *z in plan["items"]]
+    meshes = studio.take_models(item.model for item, *_ in items)
     montagne.build([commun.Platform(0, 500)], plan["stage"])
     camera = Camera(studio.frame({**plan["frame"], "size": plan["size"]}, width))
-    objects = [place(meshes, item, (x * U, y * U, 0)) for item, x, y in items]
+    objects = [place(meshes, item, (x * U, y * U, z * U)) for item, x, y, z in items]
     bpy.context.view_layer.update()
-    for i, (first, x, y) in enumerate(items):
-        for second, u, v in items[i + 1:]:
+    for i, (first, x, y, _) in enumerate(items):
+        for second, u, v, _ in items[i + 1:]:
             if not apart(first.outline, second.outline, Vector((u - x, v - y)) * U):
                 print(f"CHECK {first.text} touche {second.text}", flush=True)
     return [{"models": {o.name.split(".")[0]: camera.box(o)}} for o in objects]
