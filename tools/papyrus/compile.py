@@ -10,6 +10,7 @@ import json
 import os
 import pathlib
 import shutil
+import struct
 import subprocess
 import sys
 
@@ -19,6 +20,7 @@ STUBS = ROOT / "tools" / "papyrus" / "stubs"
 TRANSLATIONS = ROOT / "interface" / "translations"
 FLAGS = "TESV_Papyrus_Flags.flg"
 PLUGIN = "AdditionalCheese"
+NAMES_AT = 16        # en-tête d'un .pex : signature, version, jeu et date, puis trois textes précédés de leur longueur
 ASSORTMENT = SOURCES / "ACE_Assortment.psc"
 # Sans fichier pour sa langue, le jeu affiche les clés brutes : ces langues reçoivent la version anglaise.
 UNTRANSLATED = ("CHINESE", "CZECH", "GERMAN", "ITALIAN", "JAPANESE", "POLISH", "RUSSIAN", "SPANISH")
@@ -72,6 +74,14 @@ def compile_script(source, output, tools):
         sys.exit(f"{source.name} :\n{run.stdout}{run.stderr}")
 
 
+def anonymous(blob):
+    """Vide les noms d'utilisateur et de machine que le compilateur inscrit après celui de la source ; le jeu ne les lit pas."""
+    ends = [NAMES_AT]
+    for _ in range(3):
+        ends.append(ends[-1] + 2 + struct.unpack_from(">H", blob, ends[-1])[0])
+    return blob[:ends[1]] + bytes(4) + blob[ends[3]:]
+
+
 def install_translations(target):
     target.mkdir(parents=True, exist_ok=True)
     for file in TRANSLATIONS.glob(f"{PLUGIN}_*.txt"):
@@ -94,6 +104,8 @@ def main():
     tools = toolkit()
     for source in sorted(SOURCES.glob("*.psc")):
         compile_script(source, scripts, tools)
+        compiled = scripts / f"{source.stem}.pex"
+        compiled.write_bytes(anonymous(compiled.read_bytes()))
         shutil.copyfile(source, sources / source.name)
         print(source.stem)
     install_translations(data / "Interface" / "translations")
