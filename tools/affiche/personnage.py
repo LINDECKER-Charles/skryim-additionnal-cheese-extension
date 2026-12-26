@@ -1,6 +1,6 @@
-"""Construit Barnabé Croûtefolle et le range dans dist/affiche/intermediaires/barnabe.blend.
+"""Construit Shéogorath et le range dans dist/affiche/intermediaires/sheogorath.blend.
 
-blender --background --python fromager.py
+blender --background --python personnage.py
 
 Le fichier contient deux versions : le modèle du rendu, et des enveloppes légères, une par pièce, pour la simulation et les contrôles.
 """
@@ -15,7 +15,6 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import commun  # noqa: E402
 
 ENVELOPE = "enveloppe "
-COARSE = 4.0                  # les enveloppes ont des mailles quatre fois plus larges
 
 
 def placement(plan):
@@ -40,13 +39,15 @@ def load(plan, envelopes):
 
 
 def main():
-    from barnabe import assemblage      # tire tout l'atelier de sculpture, inutile à qui ne fait que charger le résultat
+    from sheogorath import assemblage      # lit les fichiers du jeu, inutiles à qui ne fait que charger le résultat
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    parts = assemblage.build(commun.UNIT)
-    envelopes = assemblage.sculpt(commun.UNIT, COARSE)
+    kept = assemblage.envelopes(commun.UNIT), assemblage.build(commun.UNIT)
+    envelopes, parts = kept
+    for obj in set(bpy.data.objects) - {*envelopes, *parts}:
+        bpy.data.objects.remove(obj)
     for obj in envelopes:
         obj.name = ENVELOPE + obj.name.split(".")[0]
-        obj.data.materials.clear()
+    bpy.data.orphans_purge(do_recursive=True)
     commun.WORK.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(commun.CHARACTER), compress=False)
     count = [sum(len(o.data.polygons) for o in group if o.type == "MESH") for group in (parts, envelopes)]

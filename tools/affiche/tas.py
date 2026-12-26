@@ -15,7 +15,7 @@ from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import commun  # noqa: E402
-import fromager  # noqa: E402
+import personnage  # noqa: E402
 import soutien  # noqa: E402
 from piles import GAP, Obstacle, Stack, ring, spread_out  # noqa: E402
 
@@ -114,7 +114,7 @@ def main():
     name = commun.script_args()[0]
     bpy.ops.wm.open_mainfile(filepath=str(commun.LIBRARY))
     plan = commun.composition(name)
-    fixed = fromager.load(plan, envelopes=True)
+    fixed = personnage.load(plan, envelopes=True)
     for model, matrix in soutien.throne(plan):
         fixed.append(bpy.data.objects.new("trône", bpy.data.objects[model].data))
         fixed[-1].matrix_world = matrix

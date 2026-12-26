@@ -8,7 +8,7 @@ import bpy
 import numpy as np
 
 import commun
-import fromager
+import personnage
 
 
 class MemoryCounters(ctypes.Structure):
@@ -44,7 +44,7 @@ class Pile:
         with bpy.data.libraries.load(str(commun.LIBRARY)) as (_, target):
             target.objects = wanted
         self.models = {obj.name: geometry(obj.data) for obj in target.objects}
-        for obj in fromager.load(commun.composition(name), envelopes=True):      # une entrée par pièce du personnage : chacune est fermée
+        for obj in personnage.load(commun.composition(name), envelopes=True):      # une entrée par pièce du personnage : chacune est fermée
             points, triangles = geometry(obj.data)
             self.models[obj.name] = points, triangles
             self.entries.append({"model": obj.name, "extra": True, "matrix": [v for row in obj.matrix_world[:3] for v in row]})

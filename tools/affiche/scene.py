@@ -12,7 +12,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import commun  # noqa: E402
 import controle  # noqa: E402
-import fromager  # noqa: E402
+import personnage  # noqa: E402
 import montagne  # noqa: E402
 
 U = commun.UNIT
@@ -101,7 +101,7 @@ def main():
     args = parser.parse_args(commun.script_args())
     plan = commun.composition(args.name)
     load_pile(args.name)
-    for part in fromager.load(plan, envelopes=False):
+    for part in personnage.load(plan, envelopes=False):
         bpy.context.scene.collection.objects.link(part)
     montagne.build(plan["platforms"], plan["stage"])
     frame(plan["frame"], args.largeur or plan["frame"]["size"][0])

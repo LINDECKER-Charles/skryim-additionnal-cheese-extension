@@ -40,15 +40,14 @@ def walls(plan):
 
 
 def throne(plan):
-    """Meules empilées sous le personnage, du premier gradin jusqu'à son siège."""
-    seat = plan.get("throne")
-    if not seat:
-        return []
-    placed, low, top = [], seat["from"] * U, seat["to"] * U
-    scale = (top - low) / sum(bpy.data.objects[m].dimensions.z for m in seat["stack"].split())
-    if abs(scale - 1) > 0.12:
-        raise SystemExit(f"trône : échelle de {scale:.2f}")
-    for index, model in enumerate(seat["stack"].split()):
-        placed.append((model, Matrix.Translation((seat["at"][0] * U, seat["at"][1] * U, low)) @ Matrix.Rotation(index * 1.9, 4, "Z") @ Matrix.Scale(scale, 4, (0, 0, 1))))
-        low += bpy.data.objects[model].dimensions.z * scale
+    """Piles fixes qui portent le personnage : son siège et son accoudoir, chacune étirée de moins de 12 % jusqu'à sa cote."""
+    placed = []
+    for pile in plan.get("throne", []):
+        models, low = pile["stack"].split(), pile["from"] * U
+        scale = (pile["to"] * U - low) / sum(bpy.data.objects[m].dimensions.z for m in models)
+        if abs(scale - 1) > 0.12:
+            raise SystemExit(f"trône, {pile['stack']} : échelle de {scale:.2f}")
+        for index, model in enumerate(models):
+            placed.append((model, Matrix.Translation((pile["at"][0] * U, pile["at"][1] * U, low)) @ Matrix.Rotation(index * 1.9, 4, "Z") @ Matrix.Scale(scale, 4, (0, 0, 1))))
+            low += bpy.data.objects[model].dimensions.z * scale
     return placed

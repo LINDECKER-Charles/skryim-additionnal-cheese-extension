@@ -108,9 +108,10 @@ def separation(a, b):
 
 
 def spread_out(stacks, platforms, obstacles):
-    """Écarte les piles qui se chevauchent, et les garde hors des gradins et des obstacles."""
+    """Écarte les piles qui se chevauchent, et les garde hors des gradins et des obstacles ; s'arrête quand plus rien ne se dénoue."""
+    least, since = math.inf, 0
     for turn in range(400):
-        clashes = []
+        clashes, strain = [], 0.0
         for i, a in enumerate(stacks):
             for b in stacks[i + 1:]:
                 if (a.center - b.center).length > (a.width + b.width):
@@ -119,6 +120,7 @@ def spread_out(stacks, platforms, obstacles):
                            key=lambda v: v.length, default=None)
                 if push:
                     clashes.append(f"{a.items[0].model}/{b.items[0].model}")
+                    strain += push.length
                     share = 0.5 if a.inner == b.inner else (0.8 if a.inner > b.inner else 0.2)      # la rangée extérieure cède
                     a.center -= push * share
                     b.center += push * (1 - share)
@@ -136,7 +138,9 @@ def spread_out(stacks, platforms, obstacles):
                 nearest = min((closest([p - axis for p in outline]).length for outline, low, _ in s.outlines() if z * U > low + 0.01), default=99)
                 if nearest < wall:
                     s.center += (s.center - axis).normalized() * (wall - nearest)
-        if not clashes:
+        if strain < least * 0.98:
+            least, since = strain, turn
+        if not clashes or turn - since > 60:
             break
     print(f"SPREAD {turn + 1} tours, {len(clashes)} chevauchements : {', '.join(clashes)}", flush=True)
 

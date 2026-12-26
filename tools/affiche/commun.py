@@ -8,7 +8,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 CATALOG, MESHES, BUILD = ROOT / "catalog", ROOT / "dist" / "Data" / "meshes" / "additionalcheese", ROOT / "work" / "build"
 WORK = ROOT / "dist" / "affiche" / "intermediaires"
 LAYOUTS = pathlib.Path(__file__).resolve().parent / "dispositions"
-LIBRARY, CHARACTER = WORK / "fromages.blend", WORK / "barnabe.blend"
+LIBRARY, CHARACTER = WORK / "fromages.blend", WORK / "sheogorath.blend"
 UNIT = 0.1                   # une unité de jeu (1,43 cm) en unités Blender : des fromages de 1 à 4, l'échelle que Bullet préfère
 
 
