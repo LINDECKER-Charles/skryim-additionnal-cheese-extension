@@ -13,6 +13,16 @@ Cent vrais fromages pour Skyrim Special Edition, du crottin à la meule de beauf
 - **Un menu de réglages** : quantité en vente, part de fromages venus d'ailleurs, part de fromages rares, types de marchands. En « Cave
   d'affineur », une courte tournée des marchands suffit pour réunir la collection.
 
+## En images
+
+![Trois fromages, chacun entier, entamé et en part, sur une table face aux montagnes](docs/images/nexus/2-whole-cut-wedge.jpg)
+
+![Les douze fromages de la Crevasse et les douze de Haafingar, avec leur nom en jeu et leur vrai nom](docs/images/nexus/4-the-reach-haafingar.jpg)
+
+![Les quarante effets et leurs icônes, avec les effets exacts de quatre fromages](docs/images/nexus/7-effects.jpg)
+
+![Six rendus de fromages posés dans les décors du jeu](docs/images/nexus/8-placed-in-the-world.jpg)
+
 ## Installation
 
 1. Installer l'archive avec Mod Organizer 2 ou Vortex.
