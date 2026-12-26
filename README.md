@@ -1,5 +1,7 @@
 # Additional Cheese
 
+![Shéogorath, affalé sur un trône de fromages, croque une part de Leyden parmi les cent fromages du mod](docs/images/affiche.jpg)
+
 Cent vrais fromages pour Skyrim Special Edition, du crottin à la meule de beaufort, chacun avec son modèle 3D, son terroir et ses effets.
 
 ## En jeu
@@ -40,4 +42,5 @@ python tools/package.py 1.0.0
 
 Les données, les règles de compatibilité et les patchs sont décrits dans [docs/architecture.md](docs/architecture.md).
 
-Aucun fichier du jeu ni d'un autre mod n'est présent dans ce dépôt.
+Aucun fichier du jeu ni d'un autre mod n'est présent dans ce dépôt. Shéogorath, sur l'affiche, est une image rendue à partir de son modèle
+dans Skyrim, propriété de Bethesda Softworks ; pour la refaire, `tools/affiche` lit ce modèle dans les archives du jeu, extraites à part.
