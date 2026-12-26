@@ -1,0 +1,38 @@
+{
+ "size": [1920, 1080],
+ "names": {"neufchatel": "Neufchâtel", "gouda": "Farmhouse Gouda", "pesto_gouda": "Green pesto Gouda", "sakura": "Sakura cheese", "mizithra": "Dry Mizithra", "labneh": "Labneh balls", "rushan": "Rushan (milk fan)"},
+ "regions": {"whiterun": "Whiterun", "rift": "The Rift", "falkreath": "Falkreath", "reach": "The Reach", "haafingar": "Haafingar", "hjaalmarch": "Hjaalmarch", "pale": "The Pale", "winterhold": "Winterhold", "eastmarch": "Eastmarch", "solstheim": "Solstheim", "caravane": "Khajiit Caravans"},
+ "poses": {"oscypek": ["/oscypek@80", "/oscypek_cut@80"]},
+ "horizons": {
+  "sommet": {"eye": [0, -560, 60], "target": [0, 0, 60], "lens": 34, "shift": [-0.05, 0.02]},
+  "crete": {"eye": [0, -560, 60], "target": [0, 0, 60], "lens": 20, "shift": [0.15, -0.105]}
+ },
+ "collection": [
+  {"name": "3-whiterun-the-rift", "title": "Whiterun & The Rift", "regions": ["whiterun", "rift"]},
+  {"name": "4-the-reach-haafingar", "title": "The Reach & Haafingar", "regions": ["reach", "haafingar"]},
+  {"name": "5-falkreath-to-winterhold", "title": "Falkreath to Winterhold", "regions": ["falkreath", "hjaalmarch", "pale", "winterhold"]},
+  {"name": "6-eastmarch-solstheim-caravans", "title": "Eastmarch, Solstheim & Caravans", "regions": ["eastmarch", "solstheim", "caravane"]}
+ ],
+ "cuts": {
+  "name": "2-whole-cut-wedge", "title": "Whole, cut, or by the wedge", "names_at": 968,
+  "cheeses": ["langres", "majorero", "valdeon"],
+  "frame": {"eye": [0, -270, 36], "target": [0, 0, 36], "lens": 30, "shift": [0, -0.075], "focus": 188, "fstop": 0.3},
+  "stage": {"deck": 180, "frost": [150, 260], "candles": [[-86, 8, 3.6, 25], [-74, 12, 3, 14], [33, 34, 3.6, 25], [20, 38, 3, 14]]},
+  "items": [["langres", -62, -78], ["langres_cut", -44, -72], ["langres_piece", -51, -95], ["majorero", -18, -66], ["majorero_cut", 9, -72], ["majorero_piece", -9, -95], ["valdeon", 36, -76], ["valdeon_cut", 60, -72], ["valdeon_piece", 48, -97]]
+ },
+ "effects": {
+  "name": "7-effects", "title": "{effects} effects, {combinations} combinations", "columns": 7, "band": 0.61, "foot": 0.17,
+  "examples": ["beaufort", "shanklish", "cotija", "sakura"]
+ },
+ "world": {
+  "name": "8-placed-in-the-world", "title": "{count} cheeses placed in the world", "line": "Renders of the actual placements",
+  "views": [
+   {"file": "vues/vanilla13_maisonnoble_rift_serre.png", "cell": "016BDE:Skyrim.esm", "light": 2.2, "caption": "A manor in The Rift", "cheeses": ["rushan", "caciocavallo", "pesto_gouda"]},
+   {"file": "vues/vanilla21_marche_solstheim_serre.png", "cell": "00EEB5:Dragonborn.esm", "light": 2.2, "caption": "A market on Solstheim", "cheeses": ["figue", "selles_sur_cher", "tilsiter", "gamalost"]},
+   {"file": "vues/vanilla04_auberge_whiterun_serre.png", "cell": "013870:Skyrim.esm", "light": 2.2, "caption": "An inn in Whiterun Hold", "cheeses": ["lancashire", "serra_estrela"]},
+   {"file": "vues/vanilla16_mine_falkreath_serre.png", "cell": "01B147:Skyrim.esm", "light": 2.2, "caption": "A mine in Falkreath Hold", "cheeses": ["pont_leveque", "valdeon"]},
+   {"file": "vues/vanilla05_caserne_haafingar_serre.png", "cell": "013A7B:Skyrim.esm", "light": 2.2, "caption": "Barracks in Haafingar", "cheeses": ["harzer", "canestrato"]},
+   {"file": "vues2/vanilla12_temple_eastmarch_serre.png", "cell": "016786:Skyrim.esm", "light": 1.8, "caption": "A temple in Eastmarch", "cheeses": ["neufchatel"]}
+  ]
+ }
+}
