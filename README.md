@@ -27,7 +27,10 @@ Cent vrais fromages pour Skyrim Special Edition, du crottin à la meule de beauf
 
 Le plugin est léger (ESL) et ne modifie aucun coffre ni aucune liste d'objets du jeu.
 
-**À savoir** : un marchand renouvelle ses fromages avec son stock. Ceux de ce mod que vous lui avez vendus partent avec l'ancien stock.
+**À savoir**
+
+- Le patch JK's Skyrim se place juste après `JKs Skyrim.esp` dans l'ordre de chargement. Plus bas, il annulerait des réglages d'autres mods.
+- Un marchand renouvelle ses fromages avec son stock. Ceux de ce mod que vous lui avez vendus partent avec l'ancien stock.
 
 ## Construire le mod
 
