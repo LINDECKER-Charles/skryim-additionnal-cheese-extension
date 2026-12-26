@@ -1,6 +1,6 @@
 # Additional Cheese
 
-![Shéogorath, affalé sur un trône de fromages, croque une part de Leyden parmi les cent fromages du mod](docs/images/affiche.jpg)
+![Shéogorath, assis sur un trône de fromages, une part de Leyden entamée à la main, parmi les cent fromages du mod](docs/images/affiche.jpg)
 
 Cent vrais fromages pour Skyrim Special Edition, du crottin à la meule de beaufort, chacun avec son modèle 3D, son terroir et ses effets.
 
