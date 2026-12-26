@@ -38,6 +38,7 @@ Cent vrais fromages pour Skyrim Special Edition, du crottin à la meule de beauf
 |---|---|
 | [SKSE64](https://skse.silverlock.org/) | nécessaire pour que les marchands se garnissent au bon moment |
 | [SkyUI](https://www.nexusmods.com/skyrimspecialedition/mods/12604) | nécessaire pour le menu de réglages |
+| [Inventory Interface Information Injector](https://www.nexusmods.com/skyrimspecialedition/mods/85702) | facultatif : icône de fromage dans l'inventaire de SkyUI |
 | USSEP | compatible, patch dans l'installateur |
 | JK's Skyrim | compatible, patch dans l'installateur : 100 fromages de plus sur ses étals et ses tables |
 
@@ -55,6 +56,7 @@ Il faut le jeu, le SDK .NET, Python et Blender avec PyNifly. Le plugin, les scri
 ```
 dotnet run --project src/AdditionalCheese.Generator
 python tools/papyrus/compile.py
+python tools/icone/icone.py
 dotnet test --solution AdditionalCheese.slnx
 python tools/package.py 1.0.0
 ```

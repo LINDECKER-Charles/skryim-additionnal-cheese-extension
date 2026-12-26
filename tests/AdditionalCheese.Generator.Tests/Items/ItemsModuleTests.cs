@@ -36,6 +36,14 @@ public sealed class ItemsModuleTests : IDisposable
     }
 
     [Fact]
+    public void Chaque_consommable_porte_le_mot_cle_de_son_icone()
+    {
+        var cheese = _context.Mod.Keywords.Single(k => k.EditorID == ConsumableFactory.CheeseKeyword);
+
+        Assert.All(_context.Mod.Ingestibles, i => Assert.Contains(cheese.FormKey, i.Keywords!.Select(k => k.FormKey)));
+    }
+
+    [Fact]
     public void Tous_les_liens_menent_a_un_enregistrement_et_aucun_effet_n_est_orphelin()
     {
         using var cache = _context.Mod.ToImmutableLinkCache();

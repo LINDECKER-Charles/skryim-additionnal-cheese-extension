@@ -76,6 +76,8 @@ class PackageTest(unittest.TestCase):
         self.write(data / "textures/additionalcheese/cheese.dds")
         self.write(data / "scripts/cheese.pex")
         self.write("papyrus/source/cheese.psc")
+        for file in package.ICON:
+            self.write(data / file)
         self.localized(package.PLUGIN)
         for patch in fomod.PATCHES:
             self.write(data / patch.plugin)
@@ -122,6 +124,13 @@ class PackageTest(unittest.TestCase):
             package.package(self.root, VERSION)
         self.assertIn(package.BANNER.as_posix(), str(failure.exception.code))
         self.assertEqual([], list(self.root.rglob("*.zip")))
+
+    def test_missing_icon_is_reported(self):
+        self.write(package.BANNER)
+        (self.root / package.DATA / package.ICON[0]).unlink()
+        with self.assertRaises(SystemExit) as failure:
+            package.package(self.root, VERSION)
+        self.assertIn(package.ICON[0].as_posix(), str(failure.exception.code))
 
 
 if __name__ == "__main__":

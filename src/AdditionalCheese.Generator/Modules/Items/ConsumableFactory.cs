@@ -8,15 +8,30 @@ using Noggog;
 namespace AdditionalCheese.Generator.Modules.Items;
 
 /// <summary>Crée le consommable d'une variante, sur le modèle des fromages vanilla (FoodCheeseWheel01A).</summary>
-internal sealed class ConsumableFactory(PluginContext context, FoodCatalog catalog, EffectFactory effects)
+internal sealed class ConsumableFactory
 {
+    /// <summary>Porté par tous les fromages du mod ; tools/icone s'en sert pour leur donner leur icône d'inventaire.</summary>
+    public const string CheeseKeyword = "ACE_FoodTypeCheese";
+
     private static readonly FormKey EatSound = FormKey.Factory("0CAF94:Skyrim.esm");
     private static readonly FormKey VendorItemFood = FormKey.Factory("08CDEA:Skyrim.esm");
 
+    private readonly PluginContext _context;
+    private readonly FoodCatalog _catalog;
+    private readonly EffectFactory _effects;
+    private readonly Keyword _cheese;
+
+    public ConsumableFactory(PluginContext context, FoodCatalog catalog, EffectFactory effects)
+    {
+        (_context, _catalog, _effects) = (context, catalog, effects);
+        _cheese = new Keyword(context.Registry.For(CheeseKeyword), SkyrimRelease.SkyrimSE) { EditorID = CheeseKeyword };
+        context.Mod.Keywords.Add(_cheese);
+    }
+
     public void Create(Cheese cheese, CheeseVariant variant)
     {
-        var serving = catalog.Serving(cheese, variant);
-        var item = new Ingestible(context.Item(cheese.Id, variant), SkyrimRelease.SkyrimSE)
+        var serving = _catalog.Serving(cheese, variant);
+        var item = new Ingestible(_context.Item(cheese.Id, variant), SkyrimRelease.SkyrimSE)
         {
             EditorID = cheese.EditorId(variant),
             Name = serving.Name,
@@ -25,19 +40,19 @@ internal sealed class ConsumableFactory(PluginContext context, FoodCatalog catal
             Weight = serving.Weight,
             Value = serving.Value,
             Flags = Ingestible.Flag.NoAutoCalc | Ingestible.Flag.FoodItem,
-            Keywords = [VendorItemFood.ToLink<IKeywordGetter>()],
+            Keywords = [VendorItemFood.ToLink<IKeywordGetter>(), _cheese.ToLink<IKeywordGetter>()],
         };
         item.ConsumeSound.SetTo(EatSound);
 
-        item.Effects.Add(Effect(FormKey.Factory(catalog.RestoreHealth), serving.Health));
+        item.Effects.Add(Effect(FormKey.Factory(_catalog.RestoreHealth), serving.Health));
         item.Effects.AddRange(serving.Doses.Select(dose => Effect(
-            effects.For(dose.Effect),
-            catalog.Effects[dose.Effect].Fraction ? dose.Magnitude / 100f : dose.Magnitude,
+            _effects.For(dose.Effect),
+            _catalog.Effects[dose.Effect].Fraction ? dose.Magnitude / 100f : dose.Magnitude,
             dose.Duration)));
 
         // Effets de satiété fournis par Update.esm : inertes sans le mode Survie, complétés par lui quand il est chargé.
-        item.Effects.Add(Effect(FormKey.Factory(catalog.Hunger[serving.Hunger])));
-        context.Mod.Ingestibles.Add(item);
+        item.Effects.Add(Effect(FormKey.Factory(_catalog.Hunger[serving.Hunger])));
+        _context.Mod.Ingestibles.Add(item);
     }
 
     private static Effect Effect(FormKey effect, float magnitude = 0, int duration = 0) => new()

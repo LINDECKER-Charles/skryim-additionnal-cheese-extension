@@ -69,6 +69,12 @@ les scripts de `papyrus/source` garnissent les coffres.
 `python tools/papyrus/compile.py` écrit `ACE_Assortment.psc` depuis le catalogue, compile, puis range scripts et traductions dans
 `dist/Data`. À relancer après toute modification de `marchands.json`.
 
+## Icône d'inventaire
+
+SkyUI n'a pas d'icône de fromage, et la sienne ne se complète pas sans remplacer ses fichiers. Chaque consommable porte donc le mot-clé
+`ACE_FoodTypeCheese`, et `python tools/icone/icone.py` écrit dans `dist/Data` l'icône et la règle qui l'associe à ce mot-clé pour Inventory
+Interface Information Injector. Sans ce mod, les deux fichiers sont inertes.
+
 ## Placement
 
 `catalog/placements.json` et `placements-jk.json` sont calculés par `src/AdditionalCheese.Placement`, puis versionnés.
