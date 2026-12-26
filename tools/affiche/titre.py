@@ -39,6 +39,19 @@ def letters(size, draw_text):
     return mask
 
 
+def engrave(image, heading, under, size, top, bottom):
+    """Peint deux masques de texte : le titre en or, de top à bottom, et le reste en crème, sur une ombre large puis serrée."""
+    both = Image.fromarray(np.maximum(np.asarray(heading), np.asarray(under)))
+    for radius, opacity in ((0.03, 0.55), (0.004, 0.6)):                 # lisible sur l'aurore
+        shadow = both.filter(ImageFilter.GaussianBlur(size * radius * 8)).point(lambda v: min(255, int(v * 1.5 * opacity)))
+        image.paste((6, 10, 26), mask=shadow)
+    ramp = np.clip((np.arange(image.height) - top) / (bottom - top), 0, 1)[:, None, None] ** 1.6
+    gold = Image.fromarray(np.broadcast_to(np.array(CREAM) * (1 - ramp) + np.array(HONEY) * ramp, (image.height, image.width, 3)).astype(np.uint8))
+    image.paste(gold, mask=heading)
+    image.paste(SOFT, mask=under)
+    return image
+
+
 def write(image, settings):
     """Pose le titre ; settings = [x, y, largeur] du bloc en fractions d'image, ancré au centre ou à gauche."""
     width, height = image.size
@@ -58,16 +71,15 @@ def write(image, settings):
         d.text((x, foot + size * 0.52), LINE, font=line, anchor=anchor, fill=255)
 
     heading, under = letters(image.size, draw_title), letters(image.size, draw_line)
-    both = Image.fromarray(np.maximum(np.asarray(heading), np.asarray(under)))
-    for radius, opacity in ((0.03, 0.55), (0.004, 0.6)):                 # ombre large puis serrée : lisible sur l'aurore
-        shadow = both.filter(ImageFilter.GaussianBlur(size * radius * 8)).point(lambda v: min(255, int(v * 1.5 * opacity)))
-        image.paste((6, 10, 26), mask=shadow)
-    top, bottom = y - size * 0.75, foot + size * 0.1
-    ramp = np.clip((np.arange(height) - top) / (bottom - top), 0, 1)[:, None, None] ** 1.6
-    gold = Image.fromarray(np.broadcast_to(np.array(CREAM) * (1 - ramp) + np.array(HONEY) * ramp, (height, width, 3)).astype(np.uint8))
-    image.paste(gold, mask=heading)
-    image.paste(SOFT, mask=under)
-    return image
+    return engrave(image, heading, under, size, y - size * 0.75, foot + size * 0.1)
+
+
+def save_web(image, path, limit=WEB_LIMIT):
+    """JPEG de la meilleure qualité qui tienne sous la limite."""
+    for quality in range(92, 60, -2):
+        image.save(path, quality=quality, optimize=True, progressive=True)
+        if path.stat().st_size < limit:
+            break
 
 
 def export(image, name):
@@ -76,10 +88,7 @@ def export(image, name):
         path.parent.mkdir(parents=True, exist_ok=True)
     image.save(target, optimize=True)
     light = image.resize((1600, round(1600 * image.height / image.width)), Image.LANCZOS) if image.width > 1600 else image
-    for quality in range(92, 60, -2):
-        light.save(web, quality=quality, optimize=True, progressive=True)
-        if web.stat().st_size < WEB_LIMIT:
-            break
+    save_web(light, web)
     print(f"EXPORTED {target.relative_to(commun.ROOT)} {image.size}, {web.relative_to(commun.ROOT)} {web.stat().st_size // 1024} Ko")
 
 

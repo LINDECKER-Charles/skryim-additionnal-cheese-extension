@@ -28,15 +28,22 @@ def smoothed(model):
     return mesh
 
 
+def take_models(names):
+    """Vide la bibliothèque ouverte ; rend un maillage lissé par modèle demandé."""
+    scene = bpy.context.scene
+    if scene.rigidbody_world:
+        bpy.ops.rigidbody.world_remove()
+    meshes = {model: smoothed(bpy.data.objects[model]) for model in sorted(set(names))}
+    for o in list(scene.collection.objects):
+        bpy.data.objects.remove(o)
+    return meshes
+
+
 def load_pile(name):
     """Ouvre la bibliothèque et n'y laisse que le tas ; rend les objets posés, qui se partagent un maillage par modèle."""
     bpy.ops.wm.open_mainfile(filepath=str(commun.LIBRARY))
     scene, layout = bpy.context.scene, commun.read_json(commun.LAYOUTS / f"{name}.json")
-    if scene.rigidbody_world:
-        bpy.ops.rigidbody.world_remove()
-    meshes, placed = {model: smoothed(bpy.data.objects[model]) for model in sorted({e["model"] for e in layout["cheeses"]})}, []
-    for o in list(scene.collection.objects):
-        bpy.data.objects.remove(o)
+    meshes, placed = take_models(e["model"] for e in layout["cheeses"]), []
     for index, entry in enumerate(layout["cheeses"]):
         obj, m = bpy.data.objects.new(f"fromage_{index:03}_{entry['model']}", meshes[entry["model"]]), entry["matrix"]
         obj.matrix_world = Matrix((m[:4], m[4:8], m[8:], (0, 0, 0, 1)))
@@ -91,6 +98,15 @@ def quality(samples):
     use_gpu(scene)
 
 
+def shoot(image):
+    render = bpy.context.scene.render
+    render.image_settings.file_format = "PNG" if str(image).endswith(".png") else "JPEG"
+    render.image_settings.quality = 92
+    render.filepath = str(pathlib.Path(image).resolve())
+    bpy.ops.render.render(write_still=True)
+    print(f"RENDERED {render.filepath} mémoire max {controle.peak_memory():.1f} Go", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("name")
@@ -110,11 +126,7 @@ def main():
     if args.region:
         render.use_border = render.use_crop_to_border = True
         render.border_min_x, render.border_min_y, render.border_max_x, render.border_max_y = args.region
-    render.image_settings.file_format = "PNG" if args.image.endswith(".png") else "JPEG"
-    render.image_settings.quality = 92
-    render.filepath = str(pathlib.Path(args.image).resolve())
-    bpy.ops.render.render(write_still=True)
-    print(f"RENDERED {render.filepath} mémoire max {controle.peak_memory():.1f} Go", flush=True)
+    shoot(args.image)
 
 
 if __name__ == "__main__":
