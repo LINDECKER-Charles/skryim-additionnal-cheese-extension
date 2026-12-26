@@ -76,11 +76,16 @@ les scripts de `papyrus/source` garnissent les coffres.
 1. `prepare` lit une configuration de jeu (vanilla, avec USSEP, avec USSEP et JK's Skyrim, ou un profil MO2 en lecture seule), cellule par
    cellule, et range la géométrie utile dans un dossier de travail. Elle rend le code 2 tant qu'il en reste.
 2. `solve` choisit les poses. Un fromage n'est gardé que s'il repose à plat, sans rien traverser, dans toutes les configurations. Même
-   graine, même résultat.
+   graine, même résultat. `--keep <fichier>` repart d'un résultat précédent : une pose encore valable garde sa place et son identifiant.
+   À utiliser dès qu'une version est publiée.
 
-Le dossier de travail contient de la géométrie du jeu : il reste hors de git. Une pose reprend le propriétaire de l'objet voisin, pour que
-voler un fromage soit un vol là où voler l'assiette d'à côté en est un. Les cellules dont USSEP change les règles (propriétaire, serrure,
-zone de rencontre) sont évitées.
+Le dossier de travail contient de la géométrie du jeu : il reste hors de git.
+
+- **Supports** : seuls les tables, comptoirs, étals, étagères et tonneaux de `Supports.cs` portent un fromage. Un décor inconnu est refusé.
+- **Propriétaire** : celui de la majorité des objets posés à côté, pour que prendre un fromage soit un vol là où prendre l'assiette voisine
+  en est un.
+- **Cellules évitées** : celles dont USSEP change les règles (propriétaire, serrure, zone de rencontre) et celles que modifie le Creation
+  Club, car notre copie du parent annulerait leur correction.
 
 ## Installateur
 

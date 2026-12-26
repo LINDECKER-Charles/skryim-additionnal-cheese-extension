@@ -21,7 +21,7 @@ Cent vrais fromages pour Skyrim Special Edition, du crottin à la meule de beauf
 | [SKSE64](https://skse.silverlock.org/) | nécessaire pour que les marchands se garnissent au bon moment |
 | [SkyUI](https://www.nexusmods.com/skyrimspecialedition/mods/12604) | nécessaire pour le menu de réglages |
 | USSEP | compatible, patch dans l'installateur |
-| JK's Skyrim | compatible, patch dans l'installateur : 140 fromages de plus sur ses étals |
+| JK's Skyrim | compatible, patch dans l'installateur : 100 fromages de plus sur ses étals et ses tables |
 
 Le plugin est léger (ESL) et ne modifie aucun coffre ni aucune liste d'objets du jeu.
 
