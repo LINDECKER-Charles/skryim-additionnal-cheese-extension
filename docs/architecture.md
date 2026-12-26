@@ -77,7 +77,8 @@ les scripts de `papyrus/source` garnissent les coffres.
    cellule, et range la géométrie utile dans un dossier de travail. Elle rend le code 2 tant qu'il en reste.
 2. `solve` choisit les poses. Un fromage n'est gardé que s'il repose à plat, sans rien traverser, dans toutes les configurations. Même
    graine, même résultat. `--keep <fichier>` repart d'un résultat précédent : une pose encore valable garde sa place et son identifiant.
-   À utiliser dès qu'une version est publiée.
+   À utiliser dès qu'une version est publiée, et toujours pour `placements-jk.json`, qui vient de deux passes : la graine seule ne le refait
+   pas.
 
 Le dossier de travail contient de la géométrie du jeu : il reste hors de git.
 
