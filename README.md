@@ -21,7 +21,13 @@ Cent vrais fromages pour Skyrim Special Edition, du crottin à la meule de beauf
 
 ![Les quarante effets et leurs icônes, avec les effets exacts de quatre fromages](docs/images/nexus/7-effects.jpg)
 
+![Carte de Bordeciel et de Solstheim, avec le nombre de fromages posés dans chaque lieu](docs/images/nexus/9-cheese-map.jpg)
+
+![Carte des soixante-quinze marchands, par ville et par châtellerie](docs/images/nexus/10-merchant-map.jpg)
+
 ![Six rendus de fromages posés dans les décors du jeu](docs/images/nexus/8-placed-in-the-world.jpg)
+
+![Six rendus de fromages posés dans des auberges, des marchés et une boutique](docs/images/nexus/11-shops-inns-markets.jpg)
 
 ## Installation
 
@@ -55,5 +61,6 @@ python tools/package.py 1.0.0
 
 Les données, les règles de compatibilité et les patchs sont décrits dans [docs/architecture.md](docs/architecture.md).
 
-Aucun fichier du jeu ni d'un autre mod n'est présent dans ce dépôt. Shéogorath, sur l'affiche, est une image rendue à partir de son modèle
-dans Skyrim, propriété de Bethesda Softworks ; pour la refaire, `tools/affiche` lit ce modèle dans les archives du jeu, extraites à part.
+Aucun fichier du jeu ni d'un autre mod n'est présent dans ce dépôt. Shéogorath, les icônes d'effets et de châtelleries, le relief des cartes
+et les décors sont des images tirées de Skyrim, propriété de Bethesda Softworks ; la planche de JK's Skyrim montre aussi les décors de ce
+mod. Pour les refaire, `tools/affiche` lit les archives du jeu, extraites à part.
