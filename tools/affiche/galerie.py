@@ -64,7 +64,7 @@ class Studio:
     def render(self, name, plan):
         """Image et repères, ramenés à la taille finale."""
         text = json.dumps(plan, ensure_ascii=False, sort_keys=True)
-        code = b"".join((HERE / f).read_bytes() for f in ("presentoir.py", "scene.py", "piles.py", "montagne.py", "decor.py", "matieres.py"))
+        code = "".join((HERE / f).read_text("utf8") for f in ("presentoir.py", "scene.py", "piles.py", "montagne.py", "decor.py", "matieres.py")).encode()
         state = repr((self.quality, commun.LIBRARY.stat().st_mtime_ns)).encode()
         stamp = hashlib.sha256(text.encode() + code + state).hexdigest()[:10]
         image = self.work / f"{name}_{stamp}.png"
