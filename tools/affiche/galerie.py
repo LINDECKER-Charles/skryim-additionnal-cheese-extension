@@ -28,7 +28,7 @@ PER_ROW = 7
 WIDE = 22                    # au-delà, la meule est montrée entamée plutôt qu'accompagnée de sa part
 HEADING, SMALLEST = 250, 18
 CREAM, SOFT, AMBER = (255, 246, 226), (214, 196, 166), (245, 196, 81)
-INK = (27, 34, 39)
+NIGHT = (17, 20, 33)
 
 
 class Catalog:
@@ -109,11 +109,22 @@ class Page:
         self.stamp(titre.letters(self.image.size, lambda d: d.text(at, text, font=face, anchor=anchor, fill=255)), color, shadow)
         return face.getlength(text)
 
-    def icon(self, mask, at, size, color=CREAM, shadow=0.8):
-        """Icône centrée sur at."""
-        layer = Image.new("L", self.image.size)
-        layer.paste(mask.resize((size, size), Image.LANCZOS), (round(at[0] - size / 2), round(at[1] - size / 2)))
-        self.stamp(layer, color, shadow)
+    def icon(self, picture, at, size, shadow=0.8):
+        """Icône du jeu, dans ses couleurs, centrée sur at."""
+        picture = picture.resize((size, size), Image.LANCZOS)
+        corner = round(at[0] - size / 2), round(at[1] - size / 2)
+        if shadow:
+            halo = Image.new("L", (size + 28, size + 28))
+            halo.paste(picture.getchannel("A"), (14, 14))
+            halo = halo.filter(ImageFilter.GaussianBlur(4)).point(lambda v: min(255, int(v * 1.6 * shadow)))
+            self.image.paste((8, 6, 8), (corner[0] - 14, corner[1] - 12), halo)
+        self.image.paste(picture, corner, picture)
+
+    def medal(self, picture, at, radius, color):
+        """Icône d'effet sur un fond de nuit cerclé de la teinte de sa famille."""
+        self.disc(at, radius, color)
+        self.disc(at, radius - 3, NIGHT)
+        self.icon(picture, at, round(radius * 1.62), 0)
 
     def stamp(self, mask, color, shadow):
         box = mask.getbbox()
@@ -165,7 +176,7 @@ def dim(image, strength):
 class Gallery:
     def __init__(self, plan, studio, views, draft):
         self.plan, self.studio, self.views, self.draft = plan, studio, views, draft
-        self.catalog, self.icons, self.size = Catalog(plan), icones.masks(160), tuple(plan["size"])
+        self.catalog, self.icons, self.size = Catalog(plan), icones.load(160), tuple(plan["size"])
 
     def horizon(self, name):
         image, _ = self.studio.render(name, {"kind": "horizon", "size": self.size, "frame": self.plan["horizons"][name]})
@@ -234,7 +245,7 @@ class Gallery:
     def heading(self, page, mark, region):
         x, top, _, bottom = mark["heading"]
         middle, name, center = (max(top, 150) + bottom) / 2, self.plan["regions"][region], x + (HEADING - 20) / 2
-        page.icon(self.icons[f"r-{region}"], (center, middle - 34), 68, AMBER)
+        page.icon(self.icons[f"r-{region}"], (center, middle - 44), 92)
         lines = wrap(name, titre.font(38, 750), HEADING - 30)
         for k, line in enumerate(lines):
             page.text((center, middle + 24 + 34 * k), line, 38, 750, span=HEADING - 24)
@@ -251,11 +262,10 @@ class Gallery:
         wide = (self.size[0] - 2 * left) / columns
         for index, (key, effect) in enumerate(sorted(catalog.effects.items(), key=lambda e: list(catalog.families).index(e[1]["famille"]))):
             x, y = left + wide * (index % columns), top + pitch * (index // columns) + 30
-            page.disc((x + 30, y), 28, catalog.families[effect["famille"]])
-            page.icon(self.icons[key], (x + 30, y), 36, INK, 0)
-            lines = wrap(effect["nom"], titre.font(25, 600), wide - 76)
+            page.medal(self.icons[key], (x + 32, y), 35, catalog.families[effect["famille"]])
+            lines = wrap(effect["nom"], titre.font(25, 600), wide - 84)
             for k, line in enumerate(lines):
-                page.text((x + 68, y + (k - (len(lines) - 1) / 2) * 25), line, 25, 600, anchor="lm", span=wide - 76)
+                page.text((x + 78, y + (k - (len(lines) - 1) / 2) * 25), line, 25, 600, anchor="lm", span=wide - 84)
         for cid, mark in zip(plan["examples"], marks, strict=True):
             self.tag(page, mark, cid)
             self.example(page, mark, cid)
@@ -272,10 +282,9 @@ class Gallery:
         left, y = (x0 + x1 - max(face.getlength(line) for *_, lines in told for line in lines) - 56) / 2, y + 44
         for key, color, lines in told:
             middle = y + 13 * (len(lines) - 1)
-            page.disc((left + 22, middle), 22, color)
-            page.icon(self.icons[key], (left + 22, middle), 28, INK, 0)
+            page.medal(self.icons[key], (left + 22, middle), 28, color)
             for line in lines:
-                page.text((left + 56, y), line, 24, 500, anchor="lm")
+                page.text((left + 62, y), line, 24, 500, anchor="lm")
                 y += 26
             y += 24
 
