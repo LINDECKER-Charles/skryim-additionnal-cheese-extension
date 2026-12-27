@@ -1,13 +1,14 @@
 """Assemble la page des effets, un seul fichier hors ligne : vignettes, icônes, polices et valeurs du catalogue.
 
-Usage : python tools/effets/make_effects.py [--previews work/build] [--out dist/effets/index.html]
+Usage : python tools/effets/make_effects.py [--previews work/build] [--icons work/icones] [--out dist/effets/index.html]
+
+Les icônes des effets et des régions sont celles du jeu, construites par tools/affiche/icones.py.
 """
 import argparse
 import base64
 import io
 import json
 import pathlib
-import xml.etree.ElementTree as ElementTree
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
@@ -15,10 +16,10 @@ from PIL import Image
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-SVG = "{http://www.w3.org/2000/svg}"
 VARIANTS = ("whole", "cut", "piece")
 NICHE = np.array([122, 118, 117], np.float32)      # teinte du fond des rendus, reprise par la niche de la page
 THUMB, MARGIN, FEATHER = (280, 176), 14, 18
+ICON = 96
 
 
 def read(name):
@@ -80,25 +81,28 @@ def thumbnails(preview, variants):
     return {v: crop(pixels, mask, a, b, background) for v, a, b in zip(variants, edges, edges[1:])}
 
 
-def icons(effects, holds):
-    """Planche d'icônes ; refuse un effet ou une région sans icône, et une icône qui ne sert à rien."""
-    source = (HERE / "icons.svg").read_text("utf8")
-    drawn = {s.get("id") for s in ElementTree.fromstring(source).iter(f"{SVG}symbol")}
-    drawn = {i for i in drawn if not i.startswith("ui-")}
-    expected = set(effects) | {f"r-{h}" for h in holds}
-    if drawn != expected:
-        raise SystemExit(f"Icônes manquantes : {sorted(expected - drawn)} ; sans effet : {sorted(drawn - expected)}")
-    return source
+def icons(folder, effects, holds):
+    """Une classe CSS par effet et par région ; refuse celui qui n'a pas d'icône."""
+    names = [*effects, *(f"r-{h}" for h in holds)]
+    if missing := [n for n in names if not (folder / f"{n}.png").exists()]:
+        raise SystemExit(f"Icônes à construire (python tools/affiche/icones.py) : {', '.join(missing)}")
+    rules = []
+    for name in names:
+        buffer = io.BytesIO()
+        Image.open(folder / f"{name}.png").convert("RGBA").resize((ICON, ICON), Image.LANCZOS).save(buffer, "WEBP", quality=85, method=6)
+        rules.append(f".j-{name} {{ background-image: url({data_uri(buffer.getvalue(), 'image/webp')}); }}")
+    return "\n".join(rules)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--previews", type=pathlib.Path, default=ROOT / "work" / "build")
+    parser.add_argument("--icons", type=pathlib.Path, default=ROOT / "work" / "icones")
     parser.add_argument("--out", type=pathlib.Path, default=ROOT / "dist" / "effets" / "index.html")
     args = parser.parse_args()
 
     food, terroir, sheets = read("effets"), read("terroir"), read("cheeses")
-    symbols = icons(food["effets"], terroir["holds"])
+    pictures = icons(args.icons, food["effets"], terroir["holds"])
     servings = {s["id"]: food["fromages"][s["id"]] for s in sheets}
     order = {cid: [v for v in VARIANTS if v in servings[cid]["variantes"]] for cid in servings}
     with ProcessPoolExecutor(4) as pool:
@@ -114,7 +118,7 @@ def main():
             "variantes": {v: {**servings[s["id"]]["variantes"][v], "image": images[s["id"]][v]} for v in order[s["id"]]},
         } for s in sheets],
     }
-    page = (HERE / "template.html").read_text("utf8").replace("<!--ICONES-->", symbols)
+    page = (HERE / "template.html").read_text("utf8").replace("<!--ICONES-->", (HERE / "icons.svg").read_text("utf8")).replace("/*ICONES DU JEU*/", pictures)
     for font in ("titre", "texte", "texte-gras"):
         page = page.replace(f"/*{font}*/", data_uri((HERE / "fonts" / f"{font}.woff2").read_bytes(), "font/woff2"))
     page = page.replace("/*DATA*/{}", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))

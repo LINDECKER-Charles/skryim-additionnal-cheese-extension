@@ -30,15 +30,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 :focus-visible { outline: 3px solid var(--beurre); outline-offset: 3px; border-radius: 6px; }
 svg.i { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .p { fill: currentColor; }
+.jeu { display: inline-block; flex: none; width: 1.7em; height: 1.7em; background: center / contain no-repeat; }
+/*ICONES DU JEU*/
 
-/* Écu : un disque plein par bienfait, un anneau tireté par contrepartie. */
+/* Écu : l'image du jeu sur fond de nuit, cerclée de la teinte de sa famille ; anneau tireté pour une contrepartie. */
 .ecu { --c: var(--contrepartie); display: grid; place-items: center; width: var(--t, 40px); height: var(--t, 40px); border-radius: 50%; flex: none;
-  background: var(--c); color: var(--encre); box-shadow: inset 0 0 0 2px #0003, inset 0 2px 0 2px #fff6; }
-.ecu svg.i { width: 64%; height: 64%; }
+  background: #111421; border: 3px solid var(--c); }
+.ecu .jeu { width: 88%; height: 88%; }
 [data-f=vitalite] .ecu { --c: var(--vitalite); } [data-f=abri] .ecu { --c: var(--abri); } [data-f=combat] .ecu { --c: var(--combat); }
 [data-f=ruse] .ecu { --c: var(--ruse); } [data-f=savoir] .ecu { --c: var(--savoir); } [data-f=arcanes] .ecu { --c: var(--arcanes); }
 [data-f=voyage] .ecu { --c: var(--voyage); }
-[data-f=contrepartie] .ecu { background: none; color: var(--c); box-shadow: none; border: 2px dashed var(--c); }
+[data-f=contrepartie] .ecu { border-style: dashed; }
 
 /* Râtelier : légende et filtre à la fois. */
 .ratelier { display: flex; flex-wrap: wrap; gap: 12px; padding-bottom: 28px; }
@@ -57,7 +59,7 @@ svg.i { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-
 .groupe button:hover { background: #ffffff1c; }
 .groupe button[aria-pressed=true] { background: var(--beurre); color: var(--encre); font-weight: 800; }
 .regions button { padding: 0 8px; font-size: 1.1rem; }
-.regions span { display: none; }
+.regions span:not(.jeu) { display: none; }
 .regions button[aria-pressed=true] span { display: inline; font-size: 1rem; }
 .cherche { display: flex; align-items: center; gap: 8px; background: var(--ivoire); color: var(--encre); border-radius: 10px; padding: 0 10px; flex: 1 1 170px; max-width: 280px; }
 .cherche:focus-within { outline: 3px solid var(--beurre); outline-offset: 2px; }
@@ -69,7 +71,6 @@ svg.i { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-
 
 .region { padding-top: 28px; }
 .region > h2 { display: flex; align-items: center; gap: 12px; font-size: 2.3rem; margin-bottom: 14px; }
-.region > h2 svg.i { color: var(--beurre); stroke-width: 1.6; }
 .etagere { display: grid; grid-template-columns: repeat(auto-fill, minmax(228px, 1fr)); gap: 22px 16px; }
 .fromage { display: flex; flex-direction: column; background: var(--creux); border-radius: 100px 100px 12px 12px; }
 .niche { position: relative; display: grid; place-items: end center; height: 178px; padding: 18px 22px 0; border-radius: 100px 100px 0 0; overflow: hidden; background: var(--niche); width: 100%; }
@@ -162,6 +163,7 @@ const etat = { effet: null, region: null, rarete: null, portion: "whole", texte:
 
 const $ = id => document.getElementById(id);
 const icone = id => `<svg class="i" aria-hidden="true"><use href="#${id}"/></svg>`;
+const jeu = id => `<span class="jeu j-${id}" aria-hidden="true"></span>`;
 const texte = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const plat = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 const nombre = n => n.toLocaleString("fr-FR");
@@ -174,7 +176,7 @@ function don(dose, commune) {
   const nom = `<small>${texte(e.libelle)}</small>`;
   const bref = dose.duree && dose.duree !== commune ? `<span class="bref">${icone("ui-duree")}${duree(dose.duree)}</span>` : "";
   return `<li data-f="${e.famille}"><button type="button" data-effet="${dose.effet}"${etat.effet === dose.effet ? " data-vise" : ""}>
-    <span class="ecu">${icone(dose.effet)}</span><span>${valeur ? `<strong>${valeur}</strong>` : ""}${nom}</span>${bref}</button></li>`;
+    <span class="ecu">${jeu(dose.effet)}</span><span>${valeur ? `<strong>${valeur}</strong>` : ""}${nom}</span>${bref}</button></li>`;
 }
 
 function carte(f) {
@@ -199,7 +201,7 @@ function affiche() {
   const retenus = DATA.fromages.filter(visible), rang = f => Object.keys(RARETES).indexOf(f.rarete);
   $("etageres").innerHTML = Object.entries(DATA.regions).map(([id, nom]) => {
     const ici = retenus.filter(f => f.region === id).sort((a, b) => rang(b) - rang(a));
-    return ici.length ? `<section class="region"><h2>${icone(`r-${id}`)}${texte(nom)}</h2><div class="etagere">${ici.map(carte).join("")}</div></section>` : "";
+    return ici.length ? `<section class="region"><h2>${jeu(`r-${id}`)}${texte(nom)}</h2><div class="etagere">${ici.map(carte).join("")}</div></section>` : "";
   }).join("");
   $("bilan").textContent = !retenus.length ? "Aucun fromage ici. Retirez un filtre."
     : `${retenus.length} fromage${retenus.length > 1 ? "s" : ""}${etat.effet ? ` : ${DATA.effets[etat.effet].libelle}` : ""}`;
@@ -210,10 +212,10 @@ function affiche() {
 const bouton = (cle, valeur, contenu, extra = "") => `<button type="button" data-cle="${cle}" data-valeur="${valeur}" ${extra}>${contenu}</button>`;
 $("ratelier").innerHTML = Object.entries(DATA.familles).map(([f, nom]) => `<section class="famille" data-f="${f}"><h2>${texte(nom)}</h2><div>${
   Object.entries(DATA.effets).filter(([, e]) => e.famille === f).map(([id, e]) =>
-    bouton("effet", id, `<span class="ecu">${icone(id)}</span>${texte(e.libelle)}`, `class="effet" title="${compte(id)} fromages"`)).join("")}</div></section>`).join("");
+    bouton("effet", id, `<span class="ecu">${jeu(id)}</span>${texte(e.libelle)}`, `class="effet" title="${compte(id)} fromages"`)).join("")}</div></section>`).join("");
 $("parts").innerHTML = Object.entries(PORTIONS).map(([k, n]) => bouton("portion", k, icone(`ui-${k}`) + n)).join("");
 $("raretes").innerHTML = Object.entries(RARETES).map(([k, n]) => bouton("rarete", k, trous(k) + n)).join("");
-$("regions").innerHTML = Object.entries(DATA.regions).map(([k, n]) => bouton("region", k, `${icone(`r-${k}`)}<span>${texte(n)}</span>`, `title="${texte(n)}" aria-label="${texte(n)}"`)).join("");
+$("regions").innerHTML = Object.entries(DATA.regions).map(([k, n]) => bouton("region", k, `${jeu(`r-${k}`)}<span>${texte(n)}</span>`, `title="${texte(n)}" aria-label="${texte(n)}"`)).join("");
 
 document.addEventListener("click", ({ target }) => {
   const filtre = target.closest("[data-cle]"), don = target.closest("[data-effet]"), niche = target.closest(".niche");
