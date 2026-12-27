@@ -24,15 +24,86 @@
   "name": "7-effects", "title": "{effects} effects, {combinations} combinations", "columns": 7, "band": 0.61, "foot": 0.17,
   "examples": ["beaufort", "shanklish", "cotija", "sakura"]
  },
- "world": {
-  "name": "8-placed-in-the-world", "title": "{count} cheeses placed in the world", "line": "Renders of the actual placements",
-  "views": [
-   {"file": "vues/vanilla13_maisonnoble_rift_serre.png", "cell": "016BDE:Skyrim.esm", "light": 2.2, "caption": "A manor in The Rift", "cheeses": ["rushan", "caciocavallo", "pesto_gouda"]},
-   {"file": "vues/vanilla21_marche_solstheim_serre.png", "cell": "00EEB5:Dragonborn.esm", "light": 2.2, "caption": "A market on Solstheim", "cheeses": ["figue", "selles_sur_cher", "tilsiter", "gamalost"]},
-   {"file": "vues/vanilla04_auberge_whiterun_serre.png", "cell": "013870:Skyrim.esm", "light": 2.2, "caption": "An inn in Whiterun Hold", "cheeses": ["lancashire", "serra_estrela"]},
-   {"file": "vues/vanilla16_mine_falkreath_serre.png", "cell": "01B147:Skyrim.esm", "light": 2.2, "caption": "A mine in Falkreath Hold", "cheeses": ["pont_leveque", "valdeon"]},
-   {"file": "vues/vanilla05_caserne_haafingar_serre.png", "cell": "013A7B:Skyrim.esm", "light": 2.2, "caption": "Barracks in Haafingar", "cheeses": ["harzer", "canestrato"]},
-   {"file": "vues2/vanilla12_temple_eastmarch_serre.png", "cell": "016786:Skyrim.esm", "light": 1.8, "caption": "A temple in Eastmarch", "cheeses": ["neufchatel"]}
-  ]
+ "world": [
+  {
+   "name": "8-placed-in-the-world", "title": "{count} cheeses placed in the world", "line": "Renders of the actual placements",
+   "views": [
+    {"file": "vues/vanilla13_maisonnoble_rift_serre.png", "cell": "016BDE:Skyrim.esm", "light": 2.2, "caption": "Snow-Shod Manor, Riften", "cheeses": ["rushan", "caciocavallo", "pesto_gouda"]},
+    {"file": "vues/vanilla21_marche_solstheim_serre.png", "cell": "00EEB5:Dragonborn.esm", "light": 2.2, "caption": "Raven Rock market", "cheeses": ["figue", "selles_sur_cher", "tilsiter", "gamalost"]},
+    {"file": "vues/vanilla04_auberge_whiterun_serre.png", "cell": "013870:Skyrim.esm", "light": 2.2, "caption": "Frostfruit Inn, Rorikstead", "cheeses": ["lancashire", "serra_estrela"]},
+    {"file": "vues/vanilla16_mine_falkreath_serre.png", "cell": "01B147:Skyrim.esm", "light": 2.2, "caption": "Bilegulch Mine, Falkreath Hold", "cheeses": ["pont_leveque", "valdeon"]},
+    {"file": "vues/vanilla05_caserne_haafingar_serre.png", "cell": "013A7B:Skyrim.esm", "light": 2.2, "caption": "Penitus Oculatus Outpost, Dragon Bridge", "cheeses": ["harzer", "canestrato"]},
+    {"file": "vues2/vanilla12_temple_eastmarch_serre.png", "cell": "016786:Skyrim.esm", "light": 1.8, "caption": "Hall of the Dead, Windhelm", "cheeses": ["neufchatel"]}
+   ]
+  },
+  {
+   "name": "11-shops-inns-markets", "title": "{count} in shops, inns and markets", "line": "Renders of the actual placements", "places": ["boutique", "auberge", "marche"],
+   "views": [
+    {"file": "vues3/p01_banneredmare_serre.png", "cell": "01605E:Skyrim.esm", "light": 2.2, "caption": "The Bannered Mare, Whiterun", "cheeses": ["gouda", "caboc"]},
+    {"file": "vues3/p04_solitude_market_serre.png", "cell": "037EE7:Skyrim.esm", "light": 2.2, "caption": "Solitude market", "cheeses": ["leyden", "caciocavallo", "cotija"]},
+    {"file": "vues3/p07_riften_market_serre.png", "cell": "042245:Skyrim.esm", "light": 2.2, "caption": "Riften market", "cheeses": ["taleggio", "neufchatel", "reblochon"]},
+    {"file": "vues3/p10_candlehearth_serre.png", "cell": "016789:Skyrim.esm", "light": 2.2, "caption": "Candlehearth Hall, Windhelm", "cheeses": ["raclette", "afuegal_pitu"]},
+    {"file": "vues3/p05_whiterun_market_serre.png", "cell": "01A27A:Skyrim.esm", "light": 2.2, "caption": "Whiterun market", "cheeses": ["olivet_foin", "fiore_sardo", "gaperon"]},
+    {"file": "vues/vanilla22_boutique_whiterun_serre.png", "cell": "0165B7:Skyrim.esm", "light": 2.2, "caption": "The Drunken Huntsman, Whiterun", "cheeses": ["gouda", "graukase", "castelmagno"]}
+   ]
+  },
+  {
+   "name": "12-homes-farms-palaces", "title": "{count} in homes, farms, mills and palaces", "line": "Renders of the actual placements", "places": ["maison", "ferme", "moulin", "palais", "maisonnoble"],
+   "views": [
+    {"file": "vues3/p02_dragonsreach_serre.png", "cell": "0165A3:Skyrim.esm", "light": 2.2, "caption": "Dragonsreach, Whiterun", "cheeses": ["salers", "gaperon"]},
+    {"file": "vues3/p03_bluepalace_serre.png", "cell": "016A04:Skyrim.esm", "light": 2.2, "caption": "Blue Palace, Solitude", "cheeses": ["mahon", "tete_de_moine"]},
+    {"file": "vues/vanilla03_palais_eastmarch_serre.png", "cell": "01677C:Skyrim.esm", "light": 2.2, "caption": "Palace of the Kings, Windhelm", "cheeses": ["vasterbotten"]},
+    {"file": "vues/vanilla08_moulin_pale_serre.png", "cell": "01620B:Skyrim.esm", "light": 2.2, "caption": "Aeri's House, Anga's Mill", "cheeses": ["belper_knolle"]},
+    {"file": "vues2/m03_ferme_haafingar_serre.png", "cell": "0161F7:Skyrim.esm", "light": 2.2, "caption": "Katla's Farm, near Solitude", "cheeses": ["harzer"]},
+    {"file": "vues2/h01_beaufort_serre.png", "cell": "016E00:Skyrim.esm", "light": 2.2, "caption": "Treasury House, Markarth", "cheeses": ["beaufort"]}
+   ]
+  },
+  {
+   "name": "13-guilds-tombs-strongholds", "title": "{count} where you least expect them", "line": "Guilds, forts, temples, lairs, strongholds, docks, camps and mines", "places": ["guilde", "fort", "temple", "repaire", "orques", "port", "caserne", "parjures", "camp", "mine", "ruine", "crypte"],
+   "views": [
+    {"file": "vues3/p11_arcanaeum_serre.png", "cell": "013810:Skyrim.esm", "light": 2.6, "caption": "The Arcanaeum, College of Winterhold", "cheeses": ["brunost", "gamalost", "chhurpi"]},
+    {"file": "vues/vanilla23_guilde_rift_serre.png", "cell": "016BD0:Skyrim.esm", "light": 2.2, "caption": "The Ragged Flagon - Cistern, Riften", "cheeses": ["crottin", "hereford_hop"]},
+    {"file": "vues2/vanilla11_orques_reach_serre.png", "cell": "06E2AC:Skyrim.esm", "light": 2.2, "caption": "Mor Khazgur Cellar", "cheeses": ["livarot", "herve"]},
+    {"file": "vues/vanilla20_parjures_reach_serre.png", "cell": "04401B:Skyrim.esm", "light": 2.2, "caption": "Druadach Redoubt", "cheeses": ["double_gloucester", "formaggio_fossa"]},
+    {"file": "vues/vanilla15_port_haafingar_serre.png", "cell": "04F83D:Skyrim.esm", "light": 2.2, "caption": "East Empire Company Warehouse", "cheeses": ["lancashire", "leyden", "wagasi"]},
+    {"file": "vues/vanilla19_crypte_pale_serre.png", "cell": "015261:Skyrim.esm", "light": 2.6, "caption": "Hillgrund's Tomb", "cheeses": ["gamalost"]}
+   ]
+  },
+  {
+   "name": "14-jks-skyrim", "title": "{count} more with JK's Skyrim", "line": "Optional patch, included in the installer", "placements": "placements-jk",
+   "views": [
+    {"file": "vues2/g04_vendeaume_serre.png", "cell": "052580:Skyrim.esm", "light": 2.2, "caption": "Windhelm market", "cheeses": ["gaperon", "gouda", "murol"]},
+    {"file": "vues2/g01_blancherive_serre.png", "cell": "01A276:Skyrim.esm", "light": 2.2, "caption": "Whiterun", "cheeses": ["clochette", "passendale", "saint_nectaire"]},
+    {"file": "vues2/g02_solitude_serre.png", "cell": "037EE7:Skyrim.esm", "light": 2.2, "caption": "Solitude market", "cheeses": ["ragusano", "livarot", "pecorino_romano"], "box": [0.1, 0.18, 0.92, 1]},
+    {"file": "vues2/g16_morthal_serre.png", "cell": "0093BD:Skyrim.esm", "light": 2.2, "caption": "Morthal", "cheeses": ["varskes_suris", "harzer", "kashkaval"]},
+    {"file": "vues2/i02_kashkaval_serre.png", "cell": "037EE7:Skyrim.esm", "light": 2.6, "caption": "Solitude", "cheeses": ["kashkaval", "neufchatel", "tilsiter"]},
+    {"file": "vues2/g12_aubetoile_bureau_serre.png", "cell": "003AC5:JKs Skyrim.esp", "light": 2.2, "caption": "Captain's Cabin, Dawnstar", "cheeses": ["passendale"]}
+   ]
+  }
+ ],
+ "cities": {"Whiterun": "whiterun", "Riften": "rift", "Falkreath": "falkreath", "Markarth": "reach", "Solitude": "haafingar", "Morthal": "hjaalmarch", "Dawnstar": "pale", "Winterhold": "winterhold", "Windhelm": "eastmarch", "Raven Rock": "solstheim"},
+ "atlas": {
+  "maps": {
+   "tamriel": {"box": [0, 0, 1920, 1080], "center": [22, 5.5], "scale": 13.2, "light": 0.95},
+   "solstheim": {"box": [1470, 770, 1848, 1052], "center": [13.4, 11.5], "scale": 12.6, "light": 0.95, "name": "Solstheim"}
+  },
+  "placed": {
+   "name": "9-cheese-map", "title": "{count} cheeses to find in the world", "line": "{places} places across Skyrim and Solstheim, from farmhouse tables to jarls' feasts",
+   "unit": 3.5, "named": 7, "legend": {"sizes": [1, 10, 50, 100], "text": "cheeses per place"},
+   "panel": {"left": 1420, "right": 1880, "top": 170, "step": 58}
+  },
+  "sold": {
+   "name": "10-merchant-map", "title": "{count} merchants sell them",
+   "line": "{auberge} inns and taverns, {general} general traders, {apothicaire} apothecaries, {etal} market stalls, {caravane} Khajiit caravans",
+   "unit": 13, "named": 1, "road": "On the road", "panel": {"left": 1420, "right": 1880, "top": 180, "step": 52},
+   "legend": {"sizes": [1, 4, 8], "text": "merchants per town, {patched} of them only with JK's Skyrim", "tent": "Khajiit caravan camp"},
+   "towns": {
+    "Blancherive": "Whiterun", "Rivebois": "Riverwood", "Rorikbourg": "Rorikstead", "Faillaise": "Riften", "Fort-Ivar": "Ivarstead", "Largashbur": "Largashbur",
+    "Épervine": "Falkreath", "Markarth": "Markarth", "Vieux-Hroldan": "Old Hroldan", "Mor Khazgur": "Mor Khazgur", "Dushnikh Yal": "Dushnikh Yal",
+    "Solitude": "Solitude", "Pondragon": "Dragon Bridge", "Morthal": "Morthal", "Aubétoile": "Dawnstar", "Auberge de la Porte nocturne": "Nightgate Inn",
+    "Fortdhiver": "Winterhold", "Vendeaume": "Windhelm", "Bosquet de Kyne": "Kynesgrove", "Narzulbur": "Narzulbur",
+    "Corberoc": "Raven Rock", "Thirsk": "Thirsk Mead Hall", "Village skaal": "Skaal Village", "Tel Mithryn": "Tel Mithryn"
+   }
+  }
  }
 }

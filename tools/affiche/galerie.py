@@ -1,12 +1,13 @@
 """Galerie de la page Nexus et du README, dans docs/images/nexus.
 
-python tools/affiche/galerie.py [banniere|coupes|collection|effets|monde ...] [--essai] [--vues <dossier>] [--travail <dossier>] [--lanceur <commande>]
+python tools/affiche/galerie.py [banniere|coupes|collection|effets|monde|carte ...] [--essai] [--vues <dossier>] [--travail <dossier>] [--lanceur <commande>]
 
 Sans nom, toutes les images. Lit la bibliothèque de fromages d'affiche.py (étape « modeles ») et le catalogue, d'où viennent noms, effets et
 chiffres. « monde » assemble des vues déjà rendues, prises dans --vues. Depuis un worktree, la variable CHEESE_DATA désigne le dépôt qui porte
 dist/ et work/. Un rendu dont la partition n'a pas changé est repris de --travail.
 """
 import argparse
+import collections
 import hashlib
 import json
 import math
@@ -16,6 +17,7 @@ import re
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
+import carte
 import commun
 import icones
 import titre
@@ -142,6 +144,13 @@ class Page:
         mask = Image.new("L", (side * 4, side * 4))
         ImageDraw.Draw(mask).ellipse((0, 0, side * 4 - 1, side * 4 - 1), fill=255)
         self.image.paste(color, (round(at[0] - radius), round(at[1] - radius)), mask.resize((side, side), Image.LANCZOS))
+
+    def bar(self, at, length, thick, color):
+        """Barre à bout arrondi, posée sur sa ligne de départ."""
+        mask = Image.new("L", (round(length) * 4, thick * 4))
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, mask.width - 1, mask.height - 1), thick * 2 - 2, fill=255, corners=(False, True, True, False))
+        self.image.paste((9, 9, 14), (round(at[0]) - 2, round(at[1]) - 2, round(at[0] + length) + 2, round(at[1]) + thick + 2))
+        self.image.paste(color, (round(at[0]), round(at[1])), mask.resize((round(length), thick), Image.LANCZOS))
 
     def save(self, name, draft):
         path = (draft or OUT) / f"{name}.jpg"
@@ -289,16 +298,23 @@ class Gallery:
             y += 24
 
     def world(self):
-        plan, catalog = self.plan["world"], self.catalog
+        for plan in self.plan["world"]:
+            self.scenes(plan, commun.read_json(commun.CATALOG / f"{plan.get('placements', 'placements')}.json"))
+
+    def scenes(self, plan, placements):
+        """Six vues dans les décors du jeu ; places limite le total annoncé à ces types de lieux."""
+        catalog, total = self.catalog, sum(p["place"] in plan.get("places", [p["place"]]) for p in placements)
         page = Page(titre.vignette(dim(self.horizon("sommet").convert("RGB").filter(ImageFilter.GaussianBlur(14)), 0.55)))
-        page.title(plan["title"].format(count=f"{len(catalog.placements):,}"), plan["line"])
+        page.title(plan["title"].format(count=f"{total:,}"), plan["line"])
         wide, tall, gap, columns = 600, 369, 24, 3
         left, top = (self.size[0] - columns * wide - (columns - 1) * gap) / 2, 176
         for index, view in enumerate(plan["views"]):
-            if gone := set(view["cheeses"]) - {p["cheese"] for p in catalog.placements if p["cell"] == view["cell"]}:
+            if gone := set(view["cheeses"]) - {p["cheese"] for p in placements if p["cell"] == view["cell"]}:
                 raise SystemExit(f"{view['file']} : plus posé dans cette cellule, vue à refaire : {', '.join(sorted(gone))}")
             x, y = round(left + (wide + gap) * (index % columns)), top + (tall + 82) * (index // columns)
-            photo = ImageEnhance.Color(Image.open(self.views / view["file"]).convert("RGB")).enhance(1.12)
+            photo = Image.open(self.views / view["file"]).convert("RGB")
+            photo = photo.crop([round(s * photo.size[i % 2]) for i, s in enumerate(view.get("box", (0, 0, 1, 1)))])
+            photo = ImageEnhance.Color(photo).enhance(1.12)
             level = np.asarray(photo, np.float32) / 255 * view["light"]
             lifted = 255 * level * (1 + level / 1.7 ** 2) / (1 + level)      # Reinhard : éclaircit sans brûler les pâtes blanches
             page.image.paste((9, 9, 14), (x - 3, y - 3, x + wide + 3, y + tall + 3))
@@ -307,9 +323,78 @@ class Gallery:
             page.text((x + wide / 2, y + tall + 53), " · ".join(catalog.names[i] for i in view["cheeses"]), 22, 500, SOFT, span=wide)
         page.save(plan["name"], self.draft)
 
+    def atlas(self):
+        """Où les fromages sont posés, puis où ils se vendent : une pastille par lieu, les totaux par châtellerie."""
+        placed, placements = self.plan["atlas"]["placed"], self.catalog.placements
+        counts = carte.tally(placements)
+        self.chart(placed, {"count": f"{len(placements):,}", "places": len(counts)}, counts, collections.Counter(p["hold"] for p in placements))
+
+        sold, sellers = self.plan["atlas"]["sold"], commun.read_json(commun.CATALOG / "marchands.json")["marchands"]
+        known, camps, towns = {place["name"]: place for place in carte.places()}, set(), collections.Counter()
+        for seller in sellers:
+            stops = [sold["towns"][stop] for stop in seller["lieu"].split(" et ") if stop in sold["towns"]]
+            if seller["type"] == "caravane":
+                camps.update(stops)
+            elif seller["terroir"] != "itinerant":
+                towns.update(stops)
+        kinds = collections.Counter(seller["type"] for seller in sellers)
+        self.chart(sold, {"count": len(sellers), "patched": sum("JK's" in s["nom"] for s in sellers), **kinds},
+                   [(known[town], count) for town, count in towns.most_common()], collections.Counter(s["terroir"] for s in sellers), camps)
+
+    def chart(self, plan, facts, counts, totals, camps=()):
+        page, crests = Page(Image.new("RGB", self.size)), {city: self.icons[f"r-{hold}"] for city, hold in self.plan["cities"].items()}
+        grounds = self.grounds(page, self.plan["atlas"]["maps"])
+        page.title(plan["title"].format(**facts), plan["line"].format(**facts), y=92, span=1240, size=84)
+        for world, ground in grounds.items():
+            items = [(place["name"], place["at"], count) for place, count in counts if place["world"] == world]
+            carte.spots(page, ground, items, plan["unit"], plan["named"], crests, camps, self.icons["r-caravane"])
+        names = {**self.plan["regions"], "itinerant": plan.get("road")}
+        self.ranking(page, plan["panel"], [(self.icons[f"r-{'caravane' if hold == 'itinerant' else hold}"], names[hold], n) for hold, n in totals.most_common()])
+        self.scale(page, plan, facts)
+        page.save(plan["name"], self.draft)
+
+    def grounds(self, page, maps):
+        """Le relief de chaque monde, Solstheim en médaillon."""
+        grounds = {}
+        for world, spot in maps.items():
+            ground = grounds[world] = carte.Map(world, spot["box"], spot["center"], spot["scale"])
+            x0, y0, x1, y1 = ground.box
+            if world != "tamriel":
+                page.image.paste((9, 9, 14), (x0 - 3, y0 - 3, x1 + 3, y1 + 3))
+            page.image.paste(titre.vignette(ground.relief(spot["light"]), 0.35), (x0, y0))
+            if "name" in spot:
+                page.text((x0 + 16, y0 + 24), spot["name"], 26, 700, anchor="lm")
+        return grounds
+
+    def ranking(self, page, panel, rows):
+        """Barres horizontales, une seule teinte : icône, nom, longueur, nombre."""
+        left, top, right, step = panel["left"], panel["top"], panel["right"], panel["step"]
+        largest = max(count for *_, count in rows)
+        for index, (icon, name, count) in enumerate(rows):
+            y = top + step * index
+            page.icon(icon, (left + 24, y + 2), 50)
+            page.text((left + 62, y - 11), name, 26, 700, anchor="lm")
+            page.text((right, y - 11), str(count), 26, 700, anchor="rm")
+            page.bar((left + 62, y + 9), (right - left - 62) * count / largest, 8, AMBER)
+
+    def scale(self, page, plan, facts):
+        """Légende des tailles, et la note qui l'accompagne."""
+        x, y, legend = 44, 1008, plan["legend"]
+        for count in legend["sizes"]:
+            r = carte.radius(count, plan["unit"])
+            x += r
+            page.disc((x, y - r), r + 2, carte.RIM)
+            page.disc((x, y - r), r, carte.DOT)
+            page.text((x, y + 20), str(count), 22, 600)
+            x += r + 26
+        page.text((44, y + 50), legend["text"].format(**facts), 22, 600, anchor="lm")
+        if "tent" in legend:
+            page.icon(self.icons["r-caravane"], (58, y - 104), 36)
+            page.text((82, y - 104), legend["tent"], 22, 600, anchor="lm")
+
 
 def main():
-    steps = {"banniere": Gallery.banner, "coupes": Gallery.cuts, "collection": Gallery.collection, "effets": Gallery.effects, "monde": Gallery.world}
+    steps = {"banniere": Gallery.banner, "coupes": Gallery.cuts, "collection": Gallery.collection, "effets": Gallery.effects, "monde": Gallery.world, "carte": Gallery.atlas}
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("images", nargs="*", metavar="image", help=", ".join(steps))
     parser.add_argument("--essai", action="store_true", help="rendus rapides ; les images vont dans --travail")
