@@ -16,7 +16,7 @@ internal sealed record PluginTarget(
 {
     /// <summary>Le mod lui-même. Il ne dépend que du jeu.</summary>
     public static readonly PluginTarget Main = new(
-        "main", ModKey.FromFileName("AdditionalCheese.esp"), [], IsMaster: true, "formids.json", ["items", "merchants", "loot", "placement"]);
+        "main", ModKey.FromFileName("AdditionalCheese.esp"), [], IsMaster: true, "formids.json", ["items", "merchants", "loot", "piles", "placement"]);
 
     /// <summary>Patch facultatif : des fromages sur les étals et tables que JK's Skyrim ajoute dans les villes.</summary>
     public static readonly PluginTarget JksSkyrim = new(

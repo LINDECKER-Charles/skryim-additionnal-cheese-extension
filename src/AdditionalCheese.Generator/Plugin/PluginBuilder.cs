@@ -2,6 +2,7 @@ using AdditionalCheese.Generator.Modules;
 using AdditionalCheese.Generator.Modules.Items;
 using AdditionalCheese.Generator.Modules.Loot;
 using AdditionalCheese.Generator.Modules.Merchants;
+using AdditionalCheese.Generator.Modules.Piles;
 using AdditionalCheese.Generator.Modules.Placement;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins.Binary.Parameters;
@@ -22,6 +23,7 @@ internal static class PluginBuilder
         ["items"] = () => new ItemsModule(),
         ["merchants"] = () => new MerchantsModule(),
         ["loot"] = () => new LootModule(),
+        ["piles"] = () => new PileModule(),
         ["placement"] = () => new PlacementModule("placements.json"),
         ["placement-jk"] = () => new PlacementModule("placements-jk.json"),
         ["ussep-parents"] = () => new UssepParentsModule(),

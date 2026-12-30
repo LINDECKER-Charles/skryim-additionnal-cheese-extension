@@ -1,3 +1,4 @@
+using AdditionalCheese.Generator.Modules.Piles;
 using AdditionalCheese.Generator.Plugin;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins.Cache;
@@ -14,7 +15,8 @@ internal sealed class UssepParentsModule : IPluginModule
     public void Apply(PluginContext context)
     {
         var official = context.Masters.Take(PluginContext.OfficialMasters.Length).ToImmutableLinkCache();
-        var cells = PlacementFile.Read(Path.Combine(context.Paths.Catalog, "placements.json")).Select(p => p.CellKey).Distinct();
+        var cells = PlacementFile.Read(Path.Combine(context.Paths.Catalog, "placements.json")).Select(p => p.CellKey)
+            .Union(PileCatalog.Load(context.Paths).Select(p => p.Cell));
         var worlds = new Dictionary<Mutagen.Bethesda.Plugins.FormKey, IWorldspaceGetter>();
         foreach (var key in cells)
         {

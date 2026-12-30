@@ -1,0 +1,144 @@
+{
+  "_doc": "Tas de fromages laissés par Shéogorath, chacun avec son mot. pied : sol sous le tas, trouvé par « ground » ; fromages : combien de chaque. tools/tas en tire les poses de catalog/placements-tas.json.",
+  "tas": [
+    {
+      "id": "Barrow",
+      "lieu": "Bleak Falls Barrow, après le mur des mots",
+      "cellule": "0371DD:Skyrim.esm",
+      "pied": [-8432, -2520, 507],
+      "rayon": 55,
+      "fromages": { "gamalost": 13, "fourme_ambert": 9, "shropshire_blue": 9, "formaggio_fossa": 5 },
+      "mot": {
+        "titre": { "en": "Note to the Draugr", "fr": "Mot aux draugr" },
+        "texte": {
+          "en": [
+            "To the gentlemen in the walls,",
+            "You have been lying down for four thousand years and not one of you has asked for a snack. That is either very polite or very rude. I have decided it is rude.",
+            "So here is supper. The brown one is called Draugr's Supper. I hope you see how much thought went into that.",
+            "Do eat before the next tomb robber comes through. They always come, they always take the gold, and they never once bring cheese.",
+            "- Sheogorath"
+          ],
+          "fr": [
+            "À ces messieurs dans les murs,",
+            "Vous êtes couchés depuis quatre mille ans et pas un de vous n'a demandé à grignoter. C'est soit très poli, soit très grossier. J'ai décidé que c'était grossier.",
+            "Voici donc le souper. Le brun s'appelle Draugr's Supper, le souper du draugr. J'espère que vous mesurez tout le mal que je me suis donné.",
+            "Mangez avant le prochain pilleur de tombes. Il en vient toujours un, il prend toujours l'or, et il n'apporte jamais de fromage.",
+            "- Shéogorath"
+          ]
+        }
+      }
+    },
+    {
+      "id": "Lexicon",
+      "lieu": "Avanchnzel, salle du lexique",
+      "cellule": "04C6DD:Skyrim.esm",
+      "pied": [-3220, 4792, -1280],
+      "rayon": 55,
+      "fromages": { "herve": 14, "weisslacker": 9, "montebore": 7, "cabrales": 6 },
+      "mot": {
+        "titre": { "en": "Note to the Dwemer", "fr": "Mot aux Dwemers" },
+        "texte": {
+          "en": [
+            "To the Dwemer, wherever you went,",
+            "You put everything you knew into a cube. Then you all vanished on the same afternoon and left the lights on.",
+            "I have made a cube too. Mine is soft in the middle. I believe that is what yours was missing.",
+            "If you come back, the pile is yours. If you do not, I shall tell everyone it was the cheese.",
+            "- Sheogorath"
+          ],
+          "fr": [
+            "Aux Dwemers, où que vous soyez passés,",
+            "Vous avez rangé tout votre savoir dans un cube. Puis vous avez tous disparu le même après-midi, en laissant les lampes allumées.",
+            "Moi aussi, j'ai fait un cube. Le mien est moelleux au milieu. Je crois que c'est ce qui manquait au vôtre.",
+            "Si vous revenez, le tas est à vous. Sinon, je dirai à tout le monde que c'était la faute du fromage.",
+            "- Shéogorath"
+          ]
+        }
+      }
+    },
+    {
+      "id": "Mammoth",
+      "lieu": "Halted Stream Camp, réserve des braconniers",
+      "cellule": "043FAB:Skyrim.esm",
+      "pied": [-220, 1264, 132],
+      "rayon": 44,
+      "fromages": { "salers": 5, "double_gloucester": 6, "gouda": 5, "gaperon": 7, "murol": 5 },
+      "mot": {
+        "titre": { "en": "Note to the Poachers", "fr": "Mot aux braconniers" },
+        "texte": {
+          "en": [
+            "To the clever people with the pit and the spikes,",
+            "You caught a mammoth. Well done. Then you ate the mammoth.",
+            "Do you know what a mammoth gives you if you simply ask? CHEESE. Drums of it! Every day! And you went and had a steak.",
+            "This is what you could have had. Look at it. Sit down in front of it and think about your life.",
+            "- Sheogorath",
+            "P.S. The toe is not a real toe. I checked."
+          ],
+          "fr": [
+            "Aux petits malins avec la fosse et les pieux,",
+            "Vous avez attrapé un mammouth. Bravo. Et puis vous avez mangé le mammouth.",
+            "Savez-vous ce que donne un mammouth quand on le lui demande gentiment ? DU FROMAGE. Des tambours entiers ! Tous les jours ! Et vous, vous avez pris un steak.",
+            "Voilà ce que vous auriez pu avoir. Regardez-le. Asseyez-vous devant et réfléchissez à votre vie.",
+            "- Shéogorath",
+            "P.-S. L'orteil n'est pas un vrai orteil. J'ai vérifié."
+          ]
+        }
+      }
+    },
+    {
+      "id": "Horn",
+      "lieu": "Ustengrav, chambre du cor",
+      "cellule": "0152AA:Skyrim.esm",
+      "pied": [10528, 3612, -979],
+      "rayon": 55,
+      "fromages": { "castelmagno": 10, "pesto_gouda": 8, "schabziger": 9, "graukase": 6, "belper_knolle": 3 },
+      "mot": {
+        "titre": { "en": "Another Note", "fr": "Un autre mot" },
+        "texte": {
+          "en": [
+            "Dragonborn, or burglar, I am not particular,",
+            "You came all this way for a horn. I came all this way for the walk.",
+            "People do keep leaving notes in this tomb. I did not want to be left out, so here is mine. Unlike the others, it comes with cheese.",
+            "You cannot blow into it. I have tried. You can, however, eat it, and nobody has ever said that about a horn.",
+            "- An acquaintance",
+            "P.S. It is Sheogorath."
+          ],
+          "fr": [
+            "Enfant de dragon, ou cambrioleur, je ne suis pas regardant,",
+            "Vous avez fait tout ce chemin pour un cor. Moi, je l'ai fait pour la promenade.",
+            "Les gens n'arrêtent pas de laisser des mots dans ce tombeau. Je ne voulais pas être en reste, alors voici le mien. Contrairement aux autres, il est servi avec du fromage.",
+            "On ne peut pas souffler dedans. J'ai essayé. Mais on peut le manger, et personne n'a jamais dit ça d'un cor.",
+            "- Une connaissance",
+            "P.-S. C'est Shéogorath."
+          ]
+        }
+      }
+    },
+    {
+      "id": "Pelagius",
+      "lieu": "Palais bleu, aile de Pelagius",
+      "cellule": "09B238:Skyrim.esm",
+      "pied": [7240, 2048, 4064],
+      "rayon": 44,
+      "fromages": { "couronne_lochoise": 9, "tete_de_moine": 8, "kashkaval": 6, "parenica": 6, "burrata": 3 },
+      "mot": {
+        "titre": { "en": "Note to Pelagius", "fr": "Mot à Pelagius" },
+        "texte": {
+          "en": [
+            "Pelagius, old friend,",
+            "I brought lunch and you did not come down. You have been dead for nearly five hundred years, which is no excuse.",
+            "The crown is made of cheese. Do try it on. It suits everybody, and when you tire of ruling you can eat it. I have known several emperors who should have.",
+            "Somebody ought to sweep this wing.",
+            "- Sheogorath"
+          ],
+          "fr": [
+            "Pelagius, mon vieil ami,",
+            "J'ai apporté le déjeuner et tu n'es pas descendu. Tu es mort depuis près de cinq cents ans, ce n'est pas une excuse.",
+            "La couronne est en fromage. Essaie-la. Elle va à tout le monde, et quand on est las de régner, on la mange. J'ai connu plusieurs empereurs qui auraient dû.",
+            "Quelqu'un devrait balayer cette aile.",
+            "- Shéogorath"
+          ]
+        }
+      }
+    }
+  ]
+}
