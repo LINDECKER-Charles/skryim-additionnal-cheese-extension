@@ -16,7 +16,7 @@ internal sealed record PluginTarget(
 {
     /// <summary>Le mod lui-même. Il ne dépend que du jeu.</summary>
     public static readonly PluginTarget Main = new(
-        "main", ModKey.FromFileName("AdditionalCheese.esp"), [], IsMaster: true, "formids.json", ["items", "merchants", "placement"]);
+        "main", ModKey.FromFileName("AdditionalCheese.esp"), [], IsMaster: true, "formids.json", ["items", "merchants", "loot", "placement"]);
 
     /// <summary>Patch facultatif : des fromages sur les étals et tables que JK's Skyrim ajoute dans les villes.</summary>
     public static readonly PluginTarget JksSkyrim = new(
@@ -37,6 +37,9 @@ internal sealed record PluginTarget(
     private static readonly PluginTarget[] All = [Main, JksSkyrim, Ussep];
 
     public static IEnumerable<string> Names => All.Select(t => t.Name);
+
+    /// <summary>Vrai pour un fichier produit par ce dépôt.</summary>
+    public static bool IsOurs(string plugin) => All.Any(t => string.Equals(t.ModKey.FileName, plugin, StringComparison.OrdinalIgnoreCase));
 
     /// <summary>Un patch pose les fromages du plugin principal : il l'a donc pour master.</summary>
     public bool IsPatch => this != Main;

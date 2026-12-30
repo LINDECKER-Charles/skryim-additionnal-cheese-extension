@@ -13,6 +13,6 @@ internal static partial class PapyrusScript
     public static IReadOnlyDictionary<string, string> Properties(string script) =>
         Property().Matches(Source(script)).ToDictionary(m => m.Groups["name"].Value, m => m.Groups["type"].Value);
 
-    [GeneratedRegex(@"^(?<type>\w+) Property (?<name>\w+) Auto\s*$", RegexOptions.Multiline)]
+    [GeneratedRegex(@"^(?<type>\w+(\[\])?) Property (?<name>\w+) Auto\s*$", RegexOptions.Multiline)]
     private static partial Regex Property();
 }

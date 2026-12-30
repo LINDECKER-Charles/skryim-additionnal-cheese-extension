@@ -1,0 +1,13 @@
+{
+  "_doc": "Vivres trouvés dans les contenants et sur les corps. part : pour cent des tirages d'une liste du jeu où un fromage s'ajoute aux vivres qu'elle donnait déjà ; les tirages vides de la liste le restent. assortiments : poids de chaque rayon.",
+  "assortiments": {
+    "garde_manger": { "Portion_Common": 5, "Portion_Fine": 2, "Whole_Common": 2, "Whole_Fine": 1 },
+    "besace": { "Portion_Common": 4, "Portion_Fine": 1 }
+  },
+  "listes": [
+    { "nom": "Barrel", "liste": "10FCFB:Skyrim.esm", "part": 20, "assortiment": "garde_manger", "raison": "tonneaux et grands sacs de vivres" },
+    { "nom": "SmallSack", "liste": "10D95B:Skyrim.esm", "part": 15, "assortiment": "besace", "raison": "petits sacs de vivres" },
+    { "nom": "Knapsack", "liste": "092B0F:Skyrim.esm", "part": 15, "assortiment": "besace", "raison": "havresacs et urnes à vivres de Solstheim" },
+    { "nom": "Pockets", "liste": "10E0E1:Skyrim.esm", "part": 20, "assortiment": "besace", "raison": "provisions des bandits et des soldats, un tirage sur dix" }
+  ]
+}
