@@ -363,7 +363,7 @@ class Gallery:
                 page.image.paste((9, 9, 14), (x0 - 3, y0 - 3, x1 + 3, y1 + 3))
             page.image.paste(titre.vignette(ground.relief(spot["light"]), 0.35), (x0, y0))
             if "name" in spot:
-                page.text((x0 + 16, y0 + 24), spot["name"], 26, 700, anchor="lm")
+                page.text((x1 - 16, y1 - 24), spot["name"], 26, 700, anchor="rm")
         return grounds
 
     def ranking(self, page, panel, rows):

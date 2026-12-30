@@ -121,7 +121,8 @@ def spots(page, ground, items, unit, named, crests, camps=(), tent=None):
         best = min(choices, key=cost)
         if cost(best) > full * tall * 0.12:
             print(f"CHECK nom serré : {name}")
-        boxes.append(frame(best))
+        clear = frame(best)
+        boxes.append((clear[0] - 8, clear[1] - 6, clear[2] + 8, clear[3] + 6))
         if crest:
             page.icon(crest, (best[0] - full / 2 + tall * 0.55, best[1]), round(tall * 1.3))
         start = best[0] - full / 2 + (tall * 1.25 if crest else 0)

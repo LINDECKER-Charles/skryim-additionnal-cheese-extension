@@ -88,8 +88,8 @@
    "solstheim": {"box": [1470, 770, 1848, 1052], "center": [13.4, 11.5], "scale": 12.6, "light": 0.95, "name": "Solstheim"}
   },
   "placed": {
-   "name": "9-cheese-map", "title": "{count} cheeses to find in the world", "line": "{places} places across Skyrim and Solstheim, from farmhouse tables to jarls' feasts",
-   "unit": 3.5, "named": 7, "legend": {"sizes": [1, 10, 50, 100], "text": "cheeses per place"},
+   "name": "9-cheese-map", "title": "{count} cheeses to find in the world", "line": "{places} places across Skyrim and Solstheim, from farmhouse tables to the depths of the barrows",
+   "unit": 3.5, "named": 9, "legend": {"sizes": [1, 10, 50, 100], "text": "cheeses per place"},
    "panel": {"left": 1420, "right": 1880, "top": 170, "step": 58}
   },
   "sold": {
