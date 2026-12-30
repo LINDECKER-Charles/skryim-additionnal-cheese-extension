@@ -1,9 +1,8 @@
-using AdditionalCheese.Generator.Plugin;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 
-namespace AdditionalCheese.Generator.Modules.Merchants;
+namespace AdditionalCheese.Generator.Plugin;
 
 /// <summary>Enregistrements simples, dont l'EditorID sert de clé de registre.</summary>
 internal sealed class RecordFactory(PluginContext context)
@@ -13,6 +12,14 @@ internal sealed class RecordFactory(PluginContext context)
         var list = new FormList(context.Registry.For(editorId), SkyrimRelease.SkyrimSE) { EditorID = editorId };
         list.Items.AddRange(items.Select(i => i.ToLink<ISkyrimMajorRecordGetter>()));
         context.Mod.FormLists.Add(list);
+        return list;
+    }
+
+    /// <param name="entries">Tirées à égalité ; une entrée répétée pèse d'autant plus.</param>
+    public LeveledItem LeveledItem(string editorId, LeveledItem.Flag flags, IEnumerable<FormKey> entries)
+    {
+        var list = new LeveledItem(context.Registry.For(editorId), SkyrimRelease.SkyrimSE) { EditorID = editorId, Flags = flags, Entries = [.. entries.Select(Entry)] };
+        context.Mod.LeveledItems.Add(list);
         return list;
     }
 
@@ -35,5 +42,12 @@ internal sealed class RecordFactory(PluginContext context)
         };
         context.Mod.MiscItems.Add(token);
         return token;
+    }
+
+    private static LeveledItemEntry Entry(FormKey item)
+    {
+        var data = new LeveledItemEntryData { Level = 1, Count = 1 };
+        data.Reference.SetTo(item);
+        return new LeveledItemEntry { Data = data };
     }
 }

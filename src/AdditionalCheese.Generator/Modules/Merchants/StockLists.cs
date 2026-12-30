@@ -24,6 +24,11 @@ internal sealed class StockLists(PluginContext context, MerchantCatalog merchant
 
     private readonly RecordFactory _records = new(context);
 
+    /// <summary>EditorID de la liste sans terroir d'un rayon : <c>Whole_Common</c>, <c>Portion_Fine</c>…</summary>
+    public static string FarAway(string tier) => Tiers.Any(t => t.Name == tier)
+        ? EditorId($"Far_{tier}")
+        : throw new GeneratorException($"Rayon inconnu : {tier}");
+
     public StockIndexes Create()
     {
         var terroirs = context.Catalog.Holds.Values.ToList();
@@ -37,6 +42,8 @@ internal sealed class StockLists(PluginContext context, MerchantCatalog merchant
                 .. regions.Select(h => List($"Herbs_{h.Id}", herbs, whole: false, c => TerroirRules.ForHerbalist(c, h) * TerroirRules.AcrossTiers(c))),
                 List("Herbs_Far", herbs, whole: false, TerroirRules.AcrossTiers)]));
     }
+
+    private static string EditorId(string name) => $"ACE_Stock_{name}";
 
     private FormList Index(string name, IEnumerable<FormKey> lists) => _records.FormList($"ACE_StockIndex_{name}", lists);
 
@@ -54,14 +61,7 @@ internal sealed class StockLists(PluginContext context, MerchantCatalog merchant
             throw new GeneratorException($"Liste {name} : {entries.Count} entrées, attendu 1 à {MaxEntries}.");
         }
 
-        var list = new LeveledItem(context.Registry.For($"ACE_Stock_{name}"), SkyrimRelease.SkyrimSE)
-        {
-            EditorID = $"ACE_Stock_{name}",
-            Flags = LeveledItem.Flag.CalculateForEachItemInCount | LeveledItem.Flag.CalculateFromAllLevelsLessThanOrEqualPlayer,
-            Entries = [.. entries.Select(Entry)],
-        };
-        context.Mod.LeveledItems.Add(list);
-        return list.FormKey;
+        return _records.LeveledItem(EditorId(name), LeveledItem.Flag.CalculateForEachItemInCount | LeveledItem.Flag.CalculateFromAllLevelsLessThanOrEqualPlayer, entries).FormKey;
     }
 
     /// <summary>Un fromage pèse autant qu'il ait une ou deux coupes : le poids se partage entre elles.</summary>
@@ -75,12 +75,5 @@ internal sealed class StockLists(PluginContext context, MerchantCatalog merchant
             1 => Enumerable.Repeat(context.Item(cheese.Id, cuts[0]), 2 * weight),
             _ => Enumerable.Repeat(cuts, weight).SelectMany(c => c).Select(v => context.Item(cheese.Id, v)),
         };
-    }
-
-    private static LeveledItemEntry Entry(FormKey item)
-    {
-        var data = new LeveledItemEntryData { Level = 1, Count = 1 };
-        data.Reference.SetTo(item);
-        return new LeveledItemEntry { Data = data };
     }
 }

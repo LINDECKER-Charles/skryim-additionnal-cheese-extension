@@ -1,9 +1,8 @@
-using AdditionalCheese.Generator.Plugin;
 using Mutagen.Bethesda;
 using Mutagen.Bethesda.Plugins;
 using Mutagen.Bethesda.Skyrim;
 
-namespace AdditionalCheese.Generator.Modules.Merchants;
+namespace AdditionalCheese.Generator.Plugin;
 
 /// <summary>Quête de service lancée avec la partie : un script, et un alias du joueur qui l'avertit des chargements.</summary>
 internal static class ScriptedQuest
