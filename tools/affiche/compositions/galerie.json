@@ -79,6 +79,18 @@
     {"file": "vues2/i02_kashkaval_serre.png", "cell": "037EE7:Skyrim.esm", "light": 2.6, "caption": "Solitude", "cheeses": ["kashkaval", "neufchatel", "tilsiter"]},
     {"file": "vues2/g12_aubetoile_bureau_serre.png", "cell": "003AC5:JKs Skyrim.esp", "light": 2.2, "caption": "Captain's Cabin, Dawnstar", "cheeses": ["passendale"]}
    ]
+  },
+  {
+   "name": "15-dungeons", "title": "{count} deep in the dungeons", "line": "Forts, mines, barrows, Dwemer ruins, camps and lairs",
+   "places": ["fort", "mine", "crypte", "ruine", "camp", "repaire", "parjures"],
+   "views": [
+    {"file": "donjons/vanilla01_fort_eastmarch_serre.png", "cell": "021594:Skyrim.esm", "light": 2.6, "caption": "Abandoned Prison, Eastmarch", "cheeses": ["chhurpi", "lancashire", "reblochon"]},
+    {"file": "donjons/vanilla05_crypte_solstheim_large.png", "cell": "0142F0:Dragonborn.esm", "light": 2.6, "caption": "Temple of Miraak, Solstheim", "cheeses": ["caerphilly", "brique_forez"]},
+    {"file": "donjons/vanilla06_ruine_falkreath_serre.png", "cell": "00978B:Skyrim.esm", "light": 2.6, "caption": "North Skybound Watch", "cheeses": ["mothais", "valdeon"]},
+    {"file": "donjons/vanilla11_camp_rift_serre.png", "cell": "00BB66:Skyrim.esm", "light": 2.6, "caption": "Shor's Watchtower, the Rift", "cheeses": ["tomme_savoie", "vasterbotten", "langres"]},
+    {"file": "donjons/vanilla13_ruine_solstheim_serre.png", "cell": "01BE37:Dragonborn.esm", "light": 2.6, "caption": "Ashfallow Citadel, Solstheim", "cheeses": ["langres", "orgu"]},
+    {"file": "donjons/vanilla15_fort_eastmarch_serre.png", "cell": "009683:Skyrim.esm", "light": 2.6, "caption": "Fort Amol, Eastmarch", "cheeses": ["raclette", "hereford_hop", "langres"]}
+   ]
   }
  ],
  "cities": {"Whiterun": "whiterun", "Riften": "rift", "Falkreath": "falkreath", "Markarth": "reach", "Solitude": "haafingar", "Morthal": "hjaalmarch", "Dawnstar": "pale", "Winterhold": "winterhold", "Windhelm": "eastmarch", "Raven Rock": "solstheim"},

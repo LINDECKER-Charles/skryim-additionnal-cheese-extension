@@ -30,6 +30,8 @@ Cent vrais fromages pour Skyrim Special Edition, du crottin à la meule de beauf
 
 ![Six rendus de fromages posés dans les décors du jeu](docs/images/nexus/8-placed-in-the-world.jpg)
 
+![Six rendus de fromages posés dans des forts, des ruines, une tour et une prison](docs/images/nexus/15-dungeons.jpg)
+
 ![Six rendus de fromages posés dans des auberges, des marchés et une boutique](docs/images/nexus/11-shops-inns-markets.jpg)
 
 ## Installation
