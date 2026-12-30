@@ -66,6 +66,32 @@ public sealed class SolverTests
         Assert.Equal(frozen.Skip(1).ToHashSet(), solver.Planter.All.Select(p => p.ToPlacement(0)).ToHashSet());
     }
 
+    [Fact]
+    public void Chaque_donjon_est_servi_et_aucun_autre_lieu_ne_l_est()
+    {
+        const int Dungeons = 12;
+        var solver = new Solver(Catalog, Larder,
+            [.. Enumerable.Range(0, Dungeons).Select(i => Stage(i, PlaceKind.Fort)), .. Enumerable.Range(Dungeons, Dungeons).Select(i => Stage(i))],
+            new Random(Seed), []);
+
+        solver.PlantDungeons(Dungeons * Taste.CellCap(PlaceKind.Fort) / 2);
+
+        var all = solver.Planter.All.ToList();
+        Assert.All(all, p => Assert.Equal(PlaceKind.Fort, p.Site.Kind));
+        Assert.All(all.GroupBy(p => p.Site.Cell), g => Assert.InRange(g.Count(), 1, Taste.CellCap(PlaceKind.Fort)));
+        Assert.Equal(Dungeons, all.Select(p => p.Site.Cell).Distinct().Count());
+    }
+
+    [Fact]
+    public void Un_monde_sans_donjon_ne_recoit_rien_de_plus()
+    {
+        var solver = Prepare(Seed, []);
+
+        solver.PlantDungeons(Target);
+
+        Assert.Empty(solver.Planter.All);
+    }
+
     private static List<Planted> Solve(int seed, IReadOnlyList<CheesePlacement> occupied)
     {
         var solver = Prepare(seed, occupied);
@@ -74,13 +100,13 @@ public sealed class SolverTests
     }
 
     private static Solver Prepare(int seed, IReadOnlyList<CheesePlacement> occupied) =>
-        new(Catalog, Larder, [.. Enumerable.Range(0, SiteCount).Select(Stage)], new Random(seed), occupied);
+        new(Catalog, Larder, [.. Enumerable.Range(0, SiteCount).Select(i => Stage(i))], new Random(seed), occupied);
 
-    /// <summary>Un étal de 120 unités au milieu de Blancherive, avec deux ancres dont une appartient à quelqu'un.</summary>
-    private static Stage Stage(int index)
+    /// <summary>Un étal de 120 unités dans la châtellerie de Blancherive, avec deux ancres dont une appartient à quelqu'un.</summary>
+    private static Stage Stage(int index, PlaceKind kind = PlaceKind.Marche)
     {
         var origin = new Vector3(1000 * index, 0, 100);
-        var site = new Site(new FormKey(PluginContext.OfficialMasters[0], (uint)(0x1000 + index)), $"Marche{index}", "whiterun", PlaceKind.Marche, Import: true);
+        var site = new Site(new FormKey(PluginContext.OfficialMasters[0], (uint)(0x1000 + index)), $"{kind}{index}", "whiterun", kind, Import: true);
         Anchor[] anchors =
         [
             new(new FormKey(site.Cell.ModKey, (uint)(0x2000 + (2 * index))), origin, Owner, 1),

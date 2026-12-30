@@ -60,7 +60,7 @@ internal static partial class Supports
 
     private static bool IsFloor(string editorId) => editorId == Land || Floor().IsMatch(editorId);
 
-    [GeneratedRegex("Stable|FarmTableBench|Chair|Coffin|Altar|Crafting|Candle|Marker|Wheel|Canopy|Roof|StallTop|Rain|Oil|Blood|Rubble|1stPerson", RegexOptions.IgnoreCase)]
+    [GeneratedRegex("Stable|FarmTableBench|Chair|Coffin|Altar|Crafting|Candle|Marker|Wheel|Canopy|Roof|StallTop|Rain|Oil|Blood|Rubble|Broken|1stPerson", RegexOptions.IgnoreCase)]
     private static partial Regex Never();
 
     [GeneratedRegex("Counter|Bar(Straight|Corner|Left|Right)")]

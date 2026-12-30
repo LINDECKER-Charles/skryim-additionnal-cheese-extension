@@ -26,12 +26,21 @@ internal enum PlaceKind
     Orques,
     Ruine,
 
-    /// <summary>Tombeau sans vivres : jamais choisi, sauf clin d'œil demandé par <c>lieux.json</c>.</summary>
+    /// <summary>Tombeau : à peine un fromage oublié par un visiteur.</summary>
     Crypte,
 }
 
-/// <summary>Cellule située dans la géographie du mod. <paramref name="Import"/> : port ou grande ville où arrivent les fromages lointains.</summary>
-internal sealed record Site(FormKey Cell, string Name, string Hold, PlaceKind Kind, bool Import);
+internal static class PlaceKinds
+{
+    /// <summary>Vrai pour un lieu qu'on explore les armes à la main.</summary>
+    public static bool IsDungeon(this PlaceKind kind) => kind is PlaceKind.Mine or PlaceKind.Fort or PlaceKind.Camp or PlaceKind.Repaire
+        or PlaceKind.Parjures or PlaceKind.Ruine or PlaceKind.Crypte;
+}
+
+/// <summary>Cellule située dans la géographie du mod.</summary>
+/// <param name="Import">Port ou grande ville où arrivent les fromages lointains.</param>
+/// <param name="Indoors">Faux pour une case d'un monde extérieur.</param>
+internal sealed record Site(FormKey Cell, string Name, string Hold, PlaceKind Kind, bool Import, bool Indoors = false);
 
 /// <summary>Range chaque cellule joignable dans une châtellerie et un type de lieu, d'après sa Location puis sa position.</summary>
 internal sealed partial class SiteClassifier
@@ -120,13 +129,13 @@ internal sealed partial class SiteClassifier
         var hold = HoldOf(chain) ?? (cell.Worldspace == Tamriel ? Nearest(cell) : worldspace?.EditorId == "DLC2SolstheimWorld" ? "solstheim" : null);
         var kind = Kinds.Where(k => k.Pattern.IsMatch(label)).Select(k => (PlaceKind?)k.Kind).FirstOrDefault()
             ?? (cell.Grid is not null ? PlaceKind.Camp : PlaceKind.Repaire);
-        return hold is null ? null : new Site(cell.Key, cell.EditorId ?? cell.Key.ToString(), hold, kind, ImportHub().IsMatch(label));
+        return hold is null ? null : new Site(cell.Key, cell.EditorId ?? cell.Key.ToString(), hold, kind, ImportHub().IsMatch(label), cell.Worldspace is null);
     }
 
     /// <summary>Tests, quêtes à usage unique, maisons du joueur, au-delà : personne n'y range un fromage de pays.</summary>
     [GeneratedRegex("Warehouse(Traps|Bookshelves)|Helgen|ThalmorEmbassy|Katariah|PelagiusWing|BluePalaceWing|EmperorsTower|DA14|DA02|FalmerValley|SoulCairn|" +
         "Boneyard|FalmerRavine|FalmerPlayground|TempleStart|FVWayShrine|DarkBrotherhood|DawnstarSanctuary|PlayerHouse|BYOH|Homestead|Labyrinthian|" +
-        "LocTypeFalmerHive|DwarvenAutomatons|MarkarthAbandonedHouse|ZCell|AnimalDen|SeptimusSignus|TwilightSepulcher|DLC2Vahlok", RegexOptions.IgnoreCase)]
+        "MarkarthAbandonedHouse|ZCell|E3demo|SeptimusSignus|TwilightSepulcher|DLC2Vahlok", RegexOptions.IgnoreCase)]
     private static partial Regex Forbidden();
 
     [GeneratedRegex("Solitude|EastEmpire|EEW|Brinewater|RedWave|Windhelm|Whiterun[A-Z ]|Markarth|Riften|RavenRock|DLC2RR|DaintySload")]

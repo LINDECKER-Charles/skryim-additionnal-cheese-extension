@@ -99,17 +99,47 @@ internal sealed class Solver
     {
         foreach (var site in Shuffled([.. _sites.Where(s => _planter.In(s.Site.Cell).Count == 0)]))
         {
-            var left = _cheeses.ToList();
-            for (var attempt = 0; attempt < SiteAttempts && Draw(left, c => _taste.Appeal(c, site.Site) * Demand(c)) is { } cheese; attempt++)
+            Serve(site.Site, site.Stages, site.Cap);
+        }
+    }
+
+    /// <summary>Ajoute des fromages aux donjons, une composition par lieu et par tour, les moins servis d'abord.</summary>
+    public void PlantDungeons(int count)
+    {
+        var target = _planter.All.Count() + count;
+        var open = _sites.Where(s => s.Site.Kind.IsDungeon()).ToList();
+        while (open.Count > 0)
+        {
+            foreach (var site in Shuffled(open).OrderBy(s => _planter.In(s.Site.Cell).Count).ToList())
             {
-                if (Compose(site.Site, site.Stages, site.Cap, cheese))
+                if (_planter.All.Count() >= target)
                 {
-                    break;
+                    return;
                 }
 
-                left.Remove(cheese);
+                if (_planter.In(site.Site.Cell).Count >= site.Cap || !Serve(site.Site, site.Stages, site.Cap))
+                {
+                    open.Remove(site);
+                }
             }
         }
+    }
+
+    /// <summary>Essaie des fromages, du plus attendu ici au moins attendu, jusqu'à ce que l'un d'eux tienne.</summary>
+    private bool Serve(Site site, IReadOnlyList<Stage> stages, int cap)
+    {
+        var left = _cheeses.Where(c => !Holds(site, c)).ToList();
+        for (var attempt = 0; attempt < SiteAttempts && Draw(left, c => _taste.Appeal(c, site) * Demand(c)) is { } cheese; attempt++)
+        {
+            if (Compose(site, stages, cap, cheese))
+            {
+                return true;
+            }
+
+            left.Remove(cheese);
+        }
+
+        return false;
     }
 
     public void Fill(int target)

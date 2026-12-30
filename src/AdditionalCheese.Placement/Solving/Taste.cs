@@ -18,9 +18,10 @@ internal sealed class Taste(IReadOnlyDictionary<string, Hold> holds)
         PlaceKind.Auberge => 7,
         PlaceKind.Guilde or PlaceKind.Port => 6,
         PlaceKind.MaisonNoble or PlaceKind.Boutique or PlaceKind.Ferme => 5,
-        PlaceKind.Fort or PlaceKind.Orques or PlaceKind.Moulin => 4,
-        PlaceKind.Maison or PlaceKind.Temple or PlaceKind.Caserne or PlaceKind.Parjures => 3,
-        PlaceKind.Mine or PlaceKind.Camp or PlaceKind.Repaire or PlaceKind.Ruine => 2,
+        PlaceKind.Fort => 6,
+        PlaceKind.Orques or PlaceKind.Moulin or PlaceKind.Repaire or PlaceKind.Mine or PlaceKind.Parjures => 4,
+        PlaceKind.Maison or PlaceKind.Temple or PlaceKind.Caserne or PlaceKind.Ruine or PlaceKind.Camp => 3,
+        PlaceKind.Crypte => 2,
         _ => 0,
     };
 

@@ -27,7 +27,7 @@ public sealed class PlacementFilesTests
     }
 
     [Theory]
-    [InlineData(Main, 700, 1200)]
+    [InlineData(Main, 1200, 1500)]
     [InlineData(Jks, 60, 200)]
     public void Le_nombre_de_fromages_reste_dans_les_bornes(string file, int min, int max)
     {

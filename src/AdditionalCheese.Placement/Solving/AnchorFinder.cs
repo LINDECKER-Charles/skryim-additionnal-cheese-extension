@@ -7,7 +7,10 @@ using Mutagen.Bethesda.Plugins;
 
 namespace AdditionalCheese.Placement.Solving;
 
-/// <summary>Cherche les aliments et couverts posés à plat sur un meuble fixe, et les groupe par surface.</summary>
+/// <summary>
+/// Cherche les aliments et couverts posés à plat sur un meuble fixe, et les groupe par surface. À l'intérieur d'un donjon, où les
+/// vivres sont rares, un livre, une fiole ou un panier suffit à montrer qu'on s'est servi du meuble.
+/// </summary>
 /// <param name="from">Mod dont on complète les étals ; nul pour le monde d'origine.</param>
 internal sealed partial class AnchorFinder(GameWorld world, AssetLibrary assets, ModKey? from = null)
 {
@@ -35,20 +38,25 @@ internal sealed partial class AnchorFinder(GameWorld world, AssetLibrary assets,
 
     private readonly HashSet<FormKey> _food = [.. world.Bases.Values.Where(b => b.Model is not null && Edible(b)).Select(b => b.Key)];
 
-    /// <summary>Vrai pour un aliment sûr ; avec un mod en référence, pour ses seuls aliments et meubles.</summary>
-    public bool Opens(PlacedThing thing) => from is null ? IsAnchor(thing) : thing.Key.ModKey == from && (IsAnchor(thing) || IsSupport(thing));
+    private readonly HashSet<FormKey> _household = [.. world.Bases.Values.Where(b => b.Model is not null && Household(b)).Select(b => b.Key)];
+
+    /// <summary>Vrai si le lieu contient de quoi l'ouvrir ; avec un mod en référence, seuls comptent ses aliments et ses meubles.</summary>
+    public bool Opens(Site site, CellInfo cell) =>
+        cell.Things.Any(t => from is null ? IsAnchor(t, site) : t.Key.ModKey == from && (IsAnchor(t, site) || IsSupport(t)));
 
     private bool IsSupport(PlacedThing thing) =>
         !thing.Has(Unsafe) && world.Bases.GetValueOrDefault(thing.Base) is { Model: not null } source && Supports.KindOf(source.EditorId) is not null;
 
-    public bool IsAnchor(PlacedThing thing) => _food.Contains(thing.Base) && !thing.Has(Unsafe);
+    private bool IsAnchor(PlacedThing thing, Site site) =>
+        !thing.Has(Unsafe) && (_food.Contains(thing.Base) || (site is { Indoors: true } && site.Kind.IsDungeon() && _household.Contains(thing.Base)));
 
     public IReadOnlyList<Surface> Surfaces(Site site, CellInfo cell, Scene scene)
     {
         var found = new List<(Anchor Anchor, Solid Support)>();
-        foreach (var thing in cell.Things.Where(IsAnchor))
+        foreach (var thing in cell.Things.Where(t => IsAnchor(t, site)))
         {
-            if (Support(scene, thing) is { } hit && (from is null || Look(scene, hit.Support, hit.Contact).Behind < WallShare))
+            // Par terre, seuls des vivres font une réserve.
+            if (Support(scene, thing) is { } hit && (_food.Contains(thing.Base) || Supports.KindOf(Supports.NameOf(hit.Support)) is not null) && (from is null || Look(scene, hit.Support, hit.Contact).Behind < WallShare))
             {
                 found.Add((new Anchor(thing.Key, hit.Contact + scene.Origin, thing.Owner, thing.OwnerRank), hit.Support));
             }
@@ -226,9 +234,19 @@ internal sealed partial class AnchorFinder(GameWorld world, AssetLibrary assets,
         _ => false,
     };
 
+    private static bool Household(BaseObject b) => b.Signature switch
+    {
+        "Ingestible" or "Ingredient" or "Book" => true,
+        "MiscItem" => Utensil().IsMatch(b.EditorId),
+        _ => false,
+    };
+
     [GeneratedRegex("^(DLC\\d|BYOH)?Food|^Ale$|Mead|^DLC2(Shein|Sujamma|Matze|Flin)")]
     private static partial Regex Meal();
 
     [GeneratedRegex("Plate0|Platter|Tankard|Goblet|Bowl0|Cup0|Jug0|^BasicFork|^BasicKnife")]
     private static partial Regex Tableware();
+
+    [GeneratedRegex("(Ruined|Burned)Book|Basket|Bucket|CastIronPot|Kettle|Lantern|Inkwell|Quill|WoodenLadle|Dwarven(Bowl|Urn|HighPot)")]
+    private static partial Regex Utensil();
 }

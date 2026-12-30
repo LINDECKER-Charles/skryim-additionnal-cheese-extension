@@ -15,7 +15,10 @@ internal sealed record LoadOrder(string Name, IReadOnlyList<string> Plugins, IRe
     public LoadOrder With(string name, string plugin) =>
         new(name, [.. Plugins, plugin], [.. Folders, Path.GetDirectoryName(plugin)!]);
 
-    /// <summary>Ordre de chargement d'un profil Mod Organizer 2, lu sans rien y écrire.</summary>
+    /// <summary>
+    /// Ordre de chargement d'un profil Mod Organizer 2, lu sans rien y écrire. Les plugins de ce mod n'en font pas partie : chaque
+    /// fromage déjà installé se heurterait à lui-même.
+    /// </summary>
     public static LoadOrder FromModOrganizer(string name, string profile, string mods, string gameData)
     {
         var overwrite = Path.Combine(Path.GetDirectoryName(mods)!, "overwrite");
@@ -31,7 +34,7 @@ internal sealed record LoadOrder(string Name, IReadOnlyList<string> Plugins, IRe
         var ordered = File.ReadLines(Path.Combine(profile, "loadorder.txt")).Where(l => l.Length > 0 && l[0] != '#').ToList();
         var explicitly = File.ReadLines(Path.Combine(profile, "plugins.txt")).Where(l => l.Length > 0 && l[0] != '#')
             .Select(l => l.TrimStart('*')).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var plugins = ordered.Where(p => active.Contains(p) || !explicitly.Contains(p))
+        var plugins = ordered.Where(p => (active.Contains(p) || !explicitly.Contains(p)) && !PluginTarget.IsOurs(p))
             .Select(p => folders.Reverse().Select(f => Path.Combine(f, p)).FirstOrDefault(File.Exists))
             .OfType<string>().ToList();
         return plugins.Count > 0 ? new LoadOrder(name, plugins, folders) : throw new GeneratorException($"Aucun plugin actif dans {profile}");

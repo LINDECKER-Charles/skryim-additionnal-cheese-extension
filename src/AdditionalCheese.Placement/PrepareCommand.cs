@@ -15,7 +15,7 @@ internal static class PrepareCommand
     private const int Finished = 0;
     private const int Remaining = 2;
 
-    private static readonly int Workers = Math.Min(2, Environment.ProcessorCount);
+    private static readonly int Workers = Math.Min(6, Environment.ProcessorCount);
 
     /// <returns><see cref="Remaining"/> si le temps imparti s'est écoulé avant la fin.</returns>
     public static int Run(CommandLine options, Stopwatch clock, Action<string> log)
@@ -67,6 +67,11 @@ internal static class PrepareCommand
             Interlocked.Increment(ref done);
         });
         log($"{done} cellules préparées, reste {todo.Count - done} ; {assets.Failures.Count} maillages illisibles");
+        foreach (var (model, error) in assets.Failures.OrderBy(f => f.Key, StringComparer.OrdinalIgnoreCase))
+        {
+            log($"illisible : {model} ({error})");
+        }
+
         return done == todo.Count ? Finished : Remaining;
     }
 
@@ -74,7 +79,8 @@ internal static class PrepareCommand
     private static List<Site> Sites(GameWorld world, AnchorFinder finder, string folder, CommandLine options, Action<string> log)
     {
         var classifier = new SiteClassifier(world);
-        var sites = world.Cells.Values.Where(c => c.Things.Any(finder.Opens)).Select(classifier.Classify).OfType<Site>()
+        var sites = world.Cells.Values.Where(c => c.Things.Count > 0).Select(classifier.Classify).OfType<Site>()
+            .Where(s => finder.Opens(s, world.Cells[s.Cell]))
             .OrderBy(s => s.Cell.ToString(), StringComparer.Ordinal).ToList();
         var disputed = options.Text("--source", Configurations.Vanilla) == Configurations.Vanilla ? Disputed(options, [.. sites.Select(s => s.Cell)]) : [];
         var found = sites.Count;
@@ -105,7 +111,7 @@ internal static class PrepareCommand
     /// Cellules dont USSEP corrige les règles de jeu : notre copie du parent, chargée après lui, annulerait la correction. Les
     /// écarts d'ambiance restants sont rendus par le patch USSEP. Aucun patch ne rend ceux du Creation Club : la moindre différence écarte la cellule.
     /// </summary>
-    private static HashSet<FormKey> Disputed(CommandLine options, HashSet<FormKey> sites)
+    internal static HashSet<FormKey> Disputed(CommandLine options, HashSet<FormKey> sites)
     {
         var plugins = options.LoadOrder(Configurations.Ussep).Plugins;
         var official = plugins.SkipLast(1).ToList();

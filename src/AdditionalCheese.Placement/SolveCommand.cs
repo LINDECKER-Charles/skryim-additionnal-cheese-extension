@@ -34,6 +34,7 @@ internal static class SolveCommand
         }
 
         solver.Fill(options.Number("--count", 1000));
+        solver.PlantDungeons(options.Number("--dungeons", 0));
         log($"total : {solver.Planter.All.Count()} fromages");
         solver.Warnings.ForEach(log);
         log("essais : " + string.Join(", ", solver.Planter.Verdicts.OrderBy(v => v.Key).Select(v => $"{v.Key} {v.Value}")));

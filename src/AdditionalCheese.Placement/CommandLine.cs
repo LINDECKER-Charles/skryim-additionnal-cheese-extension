@@ -7,7 +7,7 @@ namespace AdditionalCheese.Placement;
 internal sealed class CommandLine
 {
     private static readonly string[] Known =
-        ["--stages", "--source", "--config", "--configs", "--data", "--out", "--seed", "--count", "--places", "--occupied", "--keep", "--seconds", "--ussep", "--jk", "--mo2-profile", "--mo2-mods"];
+        ["--stages", "--cells", "--radius", "--source", "--config", "--configs", "--data", "--out", "--seed", "--count", "--dungeons", "--places", "--occupied", "--keep", "--seconds", "--ussep", "--jk", "--mo2-profile", "--mo2-mods"];
 
     private readonly Dictionary<string, string> _values;
 

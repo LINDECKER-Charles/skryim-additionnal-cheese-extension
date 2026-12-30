@@ -30,6 +30,7 @@ public sealed class SupportsTests
     [InlineData("CommonCoffinOpen01")]
     [InlineData("SMdCFirePlace01")]
     [InlineData("ShipWoodBeamStraight01")]
+    [InlineData("RuinsBrokenTable01")]
     public void Un_decor_un_toit_ou_une_marche_ne_porte_jamais(string name) =>
         Assert.All(Enum.GetValues<PlaceKind>(), p => Assert.Null(Supports.KindOf(name, p)));
 
