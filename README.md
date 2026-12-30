@@ -9,7 +9,10 @@ Cent vrais fromages pour Skyrim Special Edition, du crottin à la meule de beauf
 - **100 fromages, 269 objets** : entiers, entamés ou en parts.
 - **40 effets**, et aucun fromage n'a la même combinaison qu'un autre. Certains ont une contrepartie.
 - **75 marchands** en vendent : auberges, étals, bazars, apothicaires et caravanes khajiites. Chacun met en avant les fromages de sa région.
-- **1 000 fromages posés** dans les maisons, auberges, boutiques, palais et marchés, surtout dans leur région d'origine.
+- **1 330 fromages posés** dans les maisons, auberges, boutiques, palais, marchés et dans presque tous les donjons où quelqu'un a pu manger,
+  surtout dans leur région d'origine.
+- **Du fromage dans le butin** : tonneaux, sacs, besaces et poches en contiennent parfois un, en plus de leurs vivres habituels.
+- **Cinq tas de fromages** au fond de cinq lieux, chacun avec un mot de Shéogorath. À vous de les trouver.
 - **Un menu de réglages** : quantité en vente, part de fromages venus d'ailleurs, part de fromages rares, types de marchands. En « Cave
   d'affineur », une courte tournée des marchands suffit pour réunir la collection.
 
@@ -36,17 +39,18 @@ Cent vrais fromages pour Skyrim Special Edition, du crottin à la meule de beauf
 
 | Mod | Rôle |
 |---|---|
-| [SKSE64](https://skse.silverlock.org/) | nécessaire pour que les marchands se garnissent au bon moment |
+| [SKSE64](https://skse.silverlock.org/) | nécessaire pour les fromages des marchands et du butin |
 | [SkyUI](https://www.nexusmods.com/skyrimspecialedition/mods/12604) | nécessaire pour le menu de réglages |
 | [Inventory Interface Information Injector](https://www.nexusmods.com/skyrimspecialedition/mods/85702) | facultatif : icône de fromage dans l'inventaire de SkyUI |
 | USSEP | compatible, patch dans l'installateur |
 | JK's Skyrim | compatible, patch dans l'installateur : 100 fromages de plus sur ses étals et ses tables |
 
-Le plugin est léger (ESL) et ne modifie aucun coffre ni aucune liste d'objets du jeu.
+Le plugin est léger (ESL) et ne remplace aucun coffre ni aucune liste d'objets du jeu : un script y ajoute le fromage, sans rien retirer.
 
 **À savoir**
 
 - Le patch JK's Skyrim se place juste après `JKs Skyrim.esp` dans l'ordre de chargement. Plus bas, il annulerait des réglages d'autres mods.
+- Dans une partie en cours, un tonneau ou un sac déjà garni par le jeu ne contient du fromage qu'après sa réapparition.
 - Un marchand renouvelle ses fromages avec son stock. Ceux de ce mod que vous lui avez vendus partent avec l'ancien stock.
 
 ## Construire le mod
@@ -58,7 +62,7 @@ dotnet run --project src/AdditionalCheese.Generator
 python tools/papyrus/compile.py
 python tools/icone/icone.py
 dotnet test --solution AdditionalCheese.slnx
-python tools/package.py 1.0.0
+python tools/package.py 1.1.0
 ```
 
 Les données, les règles de compatibilité et les patchs sont décrits dans [docs/architecture.md](docs/architecture.md).

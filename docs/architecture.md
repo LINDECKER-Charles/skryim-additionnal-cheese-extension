@@ -8,6 +8,8 @@ catalog/cheeses.json ─┐
 catalog/terroir.json ─┼─► Items      ◄── catalog/effets.json      ALCH, MGEF
 catalog/mesures.json ─┤
 catalog/exclus.json ──┼─► Merchants  ◄── catalog/marchands.json   LVLI, GLOB, FLST, QUST (scripts dans papyrus/)
+                      ├─► Loot       ◄── catalog/butin.json       LVLI, GLOB, QUST (scripts dans papyrus/)
+                      ├─► Piles      ◄── catalog/tas.json         BOOK, REFR (poses dans placements-tas.json)
                       └─► Placement  ◄── catalog/placements.json  REFR
 ```
 
@@ -20,7 +22,7 @@ dotnet test --solution AdditionalCheese.slnx
 
 | Cible | Plugin | Contenu | Registre |
 |---|---|---|---|
-| `main` (défaut) | `AdditionalCheese.esp` | consommables, effets, marchands, fromages posés | `catalog/formids.json` |
+| `main` (défaut) | `AdditionalCheese.esp` | consommables, effets, marchands, butin, tas, fromages posés | `catalog/formids.json` |
 | `jk` | `AdditionalCheese - JKs Skyrim.esp` | fromages sur les étals et tables ajoutés par JK's Skyrim (`catalog/placements-jk.json`) | `catalog/formids-jk.json` |
 | `ussep` | `AdditionalCheese - USSEP.esp` | corrections d'USSEP sur les cellules que le plugin principal recopie | aucun FormID propre |
 
@@ -36,7 +38,7 @@ dotnet run --project src/AdditionalCheese.Generator -- --target ussep --third-pa
 - **Masters** du plugin principal : Skyrim, Update, Dawnguard, HearthFires et Dragonborn, rien d'autre. Un patch y ajoute le plugin
   principal et sa cible. Le générateur échoue sinon.
 - **Aucun override de coffre marchand (CONT) ni de liste vanilla (LVLI).** Ces enregistrements sont réécrits par la plupart des mods
-  de cuisine et de commerce : un override effacerait leur travail. Le réassort passe par un script, sur les coffres placés.
+  de cuisine et de commerce : un override effacerait leur travail. Le réassort et le butin passent par un script.
 - **Seuls overrides admis** : les CELL et WRLD parents d'un fromage posé, copiés à l'identique du dernier master officiel.
 - **ESM + ESL** : chargé tôt, le plugin laisse les mods d'intérieur gagner sur les cellules partagées, et n'occupe pas d'emplacement.
 - **Langues** : plugins localisés, textes dans `dist/Data/Strings`. Un lieu recopié garde son nom dans chaque langue du jeu ; toute
@@ -44,8 +46,8 @@ dotnet run --project src/AdditionalCheese.Generator -- --target ussep --third-pa
   langues installées sur le poste.
 - **En-tête 1.70** : lisible par toutes les versions SE et AE. Le générateur échoue si un FormID propre sort de 0x800-0xFFF.
 - **FormID** : `PluginContext.Registry.For(clé)`, jamais `AddNew()`. Clé = EditorID, ou `ref/<id du placement>` pour un objet posé.
-  Le registre `catalog/formids.json` est la mémoire des FormID publiés. Budget de 2048 : 269 consommables, 60 effets, 170 marchands,
-  1500 fromages posés.
+  Le registre `catalog/formids.json` est la mémoire des FormID publiés. Budget de 2048, presque plein : le générateur échoue au-delà.
+  Une clé ajoutée est définitive, donc essayer avec `--registry <copie>` et n'écrire le registre versionné qu'à la fin.
 - **EditorID** : préfixe `ACE_`. Consommable : `ACE_Cheese_<id>`, `ACE_Cheese_<id>_cut` (entamé), `ACE_Cheese_<id>_piece` (part).
 - **Exclure un fromage** : ajouter `"<id>": "motif"` à `catalog/exclus.json`. Il disparaît du plugin, pas du catalogue.
 
@@ -69,6 +71,29 @@ les scripts de `papyrus/source` garnissent les coffres.
 `python tools/papyrus/compile.py` écrit `ACE_Assortment.psc` depuis le catalogue, compile, puis range scripts et traductions dans
 `dist/Data`. À relancer après toute modification de `marchands.json`.
 
+## Butin
+
+`catalog/butin.json` désigne les listes de vivres du jeu à enrichir (tonneaux, sacs, besaces, poches) et la part de leurs tirages qui
+s'accompagne d'un fromage.
+
+- Une liste du jeu ne donne qu'une entrée à la fois : y ajouter un fromage seul prendrait la place d'un légume. `ACE_LootController` y
+  ajoute donc des lots. Un lot refait le tirage habituel, depuis une copie de la liste, et y joint un fromage : rien n'est retiré.
+- La copie est prise en jeu, donc sur la liste gagnante : les entrées des mods de cuisine sont gardées.
+- `AddForm` s'enregistre dans la sauvegarde. Le global `ACE_LootAdded` garantit un seul ajout par partie. Un conteneur déjà garni par le
+  jeu ne change qu'à sa réapparition.
+- La copie passe par SKSE. Sans lui, le script reste inactif.
+
+## Tas
+
+`catalog/tas.json` décrit les tas laissés par Shéogorath : le lieu, le compte de chaque fromage, le mot en anglais et en français.
+
+1. `ground` cherche dans une cellule un sol plat, contre un mur, hors du passage, loin des portes, activateurs et meubles, dégagé dans
+   toutes les configurations. Elle rend aussi la matière du jeu autour de chaque endroit.
+2. `tools/tas/tas.py` (Blender) y fait tomber les fromages avec leur enveloppe de collision, refuse tout tas qui bouge encore ou traverse
+   quelque chose, et écrit `catalog/placements-tas.json`.
+
+Ces références portent le drapeau « Don't Havok Settle » : le tas attend d'être touché pour obéir à la physique.
+
 ## Icône d'inventaire
 
 SkyUI n'a pas d'icône de fromage, et la sienne ne se complète pas sans remplacer ses fichiers. Chaque consommable porte donc le mot-clé
@@ -84,11 +109,13 @@ Interface Information Injector. Sans ce mod, les deux fichiers sont inertes.
 2. `solve` choisit les poses. Un fromage n'est gardé que s'il repose à plat, sans rien traverser, dans toutes les configurations. Même
    graine, même résultat. `--keep <fichier>` repart d'un résultat précédent : une pose encore valable garde sa place et son identifiant.
    À utiliser dès qu'une version est publiée, et toujours pour `placements-jk.json`, qui vient de deux passes : la graine seule ne le refait
-   pas.
+   pas. `--dungeons <n>` ajoute n fromages dans les donjons, en commençant par les moins servis.
 
 Le dossier de travail contient de la géométrie du jeu : il reste hors de git.
 
 - **Supports** : seuls les tables, comptoirs, étals, étagères et tonneaux de `Supports.cs` portent un fromage. Un décor inconnu est refusé.
+- **Ancres** : un fromage se pose près d'un aliment ou d'un couvert. Dans un donjon, un livre, une fiole ou un ingrédient suffit : quelqu'un
+  y vit, ou y a vécu.
 - **Propriétaire** : celui de la majorité des objets posés à côté, pour que prendre un fromage soit un vol là où prendre l'assiette voisine
   en est un.
 - **Cellules évitées** : celles dont USSEP change les règles (propriétaire, serrure, zone de rencontre) et celles que modifie le Creation
